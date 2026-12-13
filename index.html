@@ -344,15 +344,15 @@ RELAY運営事務局 御中
 私は、下記の未成年者（出品者）の親権者（法定代理人）として、未成年者が「RELAY利用規約」および「18歳未満の出品および親権者同意ガイドライン」に従い、下記対象アイデアに関して法人会員との条件交渉、権利譲渡契約または共同開発契約の締結、ならびに報酬の受領を行うことに同意いたします。
 
 【1. 出品者（未成年者）情報】
-・氏名：　　　　　　　　　　・生年月日：西暦　　　年　　月　　日（満　　歳）
+・氏名：          ・生年月日：西暦   年  月  日（満  歳）
 ・現住所：〒
 ・RELAY登録ID／対象アイデア管理番号：
 
 【2. 親権者（法定代理人）情報】※必ず親権者ご本人がご記入ください
-・同意日：2026年　　月　　日
-・親権者氏名（署名）：　　　　　　　　　　　　（続柄：　　）
+・同意日：2026年  月  日
+・親権者氏名（署名）：            （続柄：  ）
 ・現住所（出品者と同一の場合は「同上」）：
-・日中連絡可能な電話番号：　　　　　　　・メールアドレス：</pre>
+・日中連絡可能な電話番号：       ・メールアドレス：</pre>
           </div>`
       },
       tokushoho: {
@@ -398,14 +398,14 @@ RELAY運営事務局 御中
     // =========================================================================
     const st = {
       sec: 'home',
-      previewTier: 'free', // 'free' | 'standard' | 'pro'
+      previewTier: 'free',
       menu: false,
       rId: null,
       mCat: 'すべて',
       iFilter: 'すべて',
-      deskType: 'idea', // 'idea' | 'part' | 'report'
-      myTab: 'analytics', // 'analytics' | 'offers' | 'auth'
-      authMode: 'login', // 'login' | 'signup'
+      deskType: 'idea',
+      myTab: 'analytics',
+      authMode: 'login',
       drawerType: null,
       drawerId: null,
       pendingNdaId: null,
@@ -416,8 +416,8 @@ RELAY運営事務局 御中
       reports: [...SEED_REPORTS],
       assets: [...SEED_PARTS],
       ideas: [...SEED_IDEAS],
-      unlockedSecrets: {}, // ideaId -> { core_architecture, monetization_logic, prototype_note }
-      localUnlockedNda: {}, // fallback when viewing seed ideas without DB row
+      unlockedSecrets: {},
+      localUnlockedNda: {},
       footprints: [],
       offers: [],
       sentOffersMap: {},
@@ -458,7 +458,6 @@ RELAY運営事務局 御中
       return Math.max(15000, Math.round(Number(price || 0) * 0.15));
     }
 
-    // Effective tier merges real Supabase profile when logged in + preview toggle
     function getEffectiveTier() {
       if (st.profile && st.profile.plan) {
         if (st.profile.plan === 'pro' || st.profile.plan === 'enterprise') return 'pro';
@@ -471,7 +470,6 @@ RELAY運営事務局 御中
       if (st.profile && (st.profile.plan === 'pro' || st.profile.plan === 'enterprise') && st.profile.is_verified_corp) {
         return true;
       }
-      // Allow interactive testing when user switched previewTier to 'pro'
       return st.previewTier === 'pro';
     }
 
@@ -579,7 +577,6 @@ RELAY運営事務局 御中
             pl: []
           }));
 
-          // Fetch secrets if paid member or own report
           const tier = getEffectiveTier();
           if (tier === 'standard' || tier === 'pro' || st.user) {
             const { data: secRows } = await sb.from('report_secrets').select('*');
@@ -629,7 +626,6 @@ RELAY運営事務局 御中
             core: null
           }));
 
-          // Merge DB rows at top + Seed rows when DB has few items
           st.reports = [...dbReports, ...SEED_REPORTS];
           st.assets = [...dbAssets, ...SEED_PARTS];
           st.ideas = [...dbIdeas, ...SEED_IDEAS];
@@ -726,18 +722,33 @@ RELAY運営事務局 御中
 
     async function handleAuthSubmit(e) {
       e.preventDefault();
-      if (!sb) return notify('Supabaseクライアントが初期化されていません。');
-      const email = document.getElementById('auth-email').value.trim();
-      const password = document.getElementById('auth-password').value;
+      if (!sb) {
+        const msg = 'Supabaseクライアントが初期化されていません。';
+        notify(msg);
+        alert(msg);
+        return;
+      }
+      const emailEl = document.getElementById('auth-email');
+      const passwordEl = document.getElementById('auth-password');
+      const email = (emailEl?.value || '').trim();
+      const password = passwordEl?.value || '';
+
+      if (!email || password.length < 6) {
+        const msg = 'メールアドレスと6文字以上のパスワードを入力してください。';
+        notify(msg);
+        alert(msg);
+        return;
+      }
+
       st.submitting = true;
       renderMain();
 
       try {
         if (st.authMode === 'signup') {
-          const displayName = document.getElementById('auth-name').value.trim() || 'RELAY会員';
-          const companyName = document.getElementById('auth-company').value.trim() || null;
-          const userCategory = document.getElementById('auth-category').value;
-          const isMinor = document.getElementById('auth-minor')?.checked || false;
+          const displayName = (document.getElementById('auth-name')?.value || '').trim() || 'RELAY会員';
+          const companyName = (document.getElementById('auth-company')?.value || '').trim() || null;
+          const userCategory = document.getElementById('auth-category')?.value || 'individual';
+          const isMinor = Boolean(document.getElementById('auth-minor')?.checked);
 
           const { data, error } = await sb.auth.signUp({
             email,
@@ -754,16 +765,22 @@ RELAY運営事務局 御中
           if (error) throw error;
           if (data.session) {
             notify('会員登録とログインが完了しました。');
+            alert('会員登録とログインが完了しました。');
           } else {
             notify('確認メールを送信しました。メール内の認証リンクを押した後、ログインしてください。');
+            alert('確認メールを送信しました。メール内の認証リンクを押した後、ログインしてください。');
           }
         } else {
           const { error } = await sb.auth.signInWithPassword({ email, password });
           if (error) throw error;
           notify('ログインしました。');
+          alert('ログインしました。');
         }
       } catch (err) {
-        notify('認証エラー: ' + (err.message || err));
+        const msg = '認証エラー: ' + (err.message || err);
+        console.error(msg, err);
+        notify(msg);
+        alert(msg);
       } finally {
         st.submitting = false;
         renderChrome();
@@ -1810,7 +1827,6 @@ RELAY運営事務局 御中
           notify('NDA開示処理: ' + (err.message || err));
         }
       } else {
-        // Seed / preview mode fallback
         if (!st.localUnlockedNda[id]) {
           st.localUnlockedNda[id] = true;
           item.corps = Number(item.corps || 0) + 1;
@@ -2004,67 +2020,5 @@ RELAY運営事務局 御中
     renderMain();
     initSupabase();
   </script>
-  <script>
-document.addEventListener('click', async (e) => {
-  const btn = e.target.closest('button');
-  if (!btn) return;
-
-  // ボタン内の改行や空白を除いて「無料会員登録を実行する」か判定する
-  const label = (btn.textContent || '').replace(/\s+/g, '');
-  if (!label.includes('無料会員登録を実行する')) return;
-
-  // 意図しないフォーム送信や重複クリックを防ぐ
-  e.preventDefault();
-  e.stopPropagation();
-
-  if (typeof sb === 'undefined' || !sb || !sb.auth) {
-    alert('Supabaseの接続（sb）が見つかりません。読み込み順を確認してください。');
-    return;
-  }
-
-  // ボタンの近くにあるメール欄・パスワード欄を優先して探し、なければ画面全体から探す
-  const container = btn.closest('form, div, section') || document;
-  const emailInput =
-    container.querySelector('input[type="email"]') ||
-    document.querySelector('input[type="email"]');
-  const passwordInput =
-    container.querySelector('input[type="password"]') ||
-    document.querySelector('input[type="password"]');
-
-  const email = (emailInput?.value || '').trim();
-  const password = passwordInput?.value || '';
-
-  if (!email) {
-    alert('メールアドレスを入力してください。');
-    return;
-  }
-  if (password.length < 6) {
-    alert('パスワードは6文字以上で入力してください。');
-    return;
-  }
-
-  const originalText = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = '登録処理中...';
-
-  try {
-    const { data, error } = await sb.auth.signUp({ email, password });
-    if (error) {
-      alert('登録に失敗しました: ' + error.message);
-      console.error('signUp error:', error);
-      return;
-    }
-
-    alert('会員登録の処理が完了しました。メール確認やログイン状態を確認してください。');
-    console.log('signUp success:', data);
-  } catch (err) {
-    alert('エラーが発生しました: ' + (err?.message || err));
-    console.error('unexpected signUp error:', err);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = originalText;
-  }
-}, true);
-</script>
 </body>
 </html>
