@@ -4,11 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RELAY (relay-jp.com) — 事業資産・知見継承および次世代アイデア共創プラットフォーム</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase JS v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Editorial Fonts: Shippori Mincho, Noto Sans JP, IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
@@ -41,8 +38,6 @@
   <!-- Sticky 56px Editorial Header -->
   <header class="sticky top-0 z-40 h-[56px] bg-white/95 backdrop-blur border-b border-[#E2DFD7]">
     <div class="max-w-[1240px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
-
-      <!-- Top-Left Architectural Switcher -->
       <div class="relative min-w-0" id="sw-wrap">
         <button onclick="toggleMenu(event)" aria-label="セクション切替" class="flex items-center gap-1.5 sm:gap-2 py-1.5 px-2 -ml-1.5 rounded-sm hover:bg-[#F3F1EC] transition-colors max-w-[175px] sm:max-w-none">
           <span class="w-5 h-5 bg-[#141413] text-white flex items-center justify-center text-[11px] f-serif font-bold shrink-0">R</span>
@@ -54,13 +49,7 @@
         <div id="sw-menu" class="hidden fixed sm:absolute top-[56px] sm:top-full left-0 right-0 sm:right-auto sm:mt-1 w-full sm:w-[410px] bg-white border-b sm:border border-[#E2DFD7] z-50 divide-y divide-[#E2DFD7]"></div>
       </div>
 
-      <!-- Top-Right 3-Tier View Switcher + Auth / MyPage -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <div class="flex bg-[#F3F1EC] p-0.5 border border-[#E2DFD7] rounded-sm text-[10px] sm:text-[11px] f-mono" title="閲覧権限プレビュー切替">
-          <button id="tier-free" onclick="setPreviewTier('free')" class="px-1.5 sm:px-2 py-1 rounded-sm transition-colors">Free</button>
-          <button id="tier-std" onclick="setPreviewTier('standard')" class="px-1.5 sm:px-2 py-1 rounded-sm transition-colors">Std <span class="hidden lg:inline">¥2,980</span></button>
-          <button id="tier-pro" onclick="setPreviewTier('pro')" class="px-1.5 sm:px-2 py-1 rounded-sm transition-colors">Pro法人 <span class="hidden lg:inline">¥9,800</span></button>
-        </div>
         <button onclick="go('pricing')" class="hidden sm:inline-flex items-center px-2.5 py-1.5 border border-[#E2DFD7] bg-white hover:border-[#141413] text-xs font-medium rounded-sm transition-colors">料金・出品</button>
         <button onclick="go('mypage')" id="hdr-auth-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#141413] bg-[#141413] text-white text-xs font-medium rounded-sm transition-colors">
           <span id="hdr-auth-label">ログイン / マイページ</span>
@@ -77,14 +66,14 @@
         <span class="f-mono font-semibold text-[#1B4332]">SUPABASE LIVE</span>
         <span id="db-status-text">接続確認中...</span>
       </div>
-      <div id="session-status-text" class="f-mono text-[10px] sm:text-[11px] truncate">ゲスト閲覧モード（投稿・永続保存はログインで有効化）</div>
+      <div id="session-status-text" class="f-mono text-[10px] sm:text-[11px] truncate">ゲスト閲覧モード（出品・永続保存はログインで有効化）</div>
     </div>
   </div>
 
   <!-- Main Viewport -->
   <main id="app" class="flex-1 w-full max-w-[1240px] mx-auto px-3.5 sm:px-6 py-5 sm:py-8 min-w-0"></main>
 
-  <!-- Heavy Editorial Footer with Full 5 Legal Document Links -->
+  <!-- Editorial Footer with Full 5 Legal Document Links -->
   <footer class="border-t border-[#E2DFD7] bg-white mt-12">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-7 border-b border-[#E2DFD7]">
@@ -128,7 +117,7 @@
   <!-- Mobile Sticky Bottom 5-Tab Bar (< 768px) -->
   <nav id="mob-nav" class="md:hidden fixed bottom-0 inset-x-0 h-[56px] bg-white border-t border-[#E2DFD7] z-30 grid grid-cols-5 text-[10px]"></nav>
 
-  <!-- Right Slide-Over Drawer (Full-screen on Mobile, 500px on Desktop) -->
+  <!-- Right Slide-Over Drawer -->
   <div id="drawer" onclick="closeDrawer()" class="hidden fixed inset-0 z-50 bg-[#141413]/45 justify-end">
     <aside id="drawer-body" onclick="event.stopPropagation()" class="w-full sm:w-[500px] h-full bg-white sm:border-l border-[#E2DFD7] flex flex-col justify-between overflow-y-auto"></aside>
   </div>
@@ -177,10 +166,17 @@
 
   <script>
     // =========================================================================
-    // 1. SUPABASE PRODUCTION CONNECTION
+    // 1. SUPABASE & STRIPE CONFIGURATION
     // =========================================================================
     const SUPABASE_URL = 'https://pkwhrjrwukhtvidsovcj.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_62UZlcqyPYSZckF7CpHweQ_rrfm3xas';
+    const CONTACT_EMAIL = 'sota.inagaki@mystj.co.jp';
+
+    // Stripe Payment Links作成後にここへURLを設定します
+    const STRIPE_LINKS = {
+      standard: '',
+      pro: ''
+    };
 
     let sb = null;
     try {
@@ -192,7 +188,7 @@
     }
 
     // =========================================================================
-    // 2. SEED / FALLBACK DATA (Used when DB is empty or signed out)
+    // 2. SEED / FALLBACK DATA
     // =========================================================================
     const SEED_REPORTS = [
       {
@@ -363,10 +359,10 @@ RELAY運営事務局 御中
             <table class="w-full text-xs text-left">
               <tbody class="divide-y divide-[#E2DFD7]">
                 <tr><th class="p-3 bg-[#F3F1EC] w-36 sm:w-48 font-semibold">販売事業者名（屋号）</th><td class="p-3">RELAY運営事務局</td></tr>
-                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">運営統括責任者</th><td class="p-3">【運営統括責任者 本名フルネーム記載欄】</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">運営統括責任者</th><td class="p-3">稲垣聡太</td></tr>
                 <tr><th class="p-3 bg-[#F3F1EC] font-semibold">所在地</th><td class="p-3">請求があったら遅滞なく開示します</td></tr>
                 <tr><th class="p-3 bg-[#F3F1EC] font-semibold">電話番号</th><td class="p-3">請求があったら遅滞なく開示します（※お問い合わせは下記メールまたはサイト内窓口にて承ります）</td></tr>
-                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">メールアドレス</th><td class="p-3 f-mono">support@relay-jp.com</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">メールアドレス</th><td class="p-3 f-mono">sota.inagaki@mystj.co.jp</td></tr>
                 <tr><th class="p-3 bg-[#F3F1EC] font-semibold">販売価格・手数料</th><td class="p-3 space-y-1">
                   <div><strong>1. 月額会員プラン（税込）</strong>：Free 0円 ／ Standard 月額2,980円 ／ Pro 定価月額14,800円（創設先着100社：月額9,800円） ／ Enterprise 月額49,800円〜</div>
                   <div><strong>2. 解体パーツ売買</strong>：各出品ページ表示価格（税込30,000円以上）。出品者仲介手数料：成約代金の15%（最低15,000円・精算時控除）</div>
@@ -388,7 +384,7 @@ RELAY運営事務局 御中
             <p><strong>1. 取得する情報</strong> 当事務局は、アカウント登録情報、決済連携識別子、Pro法人実名審査情報、18歳未満出品者の親権者同意確認書類、および電磁的NDA同意時のアクセス監査ログ（法人名・ユーザーID・開示日時）を適法に取得します。</p>
             <p><strong>2. 利用目的とNDA足跡通知</strong> 取得した情報は、本人確認、不正・盗用防止、料金決済、報酬精算のほか、<strong>次世代アイデア核心設計が開示された際に出品者マイページへ「閲覧法人名および開示日時」を通知する監査機能</strong>のために利用します。</p>
             <p><strong>3. 18歳未満の出品者情報の厳格保護</strong> 18歳未満の会員の本名・在籍学校名・住所・親権者連絡先は非公開領域で厳重に管理し、親権者同意書の確認が完了し正式契約手続きへ移行するまで、オファー企業を含む第三者へ一切開示しません。</p>
-            <p><strong>4. 安全管理および開示・訂正請求</strong> 通信のSSL暗号化およびアクセス権限分離を実施し、ご本人からの個人情報開示・訂正・利用停止請求には法令に基づき遅滞なく対応します（窓口：support@relay-jp.com）。</p>
+            <p><strong>4. 安全管理および開示・訂正請求</strong> 通信のSSL暗号化およびアクセス権限分離を実施し、ご本人からの個人情報開示・訂正・利用停止請求には法令に基づき遅滞なく対応します（窓口：sota.inagaki@mystj.co.jp）。</p>
           </div>`
       }
     };
@@ -398,7 +394,6 @@ RELAY運営事務局 御中
     // =========================================================================
     const st = {
       sec: 'home',
-      previewTier: 'free',
       menu: false,
       rId: null,
       mCat: 'すべて',
@@ -422,9 +417,7 @@ RELAY運営事務局 御中
       offers: [],
       sentOffersMap: {},
       simPrice: 280000,
-      simReads: 450,
       proRemaining: 63,
-      seeding: false,
       submitting: false
     };
 
@@ -463,14 +456,35 @@ RELAY運営事務局 御中
         if (st.profile.plan === 'pro' || st.profile.plan === 'enterprise') return 'pro';
         if (st.profile.plan === 'standard') return 'standard';
       }
-      return st.previewTier;
+      return 'free';
     }
 
     function isVerifiedProUser() {
-      if (st.profile && (st.profile.plan === 'pro' || st.profile.plan === 'enterprise') && st.profile.is_verified_corp) {
-        return true;
+      return Boolean(
+        st.profile &&
+        (st.profile.plan === 'pro' || st.profile.plan === 'enterprise') &&
+        st.profile.is_verified_corp
+      );
+    }
+
+    function requestPlanUpgrade(planKey) {
+      if (planKey === 'enterprise') {
+        notify(`Enterpriseプランのご相談は ${CONTACT_EMAIL} までご連絡ください。`);
+        return;
       }
-      return st.previewTier === 'pro';
+      if (!st.user) {
+        notify('プランのお申し込みには先に無料会員登録・ログインが必要です。');
+        go('mypage', { myTab: 'auth' });
+        return;
+      }
+      const link = STRIPE_LINKS[planKey];
+      if (link) {
+        const sep = link.includes('?') ? '&' : '?';
+        window.open(`${link}${sep}prefilled_email=${encodeURIComponent(st.user.email)}`, '_blank', 'noopener');
+        return;
+      }
+      const label = planKey === 'pro' ? 'Pro法人プラン（創設枠 月額¥9,800・法人審査付）' : 'Standardプラン（月額¥2,980）';
+      notify(`${label}のお申し込みは現在事務局窓口（${CONTACT_EMAIL}）にて受付中です。Stripe決済リンク反映後はそのままオンライン決済が可能になります。`);
     }
 
     // =========================================================================
@@ -633,96 +647,9 @@ RELAY運営事務局 御中
 
         document.getElementById('db-status-text').textContent = st.dbConnected
           ? `Supabase接続済（DB件数: 検死${rRes.data?.length || 0} / パーツ${aRes.data?.length || 0} / アイデア${iRes.data?.length || 0}）`
-          : 'DB未初期化または確認中（サンプル表示中）';
+          : 'DB確認中（サンプル表示中）';
       } catch (e) {
         document.getElementById('db-status-text').textContent = '接続待機中（サンプル表示中）';
-      }
-    }
-
-    async function seedInitialSampleData() {
-      if (!sb || !st.user) {
-        const msg = 'Supabaseにデータを投入するには、先にマイページからログインしてください。';
-        notify(msg);
-        alert(msg);
-        go('mypage', { myTab: 'auth' });
-        return;
-      }
-      if (st.seeding) return;
-      st.seeding = true;
-      renderMain();
-
-      try {
-        const uid = st.user.id;
-        const { data: insRep, error: rErr } = await sb.from('reports').insert({
-          author_id: uid,
-          title: '【初期投入】地方クラフトベーカリー13ヶ月撤退の検死——仕込み時間過多と原価率38%の記録',
-          industry: '飲食・実店舗',
-          loss_amount_text: '-¥7,400,000',
-          duration_text: '13ヶ月撤退',
-          free_summary: '深夜3時仕込みによる人件費増と午後売上の失速で13ヶ月目に事業整理を行った実記録。自家製天然酵母の配合比率データと設備レイアウト図面を資産化。',
-          view_count: 120
-        }).select().single();
-        if (rErr) throw rErr;
-
-        if (insRep) {
-          await sb.from('report_secrets').insert({
-            report_id: insRep.id,
-            pl_data_json: [
-              ['開業2ヶ月', '¥1,180,000', '¥448,000', '¥1,120,000', '-¥388,000'],
-              ['開業7ヶ月', '¥1,320,000', '¥488,000', '¥1,290,000', '-¥458,000'],
-              ['最終13ヶ月', '¥1,110,000', '¥410,000', '¥940,000', '-¥240,000']
-            ],
-            fatal_cause_detail: '1日120焼成を前提とした仕込み動線に対し、実需は平日65焼成前後で推移。',
-            reusable_lesson: '冷凍生地ベースへ切り替えることで朝仕込み時間を2.5時間短縮可能。'
-          });
-        }
-
-        const { error: aErr } = await sb.from('assets').insert({
-          author_id: uid,
-          related_report_id: insRep?.id || null,
-          title: '【初期投入】天然酵母パン配合レシピ帳 ＆ 省スペース厨房レイアウト図面一式',
-          category: 'レシピ・仕入先',
-          price_yen: 55000,
-          summary: '加水率・発酵温度ログと12坪厨房の動線図面。7日間検収エスクロー対象。',
-          included_items: ['配合比率・発酵温度シート一式', '厨房レイアウト図面（個人情報消去済）'],
-          view_count: 85
-        });
-        if (aErr) throw aErr;
-
-        const { data: insIdea, error: iErr } = await sb.from('ideas').insert({
-          author_id: uid,
-          author_attribute: '大学生・地域コミュニティ企画',
-          is_minor_project: false,
-          title: '【初期投入】商店街の空きシャッターを週末だけ「学生ポップアップ書店・ZINE棚」として開く仕組み',
-          category: '地域共創・リテール',
-          public_pitch: 'シャッター街の空き区画と、ZINEや自作本を作りたい学生・個人クリエイターを週末単位で繋ぐマイクロ出店モデル。',
-          preferred_scheme: 'both',
-          budget_scale_text: '共同開発または企画買取 ¥200,000',
-          view_count: 150,
-          nda_unlock_count: 0
-        }).select().single();
-        if (iErr) throw iErr;
-
-        if (insIdea) {
-          await sb.from('idea_secrets').insert({
-            idea_id: insIdea.id,
-            core_architecture: '①QRチェックイン式の無人棚割管理シート ②週末2日間限定の簡易保険・鍵受け渡しフロー',
-            monetization_logic: '出店枠利用料＋ZINE売上連動手数料で空き区画の固定費を相殺する二段モデル。',
-            prototype_note: '学内イベントでの実証アンケート48件を反映済。'
-          });
-        }
-
-        await loadAllMarketData();
-        const okMsg = '初期サンプルデータ（検死レポート・解体パーツ・次世代アイデア）をSupabaseへ投入しました。';
-        notify(okMsg);
-        alert(okMsg);
-      } catch (err) {
-        const errMsg = 'サンプル投入エラー: ' + (err.message || err);
-        notify(errMsg);
-        alert(errMsg);
-      } finally {
-        st.seeding = false;
-        renderMain();
       }
     }
 
@@ -946,9 +873,7 @@ RELAY運営事務局 御中
       if (!item.isSeed && sb) {
         try {
           await sb.rpc('increment_view_count', { p_kind: kind, p_target_id: item.id });
-        } catch (_e) {
-          // ignore non-critical view counter error
-        }
+        } catch (_e) {}
       }
     }
 
@@ -963,20 +888,6 @@ RELAY運営事務局 御中
     document.addEventListener('click', () => {
       if (st.menu) { st.menu = false; renderChrome(); }
     });
-
-    async function setPreviewTier(tier) {
-      st.previewTier = tier;
-      renderChrome();
-      await loadAllMarketData();
-      renderMain();
-      if (st.drawerId) renderDrawer();
-      const map = {
-        free: 'Free（¥0）閲覧モード：検死レポート後半とアイデア核心設計はロックされます。',
-        standard: 'Standard（月額¥2,980）閲覧モード：検死レポート全文と10万円以下のパーツ購入が解放されます（※アイデア核心開示は不可）。',
-        pro: 'Pro法人（創設¥9,800）閲覧モード：全パーツ購入に加え、電磁的NDA同意による次世代アイデア核心開示・オファーが可能です。'
-      };
-      notify(map[tier]);
-    }
 
     function go(sec, opts = {}) {
       st.sec = sec;
@@ -996,11 +907,6 @@ RELAY運営事務局 御中
       document.getElementById('hdr-sec').textContent = cur.name;
       document.getElementById('hdr-tri').style.transform = st.menu ? 'rotate(180deg)' : 'rotate(0deg)';
 
-      const eff = getEffectiveTier();
-      document.getElementById('tier-free').className = `px-1.5 sm:px-2 py-1 rounded-sm font-medium ${eff === 'free' ? 'bg-[#141413] text-white' : 'text-[#575550]'}`;
-      document.getElementById('tier-std').className = `px-1.5 sm:px-2 py-1 rounded-sm font-medium ${eff === 'standard' ? 'bg-[#141413] text-white' : 'text-[#575550]'}`;
-      document.getElementById('tier-pro').className = `px-1.5 sm:px-2 py-1 rounded-sm font-medium ${eff === 'pro' ? 'bg-[#1B4332] text-white' : 'text-[#575550]'}`;
-
       const badge = document.getElementById('hdr-badge');
       const authLabel = document.getElementById('hdr-auth-label');
       if (st.user) {
@@ -1017,7 +923,7 @@ RELAY運営事務局 御中
         const corpStr = st.profile?.is_verified_corp ? '法人認証済' : '一般/未承認';
         sessEl.textContent = `ログイン中: ${st.user.email}（プラン:${planStr} / ${corpStr}）`;
       } else {
-        sessEl.textContent = `閲覧権限: ${eff.toUpperCase()}（ログインするとDB投稿・足跡保存が有効）`;
+        sessEl.textContent = 'ゲスト閲覧モード（出品・NDA足跡保存はログインで有効化）';
       }
 
       const menuEl = document.getElementById('sw-menu');
@@ -1085,7 +991,7 @@ RELAY運営事務局 御中
           <section class="bg-white border border-[#E2DFD7] p-5 sm:p-8 mb-7">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="f-mono text-[11px] tracking-wider text-[#1B4332] font-semibold">RELAY MARKETPLACE · relay-jp.com</span>
-              <span class="f-mono text-[11px] text-[#575550]">表示権限: <strong class="text-[#141413] uppercase">${effTier}</strong></span>
+              <span class="f-mono text-[11px] text-[#575550]">現在のプラン: <strong class="text-[#141413] uppercase">${effTier}</strong></span>
             </div>
             <h1 class="f-serif h-hero font-bold">未完の事業資産と、次世代の才能を次の走者へ繋ぐ。</h1>
             <p class="text-xs sm:text-sm text-[#575550] mt-2.5 leading-relaxed max-w-4xl">撤退・縮小事業の月次PL（損益）と再利用パーツを引き継ぐ「資産継承市場」と、資金なき高校生・高専生・大学生・個人の鋭い原案にPro法人が資本と開発力を繋ぐ「次世代アイデア共創市場」を単一基盤に統合。出品はすべて永久無料、閲覧企業の足跡はマイページに記録されます。</p>
@@ -1200,6 +1106,7 @@ RELAY運営事務局 御中
           const r = st.reports.find(x => x.id === st.rId) || st.reports[0];
           bumpViewCount('report', r);
           const part = st.assets.find(p => p.id === r.partId);
+          const isAuthor = Boolean(st.user && r.authorId && st.user.id === r.authorId);
           const hasSecret = Boolean(r.proAnalysis || (r.pl && r.pl.length));
 
           app.innerHTML = `
@@ -1216,7 +1123,7 @@ RELAY運営事務局 御中
                 <h2 class="f-serif text-base font-bold mt-6 mb-2">1. 撤退までの経緯（無料公開パート）</h2>
                 <p class="text-xs sm:text-sm leading-[1.85] text-[#141413] whitespace-pre-line">${escapeHtml(r.freeBody)}</p>
 
-                ${canReadFull && hasSecret ? `
+                ${(canReadFull || isAuthor) && hasSecret ? `
                   <div class="mt-7 pt-6 border-t border-[#E2DFD7] space-y-6">
                     ${r.pl && r.pl.length ? `
                       <div>
@@ -1261,8 +1168,8 @@ RELAY運営事務局 御中
                     <h3 class="f-serif text-base font-bold">月次PL実数テーブル・敗因構造分析は有料会員限定です</h3>
                     <p class="text-xs text-[#575550] leading-relaxed">個人向けの<strong>Standard会員（月額¥2,980）</strong>以上で全レポートの損益実数と10万円以下の小型パーツ購入権が解放されます（Supabase上の<code>report_secrets</code>はRLSにより有料会員・投稿者本人以外へ返却されません）。</p>
                     <div class="flex flex-wrap gap-2 pt-1">
-                      <button onclick="setPreviewTier('standard')" class="px-4 py-2.5 bg-[#141413] text-white text-xs font-medium rounded-sm">Standard（¥2,980）で全文解放を試す</button>
-                      <button onclick="setPreviewTier('pro')" class="px-4 py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">Pro法人（¥9,800）で試す</button>
+                      <button onclick="go('pricing')" class="px-4 py-2.5 bg-[#141413] text-white text-xs font-medium rounded-sm">料金プランを確認する →</button>
+                      ${!st.user ? `<button onclick="go('mypage',{myTab:'auth'})" class="px-4 py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">会員登録 / ログイン</button>` : ''}
                     </div>
                   </div>
                 `}
@@ -1418,7 +1325,10 @@ RELAY運営事務局 御中
                   <li>・マイページで視聴数＆NDA足跡ログ確認</li>
                 </ul>
               </div>
-              <button onclick="setPreviewTier('free')" class="mt-5 w-full py-2 border border-[#141413] text-xs font-medium rounded-sm ${effTier === 'free' ? 'bg-[#141413] text-white' : 'bg-white text-[#141413]'}">Free表示で試す</button>
+              ${!st.user
+                ? `<button onclick="go('mypage',{myTab:'auth'})" class="mt-5 w-full py-2 border border-[#141413] bg-white text-[#141413] hover:bg-[#141413] hover:text-white transition-colors text-xs font-medium rounded-sm">無料会員登録する</button>`
+                : `<button onclick="go('mypage')" class="mt-5 w-full py-2 border border-[#E2DFD7] bg-[#F3F1EC] text-[#575550] text-xs font-medium rounded-sm">${effTier === 'free' ? '現在のプラン（利用中）' : 'マイページを確認'}</button>`
+              }
             </div>
 
             <div class="bg-white border border-[#E2DFD7] p-5 flex flex-col justify-between">
@@ -1432,7 +1342,7 @@ RELAY運営事務局 御中
                   <li class="text-[#9B2C2C] font-medium">× アイデア核心開示（NDA）は不可</li>
                 </ul>
               </div>
-              <button onclick="setPreviewTier('standard')" class="mt-5 w-full py-2 border border-[#141413] text-xs font-medium rounded-sm ${effTier === 'standard' ? 'bg-[#141413] text-white' : 'bg-white text-[#141413]'}">Standard表示で試す</button>
+              <button onclick="requestPlanUpgrade('standard')" ${effTier === 'standard' ? 'disabled' : ''} class="mt-5 w-full py-2 border border-[#141413] text-xs font-medium rounded-sm ${effTier === 'standard' ? 'bg-[#141413] text-white opacity-70' : 'bg-white text-[#141413] hover:bg-[#141413] hover:text-white transition-colors'}">${effTier === 'standard' ? '現在のプラン（利用中）' : 'Standardに申し込む'}</button>
             </div>
 
             <div class="bg-white border-2 border-[#1B4332] p-5 flex flex-col justify-between">
@@ -1452,7 +1362,7 @@ RELAY運営事務局 御中
                   <li>・18歳未満案件の親権者同意ゲート対応</li>
                 </ul>
               </div>
-              <button onclick="setPreviewTier('pro')" class="mt-5 w-full py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm">Pro法人表示で試す</button>
+              <button onclick="requestPlanUpgrade('pro')" ${isVerifiedProUser() ? 'disabled' : ''} class="mt-5 w-full py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm disabled:opacity-70">${isVerifiedProUser() ? '現在のプラン（法人認証済）' : 'Pro法人（審査・申込）'}</button>
             </div>
 
             <div class="bg-[#F3F1EC] border border-[#E2DFD7] p-5 flex flex-col justify-between">
@@ -1465,7 +1375,7 @@ RELAY運営事務局 御中
                   <li>・自社課題テーマを提示してアイデア公募</li>
                 </ul>
               </div>
-              <button onclick="notify('Enterprise先行案内を受け付けました（support@relay-jp.com）。')" class="mt-5 w-full py-2 bg-white border border-[#141413] text-xs font-medium rounded-sm">先行案内を希望</button>
+              <button onclick="requestPlanUpgrade('enterprise')" class="mt-5 w-full py-2 bg-white border border-[#141413] text-xs font-medium rounded-sm">お問い合わせ・先行案内</button>
             </div>
           </div>
 
@@ -1633,17 +1543,16 @@ RELAY運営事務局 御中
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h1 class="f-serif h-sec font-bold">会員マイページ（ログイン・視聴数・NDA足跡ログ）</h1>
-                <span class="px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] f-mono text-[10px]">権限: ${effTier.toUpperCase()}</span>
+                <span class="px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] f-mono text-[10px]">プラン: ${effTier.toUpperCase()}</span>
               </div>
-              <p class="text-xs text-[#575550] mt-1">Supabase認証によるアカウント管理、初期サンプルデータの投入、出品物の視聴数、電磁的NDAの閲覧足跡ログを確認できます。</p>
+              <p class="text-xs text-[#575550] mt-1">アカウント管理、出品物の視聴数、電磁的NDAの閲覧足跡ログ、受信・送信オファーを確認できます。</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="seedInitialSampleData()" ${st.seeding ? 'disabled' : ''} class="px-3 py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm disabled:opacity-50">${st.seeding ? '投入中...' : '初期サンプルをDBへ投入'}</button>
+              <button onclick="go('pricing')" class="px-3 py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm">新規出品・プラン確認</button>
               ${st.user ? `<button onclick="handleSignOut()" class="px-3 py-2 border border-[#141413] text-xs font-medium rounded-sm">ログアウト</button>` : ''}
             </div>
           </div>
 
-          <!-- KPI Strip -->
           <div class="grid grid-cols-2 md:grid-cols-4 bg-white border border-[#E2DFD7] divide-x divide-y md:divide-y-0 divide-[#E2DFD7] mb-6">
             <div class="p-3.5 sm:p-4">
               <span class="text-[11px] text-[#575550] block">累計総視聴数（PV）</span>
@@ -1663,7 +1572,6 @@ RELAY運営事務局 御中
             </div>
           </div>
 
-          <!-- Sub-tabs -->
           <div class="flex gap-2 border-b border-[#E2DFD7] mb-6 overflow-x-auto no-sb">
             <button onclick="go('mypage',{myTab:'analytics'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'analytics' ? 'border-[#141413] text-[#141413]' : 'border-transparent text-[#575550]'}">視聴数＆NDA足跡ログ</button>
             <button onclick="go('mypage',{myTab:'offers'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'offers' ? 'border-[#1B4332] text-[#1B4332]' : 'border-transparent text-[#575550]'}">オファー一覧（${st.offers.length}）</button>
@@ -1682,7 +1590,7 @@ RELAY運営事務局 御中
                     <div>区分: ${escapeHtml(st.profile?.user_category || 'individual')} / 18歳未満: ${st.profile?.is_minor ? 'はい' : 'いいえ'}</div>
                     <div>DBプラン: ${escapeHtml(st.profile?.plan || 'free')} / 法人承認: ${st.profile?.is_verified_corp ? '承認済' : '未承認'}</div>
                   </div>
-                  <p class="text-[11px] text-[#575550]">※プランや法人承認フラグはセキュリティ保護のためSupabase Table Editor（<code>profiles</code>）から運営側で更新します。</p>
+                  <p class="text-[11px] text-[#575550]">※プラン変更・法人実名審査のご相談は ${CONTACT_EMAIL} までお問い合わせください。</p>
                 </div>
               ` : `
                 <div class="flex gap-2 border-b border-[#E2DFD7] pb-3 text-xs">
@@ -1765,7 +1673,7 @@ RELAY運営事務局 御中
                     `).join('')}
                   </div>
                 ` : `
-                  <p class="text-xs text-[#575550] py-6 text-center">まだあなたの出品アイデアに対するNDA開示足跡はありません。他のアイデアをPro法人モードで開くと<code>sign_nda_and_unlock_idea</code> RPCにより足跡が記録されます。</p>
+                  <p class="text-xs text-[#575550] py-6 text-center">まだあなたの出品アイデアに対するNDA開示足跡はありません。Pro法人会員があなたのアイデアの核心設計を開示すると、ここに法人名と開示日時が即時記録されます。</p>
                 `}
               </div>
             </div>
@@ -1814,7 +1722,7 @@ RELAY運営事務局 御中
 
     function promptNdaModal(ideaId) {
       if (!isVerifiedProUser()) {
-        notify('次世代アイデアの核心開示にはPro法人（¥9,800/月）または法人審査済アカウントが必要です。');
+        notify('次世代アイデアの核心開示には法人審査済のPro法人プラン（¥9,800/月）が必要です。');
         return;
       }
       st.pendingNdaId = ideaId;
@@ -1848,7 +1756,7 @@ RELAY運営事務局 御中
           st.localUnlockedNda[id] = true;
           item.corps = Number(item.corps || 0) + 1;
         }
-        notify('電磁的NDA（3年間有効）に同意し核心設計を開示しました（ログイン時はSupabase RPCで足跡を永続保存します）。');
+        notify('電磁的NDA（3年間有効）に同意し核心設計を開示しました。');
       }
 
       renderDrawer();
@@ -1934,7 +1842,7 @@ RELAY運営事務局 御中
             ` : canBuy ? `
               <button onclick="sendOfferFromDrawer('asset','${p.id}','${p.authorId || ''}','7日間検収エスクロー購入',${Number(p.price)},false)" class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm">7日間検収エスクローで購入申込（¥${Number(p.price).toLocaleString()}）</button>
             ` : `
-              <button onclick="setPreviewTier('${Number(p.price) <= 100000 ? 'standard' : 'pro'}')" class="w-full py-3 bg-[#1B4332] text-white text-xs font-medium rounded-sm">${Number(p.price) <= 100000 ? 'Standard（¥2,980）以上に切り替えて購入申込' : 'Pro法人（¥9,800）に切り替えて購入申込'}</button>
+              <button onclick="closeDrawer();go('pricing')" class="w-full py-3 bg-[#1B4332] text-white text-xs font-medium rounded-sm">${Number(p.price) <= 100000 ? 'Standard（¥2,980）以上のプランを確認する' : 'Pro法人（¥9,800）プランを確認する'}</button>
             `}
           </div>
         `;
@@ -1981,7 +1889,7 @@ RELAY運営事務局 御中
                 <div class="p-4 bg-[#F3F1EC] border border-[#141413] space-y-2.5 text-xs">
                   <div class="f-mono text-[10px] text-[#9B2C2C] font-semibold">3-LAYER ANTI-THEFT LOCK · 個人閲覧遮断中</div>
                   <p class="text-[#141413] font-medium">個人の盗用防止のため、法人審査を通過したPro法人会員のみNDA同意のうえで開示可能です。</p>
-                  <button onclick="setPreviewTier('pro')" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">Pro法人モード（創設価格 ¥9,800）に切り替える</button>
+                  <button onclick="closeDrawer();go('pricing')" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">Pro法人プラン（創設価格 ¥9,800）を確認する</button>
                 </div>
               ` : !isUnlocked ? `
                 <div class="p-4 bg-[#FAF9F6] border border-[#1B4332] space-y-2.5 text-xs">
@@ -2008,7 +1916,7 @@ RELAY運営事務局 御中
               <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','共同開発・スポンサー（成約時¥55,000企業負担）',${Number(item.price || 350000)},${Boolean(item.isMinor)})" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">共同開発・スポンサー打診（成約時手数料 ¥55,000 企業負担）</button>
               <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','企画買取（手数料15%企業負担・出品者100%受領）',${Number(item.price || 200000)},${Boolean(item.isMinor)})" class="w-full py-2.5 bg-white border border-[#141413] text-[#141413] text-xs font-medium rounded-sm">企画買取オファー（¥${Number(item.price || 200000).toLocaleString()} ＋手数料15% ¥${buyFee.toLocaleString()} 企業負担）</button>
             ` : `
-              <div class="text-[11px] text-center text-[#575550] py-1">オファー送信にはPro法人モードでの「電磁的NDA同意・核心開示」が必要です</div>
+              <div class="text-[11px] text-center text-[#575550] py-1">オファー送信にはPro法人アカウントでの「電磁的NDA同意・核心開示」が必要です</div>
             `}
           </div>
         `;
