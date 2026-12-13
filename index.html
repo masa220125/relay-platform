@@ -720,7 +720,7 @@ RELAY運営事務局 御中
       }
     }
 
-    async function handleAuthSubmit(e) {
+   async function handleAuthSubmit(e) {
       e.preventDefault();
       if (!sb) {
         const msg = 'Supabaseクライアントが初期化されていません。';
@@ -728,6 +728,64 @@ RELAY運営事務局 御中
         alert(msg);
         return;
       }
+
+      // renderMain() で画面を書き換える前に、入力値をすべて取得する
+      const email = (document.getElementById('auth-email')?.value || '').trim();
+      const password = document.getElementById('auth-password')?.value || '';
+      const displayName = (document.getElementById('auth-name')?.value || '').trim() || 'RELAY会員';
+      const companyName = (document.getElementById('auth-company')?.value || '').trim() || null;
+      const userCategory = document.getElementById('auth-category')?.value || 'individual';
+      const isMinor = Boolean(document.getElementById('auth-minor')?.checked);
+
+      if (!email || password.length < 6) {
+        const msg = 'メールアドレスと6文字以上のパスワードを入力してください。';
+        notify(msg);
+        alert(msg);
+        return;
+      }
+
+      st.submitting = true;
+      renderMain();
+
+      try {
+        if (st.authMode === 'signup') {
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                display_name: displayName,
+                company_name: companyName,
+                user_category: userCategory,
+                is_minor: isMinor
+              }
+            }
+          });
+          if (error) throw error;
+          if (data.session) {
+            notify('会員登録とログインが完了しました。');
+            alert('会員登録とログインが完了しました。');
+          } else {
+            notify('確認メールを送信しました。メール内の認証リンクを押した後、ログインしてください。');
+            alert('確認メールを送信しました。メール内の認証リンクを押した後、ログインしてください。');
+          }
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          notify('ログインしました。');
+          alert('ログインしました。');
+        }
+      } catch (err) {
+        const msg = '認証エラー: ' + (err.message || err);
+        console.error(msg, err);
+        notify(msg);
+        alert(msg);
+      } finally {
+        st.submitting = false;
+        renderChrome();
+        renderMain();
+      }
+    }
       const emailEl = document.getElementById('auth-email');
       const passwordEl = document.getElementById('auth-password');
       const email = (emailEl?.value || '').trim();
@@ -1574,7 +1632,7 @@ RELAY運営事務局 御中
                   </div>
                 `}
 
-                <button type="submit" disabled="${st.submitting}" class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm hover:bg-[#1B4332] transition-colors disabled:opacity-50">
+                <button type="submit" ${st.submitting ? 'disabled' : ''} class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm hover:bg-[#1B4332] transition-colors disabled:opacity-50">
                   ${st.submitting ? 'Supabaseへ保存中...' : '無料で出品をSupabaseへ登録する →'}
                 </button>
               </form>
@@ -1621,7 +1679,7 @@ RELAY運営事務局 御中
               <p class="text-xs text-[#575550] mt-1">Supabase認証によるアカウント管理、初期サンプルデータの投入、出品物の視聴数、電磁的NDAの閲覧足跡ログを確認できます。</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="seedInitialSampleData()" disabled="${st.seeding}" class="px-3 py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm disabled:opacity-50">${st.seeding ? '投入中...' : '初期サンプルをDBへ投入'}</button>
+              <button onclick="seedInitialSampleData()" ${st.seeding ? 'disabled' : ''} class="px-3 py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm disabled:opacity-50">${st.seeding ? '投入中...' : '初期サンプルをDBへ投入'}</button>
               ${st.user ? `<button onclick="handleSignOut()" class="px-3 py-2 border border-[#141413] text-xs font-medium rounded-sm">ログアウト</button>` : ''}
             </div>
           </div>
@@ -1707,7 +1765,7 @@ RELAY運営事務局 御中
                     <label class="block font-medium mb-1">パスワード（6文字以上）</label>
                     <input id="auth-password" type="password" minlength="6" required placeholder="••••••••" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
                   </div>
-                  <button type="submit" disabled="${st.submitting}" class="w-full py-2.5 bg-[#141413] text-white font-medium rounded-sm">
+                  <button type="submit" ${st.submitting ? 'disabled' : ''} class="w-full py-2.5 bg-[#141413] text-white font-medium rounded-sm">
                     ${st.submitting ? '処理中...' : (st.authMode === 'signup' ? '無料会員登録を実行する' : 'ログインする')}
                   </button>
                 </form>
