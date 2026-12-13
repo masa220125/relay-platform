@@ -2004,5 +2004,67 @@ RELAY運営事務局 御中
     renderMain();
     initSupabase();
   </script>
+  <script>
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+
+  // ボタン内の改行や空白を除いて「無料会員登録を実行する」か判定する
+  const label = (btn.textContent || '').replace(/\s+/g, '');
+  if (!label.includes('無料会員登録を実行する')) return;
+
+  // 意図しないフォーム送信や重複クリックを防ぐ
+  e.preventDefault();
+  e.stopPropagation();
+
+  if (typeof sb === 'undefined' || !sb || !sb.auth) {
+    alert('Supabaseの接続（sb）が見つかりません。読み込み順を確認してください。');
+    return;
+  }
+
+  // ボタンの近くにあるメール欄・パスワード欄を優先して探し、なければ画面全体から探す
+  const container = btn.closest('form, div, section') || document;
+  const emailInput =
+    container.querySelector('input[type="email"]') ||
+    document.querySelector('input[type="email"]');
+  const passwordInput =
+    container.querySelector('input[type="password"]') ||
+    document.querySelector('input[type="password"]');
+
+  const email = (emailInput?.value || '').trim();
+  const password = passwordInput?.value || '';
+
+  if (!email) {
+    alert('メールアドレスを入力してください。');
+    return;
+  }
+  if (password.length < 6) {
+    alert('パスワードは6文字以上で入力してください。');
+    return;
+  }
+
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '登録処理中...';
+
+  try {
+    const { data, error } = await sb.auth.signUp({ email, password });
+    if (error) {
+      alert('登録に失敗しました: ' + error.message);
+      console.error('signUp error:', error);
+      return;
+    }
+
+    alert('会員登録の処理が完了しました。メール確認やログイン状態を確認してください。');
+    console.log('signUp success:', data);
+  } catch (err) {
+    alert('エラーが発生しました: ' + (err?.message || err));
+    console.error('unexpected signUp error:', err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}, true);
+</script>
 </body>
 </html>
