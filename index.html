@@ -571,8 +571,8 @@ RELAY運営事務局 御中
             isSeed: false,
             authorId: row.author_id,
             title: row.title,
-            lead: row.free_summary.slice(0, 95),
-            freeBody: row.free_summary,
+            lead: (row.free_summary || '').slice(0, 95),
+            freeBody: row.free_summary || '',
             proAnalysis: null,
             pl: []
           }));
@@ -641,7 +641,9 @@ RELAY運営事務局 御中
 
     async function seedInitialSampleData() {
       if (!sb || !st.user) {
-        notify('Supabaseにデータを投入するには、先にマイページからログインしてください。');
+        const msg = 'Supabaseにデータを投入するには、先にマイページからログインしてください。';
+        notify(msg);
+        alert(msg);
         go('mypage', { myTab: 'auth' });
         return;
       }
@@ -711,16 +713,20 @@ RELAY運営事務局 御中
         }
 
         await loadAllMarketData();
-        notify('初期サンプルデータ（検死レポート・解体パーツ・次世代アイデア）をSupabaseへ投入しました。');
+        const okMsg = '初期サンプルデータ（検死レポート・解体パーツ・次世代アイデア）をSupabaseへ投入しました。';
+        notify(okMsg);
+        alert(okMsg);
       } catch (err) {
-        notify('サンプル投入エラー: ' + (err.message || err));
+        const errMsg = 'サンプル投入エラー: ' + (err.message || err);
+        notify(errMsg);
+        alert(errMsg);
       } finally {
         st.seeding = false;
         renderMain();
       }
     }
 
-   async function handleAuthSubmit(e) {
+    async function handleAuthSubmit(e) {
       e.preventDefault();
       if (!sb) {
         const msg = 'Supabaseクライアントが初期化されていません。';
@@ -729,7 +735,6 @@ RELAY運営事務局 御中
         return;
       }
 
-      // renderMain() で画面を書き換える前に、入力値をすべて取得する
       const email = (document.getElementById('auth-email')?.value || '').trim();
       const password = document.getElementById('auth-password')?.value || '';
       const displayName = (document.getElementById('auth-name')?.value || '').trim() || 'RELAY会員';
@@ -786,65 +791,6 @@ RELAY運営事務局 御中
         renderMain();
       }
     }
-      const emailEl = document.getElementById('auth-email');
-      const passwordEl = document.getElementById('auth-password');
-      const email = (emailEl?.value || '').trim();
-      const password = passwordEl?.value || '';
-
-      if (!email || password.length < 6) {
-        const msg = 'メールアドレスと6文字以上のパスワードを入力してください。';
-        notify(msg);
-        alert(msg);
-        return;
-      }
-
-      st.submitting = true;
-      renderMain();
-
-      try {
-        if (st.authMode === 'signup') {
-          const displayName = (document.getElementById('auth-name')?.value || '').trim() || 'RELAY会員';
-          const companyName = (document.getElementById('auth-company')?.value || '').trim() || null;
-          const userCategory = document.getElementById('auth-category')?.value || 'individual';
-          const isMinor = Boolean(document.getElementById('auth-minor')?.checked);
-
-          const { data, error } = await sb.auth.signUp({
-            email,
-            password,
-            options: {
-              data: {
-                display_name: displayName,
-                company_name: companyName,
-                user_category: userCategory,
-                is_minor: isMinor
-              }
-            }
-          });
-          if (error) throw error;
-          if (data.session) {
-            notify('会員登録とログインが完了しました。');
-            alert('会員登録とログインが完了しました。');
-          } else {
-            notify('確認メールを送信しました。メール内の認証リンクを押した後、ログインしてください。');
-            alert('確認メールを送信しました。メール内の認証リンクを押した後、ログインしてください。');
-          }
-        } else {
-          const { error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          notify('ログインしました。');
-          alert('ログインしました。');
-        }
-      } catch (err) {
-        const msg = '認証エラー: ' + (err.message || err);
-        console.error(msg, err);
-        notify(msg);
-        alert(msg);
-      } finally {
-        st.submitting = false;
-        renderChrome();
-        renderMain();
-      }
-    }
 
     async function handleSignOut() {
       if (!sb) return;
@@ -860,9 +806,42 @@ RELAY運営事務局 御中
     async function submitRealListing(e) {
       e.preventDefault();
       if (!sb || !st.user) {
-        notify('出品をデータベースに保存するにはログインが必要です。マイページからログインしてください。');
+        const msg = '出品をデータベースに保存するにはログインが必要です。マイページからログインしてください。';
+        notify(msg);
+        alert(msg);
         go('mypage', { myTab: 'auth' });
         return;
+      }
+
+      let payload = {};
+      if (st.deskType === 'idea') {
+        payload = {
+          title: (document.getElementById('f-idea-title')?.value || '').trim(),
+          attr: document.getElementById('f-idea-attr')?.value || '個人クリエイター',
+          isMinor: Boolean(document.getElementById('f-idea-minor')?.checked),
+          scheme: document.getElementById('f-idea-scheme')?.value || 'both',
+          budget: (document.getElementById('f-idea-budget')?.value || '').trim(),
+          pitch: (document.getElementById('f-idea-pitch')?.value || '').trim(),
+          core: (document.getElementById('f-idea-core')?.value || '').trim()
+        };
+      } else if (st.deskType === 'part') {
+        payload = {
+          title: (document.getElementById('f-part-title')?.value || '').trim(),
+          cat: document.getElementById('f-part-cat')?.value || 'ソースコード',
+          price: parseInt(document.getElementById('f-part-price')?.value || '0', 10),
+          summary: (document.getElementById('f-part-summary')?.value || '').trim(),
+          itemsRaw: (document.getElementById('f-part-items')?.value || '').trim()
+        };
+      } else {
+        payload = {
+          title: (document.getElementById('f-rep-title')?.value || '').trim(),
+          industry: document.getElementById('f-rep-ind')?.value || '飲食・実店舗',
+          duration: (document.getElementById('f-rep-dur')?.value || '').trim() || '12ヶ月撤退',
+          loss: (document.getElementById('f-rep-loss')?.value || '').trim() || '-¥3,000,000',
+          freeSummary: (document.getElementById('f-rep-free')?.value || '').trim(),
+          fatalCause: (document.getElementById('f-rep-cause')?.value || '').trim(),
+          lesson: (document.getElementById('f-rep-lesson')?.value || '').trim()
+        };
       }
 
       st.submitting = true;
@@ -871,23 +850,15 @@ RELAY運営事務局 御中
       try {
         const uid = st.user.id;
         if (st.deskType === 'idea') {
-          const title = document.getElementById('f-idea-title').value.trim();
-          const attr = document.getElementById('f-idea-attr').value;
-          const isMinor = document.getElementById('f-idea-minor').checked;
-          const scheme = document.getElementById('f-idea-scheme').value;
-          const budget = document.getElementById('f-idea-budget').value.trim();
-          const pitch = document.getElementById('f-idea-pitch').value.trim();
-          const core = document.getElementById('f-idea-core').value.trim();
-
           const { data: created, error } = await sb.from('ideas').insert({
             author_id: uid,
-            author_attribute: attr,
-            is_minor_project: isMinor,
-            title,
-            category: attr,
-            public_pitch: pitch,
-            preferred_scheme: scheme,
-            budget_scale_text: budget || '共同開発・買取相談',
+            author_attribute: payload.attr,
+            is_minor_project: payload.isMinor,
+            title: payload.title,
+            category: payload.attr,
+            public_pitch: payload.pitch,
+            preferred_scheme: payload.scheme,
+            budget_scale_text: payload.budget || '共同開発・買取相談',
             view_count: 0,
             nda_unlock_count: 0
           }).select().single();
@@ -896,9 +867,9 @@ RELAY運営事務局 御中
           if (created) {
             const { error: sErr } = await sb.from('idea_secrets').insert({
               idea_id: created.id,
-              core_architecture: core,
-              monetization_logic: budget || '条件協議',
-              prototype_note: isMinor ? '18歳未満案件・親権者同意2段階ゲート適用' : '標準契約適用'
+              core_architecture: payload.core,
+              monetization_logic: payload.budget || '条件協議',
+              prototype_note: payload.isMinor ? '18歳未満案件・親権者同意2段階ゲート適用' : '標準契約適用'
             });
             if (sErr) throw sErr;
           }
@@ -907,26 +878,20 @@ RELAY運営事務局 御中
           notify('次世代アイデア（公開概要＋NDA保護の核心設計）をSupabaseへ登録しました。');
           go('ideas');
         } else if (st.deskType === 'part') {
-          const title = document.getElementById('f-part-title').value.trim();
-          const cat = document.getElementById('f-part-cat').value;
-          const price = parseInt(document.getElementById('f-part-price').value, 10);
-          const summary = document.getElementById('f-part-summary').value.trim();
-          const itemsRaw = document.getElementById('f-part-items').value.trim();
-
-          if (isNaN(price) || price < 30000) {
+          if (isNaN(payload.price) || payload.price < 30000) {
             throw new Error('解体パーツの最低出品価格は ¥30,000 です。');
           }
 
-          const items = itemsRaw
-            ? itemsRaw.split('\n').map(s => s.trim()).filter(Boolean)
-            : [summary];
+          const items = payload.itemsRaw
+            ? payload.itemsRaw.split('\n').map(s => s.trim()).filter(Boolean)
+            : [payload.summary];
 
           const { error } = await sb.from('assets').insert({
             author_id: uid,
-            title,
-            category: cat,
-            price_yen: price,
-            summary,
+            title: payload.title,
+            category: payload.cat,
+            price_yen: payload.price,
+            summary: payload.summary,
             included_items: items,
             view_count: 0,
             status: 'active'
@@ -937,21 +902,13 @@ RELAY運営事務局 御中
           notify('解体パーツをSupabaseへ出品しました（7日間検収エスクロー・手数料15%適用）。');
           go('market');
         } else {
-          const title = document.getElementById('f-rep-title').value.trim();
-          const industry = document.getElementById('f-rep-ind').value;
-          const duration = document.getElementById('f-rep-dur').value.trim() || '12ヶ月撤退';
-          const loss = document.getElementById('f-rep-loss').value.trim() || '-¥3,000,000';
-          const freeSummary = document.getElementById('f-rep-free').value.trim();
-          const fatalCause = document.getElementById('f-rep-cause').value.trim();
-          const lesson = document.getElementById('f-rep-lesson').value.trim();
-
           const { data: created, error } = await sb.from('reports').insert({
             author_id: uid,
-            title,
-            industry,
-            duration_text: duration,
-            loss_amount_text: loss,
-            free_summary: freeSummary,
+            title: payload.title,
+            industry: payload.industry,
+            duration_text: payload.duration,
+            loss_amount_text: payload.loss,
+            free_summary: payload.freeSummary,
             view_count: 0,
             is_published: true
           }).select().single();
@@ -961,11 +918,11 @@ RELAY運営事務局 御中
             const { error: rsErr } = await sb.from('report_secrets').insert({
               report_id: created.id,
               pl_data_json: [
-                ['撤退6ヶ月前', '公開データ参照', '原価算定中', '固定費算定中', loss],
-                ['撤退最終月', '公開データ参照', '原価算定中', '固定費算定中', loss]
+                ['撤退6ヶ月前', '公開データ参照', '原価算定中', '固定費算定中', payload.loss],
+                ['撤退最終月', '公開データ参照', '原価算定中', '固定費算定中', payload.loss]
               ],
-              fatal_cause_detail: fatalCause,
-              reusable_lesson: lesson
+              fatal_cause_detail: payload.fatalCause,
+              reusable_lesson: payload.lesson
             });
             if (rsErr) throw rsErr;
           }
@@ -975,7 +932,9 @@ RELAY運営事務局 御中
           go('reports');
         }
       } catch (err) {
-        notify('出品エラー: ' + (err.message || err));
+        const msg = '出品エラー: ' + (err.message || err);
+        notify(msg);
+        alert(msg);
       } finally {
         st.submitting = false;
         renderMain();
@@ -1765,7 +1724,7 @@ RELAY運営事務局 御中
                     <label class="block font-medium mb-1">パスワード（6文字以上）</label>
                     <input id="auth-password" type="password" minlength="6" required placeholder="••••••••" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
                   </div>
-                  <button type="submit" ${st.submitting ? 'disabled' : ''} class="w-full py-2.5 bg-[#141413] text-white font-medium rounded-sm">
+                  <button type="submit" ${st.submitting ? 'disabled' : ''} class="w-full py-2.5 bg-[#141413] text-white font-medium rounded-sm disabled:opacity-50">
                     ${st.submitting ? '処理中...' : (st.authMode === 'signup' ? '無料会員登録を実行する' : 'ログインする')}
                   </button>
                 </form>
