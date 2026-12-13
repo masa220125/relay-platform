@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RELAY (relay-jp.com) — 事業資産・知見継承および次世代アイデア共創プラットフォーム</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Editorial Fonts: Shippori Mincho, Noto Sans JP, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF9F6;
+      color: #141413;
+      font-family: "Noto Sans JP", sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .f-serif { font-family: "Shippori Mincho", serif; }
+    .f-mono { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    .h-hero { font-size: clamp(1.32rem, 2.7vw, 1.95rem); line-height: 1.38; }
+    .h-sec { font-size: clamp(1.12rem, 2.1vw, 1.48rem); line-height: 1.4; }
+    .no-sb::-webkit-scrollbar { display: none; }
+    .no-sb { -ms-overflow-style: none; scrollbar-width: none; }
+    .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    input[type="range"] { accent-color: #1B4332; }
+    @media (max-width: 767px) {
+      body { padding-bottom: 68px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#141413] selection:text-white">
+
+  <!-- Sticky 56px Editorial Header -->
+  <header class="sticky top-0 z-40 h-[56px] bg-white/95 backdrop-blur border-b border-[#E2DFD7]">
+    <div class="max-w-[1240px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+
+      <!-- Top-Left Architectural Switcher -->
+      <div class="relative min-w-0" id="sw-wrap">
+        <button onclick="toggleMenu(event)" aria-label="セクション切替" class="flex items-center gap-1.5 sm:gap-2 py-1.5 px-2 -ml-1.5 rounded-sm hover:bg-[#F3F1EC] transition-colors max-w-[175px] sm:max-w-none">
+          <span class="w-5 h-5 bg-[#141413] text-white flex items-center justify-center text-[11px] f-serif font-bold shrink-0">R</span>
+          <span class="f-serif font-bold tracking-wider text-xs sm:text-sm shrink-0">RELAY</span>
+          <span class="text-[#575550] text-xs shrink-0">/</span>
+          <span id="hdr-sec" class="text-xs sm:text-sm font-medium truncate">総合トップ</span>
+          <svg id="hdr-tri" class="w-3 h-3 text-[#575550] transition-transform shrink-0" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 4.5L6 8l3.5-3.5H2.5z"/></svg>
+        </button>
+        <div id="sw-menu" class="hidden fixed sm:absolute top-[56px] sm:top-full left-0 right-0 sm:right-auto sm:mt-1 w-full sm:w-[410px] bg-white border-b sm:border border-[#E2DFD7] z-50 divide-y divide-[#E2DFD7]"></div>
+      </div>
+
+      <!-- Top-Right 3-Tier View Switcher + Auth / MyPage -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex bg-[#F3F1EC] p-0.5 border border-[#E2DFD7] rounded-sm text-[10px] sm:text-[11px] f-mono" title="閲覧権限プレビュー切替">
+          <button id="tier-free" onclick="setPreviewTier('free')" class="px-1.5 sm:px-2 py-1 rounded-sm transition-colors">Free</button>
+          <button id="tier-std" onclick="setPreviewTier('standard')" class="px-1.5 sm:px-2 py-1 rounded-sm transition-colors">Std <span class="hidden lg:inline">¥2,980</span></button>
+          <button id="tier-pro" onclick="setPreviewTier('pro')" class="px-1.5 sm:px-2 py-1 rounded-sm transition-colors">Pro法人 <span class="hidden lg:inline">¥9,800</span></button>
+        </div>
+        <button onclick="go('pricing')" class="hidden sm:inline-flex items-center px-2.5 py-1.5 border border-[#E2DFD7] bg-white hover:border-[#141413] text-xs font-medium rounded-sm transition-colors">料金・出品</button>
+        <button onclick="go('mypage')" id="hdr-auth-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#141413] bg-[#141413] text-white text-xs font-medium rounded-sm transition-colors">
+          <span id="hdr-auth-label">ログイン / マイページ</span>
+          <span id="hdr-badge" class="px-1.5 py-0.2 bg-[#1B4332] text-white f-mono text-[10px] rounded-sm">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Status Strip -->
+  <div id="live-bar" class="bg-[#F3F1EC] border-b border-[#E2DFD7] text-[11px] text-[#575550]">
+    <div class="max-w-[1240px] mx-auto px-3.5 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="f-mono font-semibold text-[#1B4332]">SUPABASE LIVE</span>
+        <span id="db-status-text">接続確認中...</span>
+      </div>
+      <div id="session-status-text" class="f-mono text-[10px] sm:text-[11px] truncate">ゲスト閲覧モード（投稿・永続保存はログインで有効化）</div>
+    </div>
+  </div>
+
+  <!-- Main Viewport -->
+  <main id="app" class="flex-1 w-full max-w-[1240px] mx-auto px-3.5 sm:px-6 py-5 sm:py-8 min-w-0"></main>
+
+  <!-- Heavy Editorial Footer with Full 5 Legal Document Links -->
+  <footer class="border-t border-[#E2DFD7] bg-white mt-12">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-7 border-b border-[#E2DFD7]">
+        <div class="md:col-span-5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 bg-[#141413] text-white flex items-center justify-center text-[11px] f-serif font-bold">R</span>
+            <span class="f-serif font-bold tracking-wider text-base">RELAY</span>
+            <span class="f-mono text-xs text-[#575550]">relay-jp.com</span>
+          </div>
+          <p class="text-xs text-[#575550] leading-relaxed">未完の事業資産（検死レポート・解体パーツ）と、次世代の才能（高校生・高専生・大学生・個人の未公開企画）を次の走者へ繋ぐ事業継承・共創マーケットプレイス。</p>
+        </div>
+        <div class="md:col-span-3 space-y-1.5 text-xs">
+          <div class="f-mono text-[10px] text-[#575550] uppercase tracking-wider mb-2">SECTIONS</div>
+          <div class="grid grid-cols-2 md:grid-cols-1 gap-1.5">
+            <button onclick="go('reports')" class="text-left text-[#575550] hover:text-[#141413]">02 検死レポート</button>
+            <button onclick="go('market')" class="text-left text-[#575550] hover:text-[#141413]">03 解体パーツ取引所</button>
+            <button onclick="go('ideas')" class="text-left text-[#575550] hover:text-[#141413]">04 次世代アイデア共創</button>
+            <button onclick="go('revival')" class="text-left text-[#575550] hover:text-[#141413]">05 共同再生タッグ</button>
+            <button onclick="go('pricing')" class="text-left text-[#575550] hover:text-[#141413]">06 料金プラン・出品デスク</button>
+            <button onclick="go('mypage')" class="text-left text-[#575550] hover:text-[#141413]">07 会員マイページ</button>
+          </div>
+        </div>
+        <div class="md:col-span-4 space-y-1.5 text-xs">
+          <div class="f-mono text-[10px] text-[#575550] uppercase tracking-wider mb-2">LEGAL &amp; COMPLIANCE</div>
+          <div class="flex flex-col gap-1.5">
+            <button onclick="openLegal('terms')" class="text-left text-[#141413] font-medium hover:underline underline-offset-4">利用規約（全10条）</button>
+            <button onclick="openLegal('nda')" class="text-left text-[#141413] font-medium hover:underline underline-offset-4">電磁的NDA条項（秘密保持特約・全4条）</button>
+            <button onclick="openLegal('minor')" class="text-left text-[#141413] font-medium hover:underline underline-offset-4">18歳未満・親権者同意ルール（同意書書式付）</button>
+            <button onclick="openLegal('tokushoho')" class="text-left text-[#141413] font-medium hover:underline underline-offset-4">特定商取引法に基づく表記</button>
+            <button onclick="openLegal('privacy')" class="text-left text-[#141413] font-medium hover:underline underline-offset-4">プライバシーポリシー</button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#575550] f-mono">
+        <span>© 2026 RELAY Operations Secretariat. All rights reserved.</span>
+        <span>Supabase RLS · 7日間検収エスクロー · 電磁的NDA足跡監査</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom 5-Tab Bar (< 768px) -->
+  <nav id="mob-nav" class="md:hidden fixed bottom-0 inset-x-0 h-[56px] bg-white border-t border-[#E2DFD7] z-30 grid grid-cols-5 text-[10px]"></nav>
+
+  <!-- Right Slide-Over Drawer (Full-screen on Mobile, 500px on Desktop) -->
+  <div id="drawer" onclick="closeDrawer()" class="hidden fixed inset-0 z-50 bg-[#141413]/45 justify-end">
+    <aside id="drawer-body" onclick="event.stopPropagation()" class="w-full sm:w-[500px] h-full bg-white sm:border-l border-[#E2DFD7] flex flex-col justify-between overflow-y-auto"></aside>
+  </div>
+
+  <!-- One-Click Electronic NDA Consent Modal -->
+  <div id="nda-modal" onclick="closeNdaModal()" class="hidden fixed inset-0 z-50 bg-[#141413]/55 items-center justify-center p-3.5">
+    <div onclick="event.stopPropagation()" class="w-full max-w-lg bg-white border border-[#141413] p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#E2DFD7]">
+        <span class="f-mono text-[11px] text-[#1B4332] font-semibold">ELECTRONIC NDA GATE · 電磁的秘密保持誓約</span>
+        <button onclick="closeNdaModal()" class="text-xs text-[#575550] hover:text-[#141413]">✕</button>
+      </div>
+      <h3 class="f-serif text-base sm:text-lg font-bold">【電磁的秘密保持誓約（NDA）への同意確認】</h3>
+      <p class="text-xs text-[#575550] leading-relaxed">ここから先は出品者の未公開コア設計が含まれます。「上記NDAに法的同意して核心設計を開示する」を押すと、以下の条件に法的同意したものとみなされます。</p>
+      <ol class="list-decimal pl-5 space-y-2 text-xs text-[#141413] bg-[#F3F1EC] border border-[#E2DFD7] p-3.5 leading-relaxed">
+        <li>開示された内容をRELAY上での買取・共同開発オファー検討以外の目的（無断での自社開発・出願・第三者共有）に一切使用しないこと（有効期間3年）。</li>
+        <li><strong>貴社の法人名と開示日時が「閲覧足跡ログ」として記録され、出品者のマイページへ即時通知されること。</strong></li>
+      </ol>
+      <div class="flex items-center justify-between text-xs pt-1">
+        <button onclick="closeNdaModal();openLegal('nda')" class="text-[#1B4332] underline underline-offset-4 font-medium">電磁的NDA条項（全4条）全文を確認 →</button>
+        <span class="f-mono text-[11px] text-[#575550]">RELAY-NDA-v1.0</span>
+      </div>
+      <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-3 border-t border-[#E2DFD7]">
+        <button onclick="closeNdaModal()" class="px-4 py-2.5 border border-[#E2DFD7] text-xs font-medium rounded-sm">キャンセル</button>
+        <button id="nda-confirm-btn" onclick="confirmNdaUnlock()" class="px-4 py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">上記NDAに法的同意して核心設計を開示する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Document Full-Text Viewer Modal (5 Tabs) -->
+  <div id="legal-modal" onclick="closeLegal()" class="hidden fixed inset-0 z-50 bg-[#141413]/55 items-center justify-center p-2.5 sm:p-6">
+    <div onclick="event.stopPropagation()" class="w-full max-w-4xl max-h-[90vh] bg-white border border-[#141413] flex flex-col">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-[#E2DFD7] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-4 h-4 bg-[#141413] text-white flex items-center justify-center text-[10px] f-serif font-bold">R</span>
+          <span class="f-serif font-bold text-sm">RELAY 法務・規約ドキュメント</span>
+        </div>
+        <button onclick="closeLegal()" class="px-3 py-1 border border-[#E2DFD7] text-xs hover:border-[#141413]">閉じる ✕</button>
+      </div>
+      <div id="legal-tabs" class="flex gap-1 overflow-x-auto no-sb px-4 sm:px-6 bg-[#F3F1EC] border-b border-[#E2DFD7]"></div>
+      <div id="legal-body" class="p-4 sm:p-7 overflow-y-auto text-xs sm:text-sm leading-relaxed space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Editorial Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-3 left-3 sm:left-auto sm:w-[420px] z-50 bg-[#141413] text-white text-xs px-4 py-3 rounded-sm border border-[#575550] leading-relaxed"></div>
+
+  <script>
+    // =========================================================================
+    // 1. SUPABASE PRODUCTION CONNECTION
+    // =========================================================================
+    const SUPABASE_URL = 'https://pkwhrjrwukhtvidsovcj.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_62UZlcqyPYSZckF7CpHweQ_rrfm3xas';
+
+    let sb = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      }
+    } catch (err) {
+      console.error('Supabase init error:', err);
+    }
+
+    // =========================================================================
+    // 2. SEED / FALLBACK DATA (Used when DB is empty or signed out)
+    // =========================================================================
+    const SEED_REPORTS = [
+      {
+        id: 'seed-r1', code: 'AUT-01', cat: '飲食・実店舗', term: '14ヶ月撤退',
+        inv: '¥17,800,000', loss: '-¥16,200,000', views: 3640, partId: 'seed-p2', isSeed: true,
+        title: '自家焙煎カフェ14ヶ月撤退の検死——豆リピート率52%でも資金枯渇した「坪家賃過大と大型焙煎機稼働率22%」の構造',
+        lead: '580万円の輸入焙煎機を導入し豆の品質評価は高水準を維持しながら、客席圧迫と平日昼の回転誤算で累積1,620万円の純損失に至った全記録。',
+        freeBody: '都内私鉄沿線・駅徒歩6分の16坪物件で開業。店舗奥4坪を焙煎区画に割いた結果、客席が14席に減少し週末の満席機会損失が常態化した。一方で店舗販売だけでは大型焙煎機は週7時間しか稼働せず、リース料と家賃が運転資金を圧迫した。しかし直輸入生豆の原価率は24%と極めて優秀であり、実店舗を持たないEC事業者や既存カフェへのレシピ移植であれば即座に利益を生む資産が残された。',
+        proAnalysis: '【敗因構造分析】損益分岐売上高が月228万円に対し、14席×平均客単価780円では平日回転率が1.4回転に留まり月商154〜192万円が上限となった。撤退時に焙煎機本体は中古売却済だが、14ヶ月かけて最適化した12種の焙煎温度曲線データと小ロット直輸入商社4社の口座引き継ぎ権を切り出しパーツ（MK-102：¥85,000）として出品。',
+        pl: [
+          ['開業2ヶ月', '¥1,920,000', '¥518,000', '¥1,960,000', '-¥558,000'],
+          ['開業8ヶ月', '¥1,540,000', '¥395,000', '¥1,820,000', '-¥675,000'],
+          ['最終14ヶ月', '¥1,740,000', '¥417,000', '¥1,660,000', '-¥337,000']
+        ]
+      },
+      {
+        id: 'seed-r2', code: 'AUT-02', cat: 'D2C・サブスク', term: '11ヶ月撤退',
+        inv: '¥9,500,000', loss: '-¥8,400,000', views: 2980, partId: 'seed-p3', isSeed: true,
+        title: '睡眠ケアD2Cサブスク11ヶ月撤退——初回980円施策による2回目離脱68%と獲得単価1.4万円のキャッシュフロー解剖',
+        lead: '3回目以降の定期継続率は84%に達しながら、SNS広告CPAの高騰で運転資金が限界を迎えた11ヶ月間の月次損益記録。',
+        freeBody: '国内GMP認定工場と独自配合サプリを開発。初回980円LPで月200件獲得したが割引目当て層の2回目解約が68%発生。一方、42本の広告ABテスト結果と継続顧客50名の購買動機デプス調査データは、既存販路を持つ企業にとって数百万の検証費を省ける即戦力資料となっている。',
+        proAnalysis: '【敗因構造分析】LTV確定前に月120万円のMeta広告を投下したことで先行赤字が膨張。初回3,480円オファーへ切り替えた最終11ヶ月目に単月黒字（+4万円）へ転換したものの手元資金が枯渇。検証済みの業界調査・広告ABテストDB（MK-103：¥60,000）および薬機法クリア済LP（MK-104：¥190,000）を分割出品。',
+        pl: [
+          ['開業3ヶ月', '¥980,000', '¥410,000', '¥1,420,000', '-¥850,000'],
+          ['開業7ヶ月', '¥1,650,000', '¥580,000', '¥1,510,000', '-¥440,000'],
+          ['最終11ヶ月', '¥1,390,000', '¥460,000', '¥890,000', '+¥40,000']
+        ]
+      },
+      {
+        id: 'seed-r3', code: 'AUT-03', cat: 'SaaS・開発', term: '18ヶ月中断',
+        inv: '¥5,600,000', loss: '-¥4,900,000', views: 4310, partId: 'seed-p1', isSeed: true,
+        title: '個人サロン向けLINE予約カルテSaaSの検死——月次解約率1.9%の完成度でも月額¥3,980では直販CACを回収不能',
+        lead: '導入62店舗から高評価を得たReact/Supabase予約基盤が、1店舗獲得コスト5.8万円の壁で新規営業を停止するまで。',
+        freeBody: 'ひとり美容室・整体院向けにLINE上で予約から施術写真カルテまで完結するSaaSを開発。月次継続率は98.1%と極めて高かったが、低単価ゆえWeb広告での直販獲得コスト回収に15ヶ月を要し個人開発資金が限界に到達。既存店舗網を持つ企業へのコード移植に最適。',
+        proAnalysis: '【敗因構造分析】プロダクト自体の品質は商用稼働レベルで安定しておりサーバー原価も月3.6万円以下。美容ディーラーや決済端末会社が自社顧客へバンドル提供すればCACゼロで即収益化できる構造。本番ソースコード一式（MK-101：¥480,000）を著作権譲渡付きで出品。',
+        pl: [
+          ['開業4ヶ月', '¥95,520', '¥28,000', '¥490,000', '-¥422,480'],
+          ['開業12ヶ月', '¥214,920', '¥34,000', '¥420,000', '-¥239,080'],
+          ['最終18ヶ月', '¥246,760', '¥36,000', '¥260,000', '-¥49,240']
+        ]
+      }
+    ];
+
+    const SEED_PARTS = [
+      {
+        id: 'seed-p1', code: 'MK-101', cat: 'ソースコード', price: 480000, orig: 5600000, views: 2840, reportId: 'seed-r3', isSeed: true,
+        title: '予約＆電子カルテSaaS 本番ソースコード一式（React / Supabase / LINE API）',
+        summary: '62店舗で実稼働した予約・カルテ・定期課金の本番コード一式。',
+        items: ['TypeScript + Tailwind + Supabase 全ソースコード＆商用著作権譲渡', 'LINE自動リマインド配信・LIFF予約画面・Stripe定期課金モジュール', '個人情報完全消去済のスキーマ定義書＆開発者引き継ぎ面談（90分）']
+      },
+      {
+        id: 'seed-p2', code: 'MK-102', cat: 'レシピ・仕入先', price: 85000, orig: 1400000, views: 1790, reportId: 'seed-r1', isSeed: true,
+        title: '自家焙煎カフェ 独自ブレンド焙煎プロファイル12種 ＆ 直輸入専門商社4社リスト',
+        summary: '14ヶ月間の焙煎記録と小ロット対応インポーター4社の取引条件資料。',
+        items: ['焙煎温度・排気曲線データ12種（浅煎り〜深煎り完全記録）', '小ロット30kg対応・生豆インポーター4社の取引条件表＆紹介状', '16坪店舗の実測座席回転率・損益分岐Excelシミュレーター']
+      },
+      {
+        id: 'seed-p3', code: 'MK-103', cat: '調査DB・検証録', price: 60000, orig: 1200000, views: 1530, reportId: 'seed-r2', isSeed: true,
+        title: '睡眠ケアD2C 広告ABテスト42本の実測CPA相関DB ＆ 継続顧客50名調査録',
+        summary: '42クリエイティブのCPA・2回目継続率データと継続者50名の調査録。',
+        items: ['広告42クリエイティブのCTR・CPA・2回目継続率シート', '3回以上継続ユーザー50名の購買動機アンケート集計（匿名化済）', '初回価格別（980円 vs 3,480円）LTV比較シミュレーション表']
+      },
+      {
+        id: 'seed-p4', code: 'MK-104', cat: 'LP・デザイン', price: 190000, orig: 2100000, views: 1210, reportId: 'seed-r2', isSeed: true,
+        title: '薬機法リーガルチェック通過済 機能性D2CランディングページFigma/HTML一式',
+        summary: 'CVR 3.8%を記録した薬機法監修済LPデザイン・コード・同梱チラシ一式。',
+        items: ['薬事監修クリア済のLP構成案＆Figmaデザインデータ', 'CVR 3.8%実証済のレスポンシブHTML/CSSコード＆離脱防止フォーム', '同梱ステップチラシ3種（初回・2回目・3回目用）入稿データ']
+      }
+    ];
+
+    const SEED_IDEAS = [
+      {
+        id: 'seed-i1', code: 'NXT-101', seg: '高校生（18歳未満）', creator: '高校2年生・個人開発（17歳）', isMinor: true,
+        askType: 'codev', price: 350000, terms: '開発支援スポンサー ¥350,000 ＋ 事業化ロイヤリティ 7%', views: 2140, corps: 24, isSeed: true,
+        title: '部活遠征・地方大会の「貸切バス空席・荷物枠」を近隣校同士で相乗り最適化する配車マッチング設計',
+        problem: '地方高校の運動部・吹奏楽部では1校15名規模の遠征でも大型バス1台（日額14〜18万円）を借り切るしかなく、部費高騰で大会出場を諦める部活が続出。県内14校の顧問教員へのヒアリングで「同日・同方面への遠征が年間38%重複している」事実を発見。',
+        core: '【NDA保護・核心設計】①公開大会日程PDFから同方面校を自動抽出するPythonルートクラスタリング試作コード ②道路運送法に抵触せず貸切バス事業者側が「複数校乗合契約」として適法運行できる旅行業連携スキーム図 ③県内バス会社3社から取得した閑散期割引＆相乗り見積もり回答書。'
+      },
+      {
+        id: 'seed-i2', code: 'NXT-102', seg: '高専生', creator: '高専4年生・機械情報工学科（19歳）', isMinor: false,
+        askType: 'both', price: 280000, terms: '企画・試作買取 ¥280,000 または 共同開発＋ロイヤリティ 8%', views: 1890, corps: 21, isSeed: true,
+        title: '町工場の金属・アクリル端材をスマホ撮影から図面寸法解析し、全国ロボコン部・試作開発者へ直販するAIマッチング',
+        problem: '金属加工工場では毎月数百kgのジュラルミン・アルミ端材が産廃費用を払って処分される一方、高専ロボコン部やハードウェア試作者は材料費高騰に苦しんでいる構造的ギャップに着目。',
+        core: '【NDA保護・核心設計】①基準マーカー横に端材を置いてスマホ撮影するだけで外寸・板厚・穴位置をJSON化する画像解析推論スクリプト（精度誤差±0.8mm実証済） ②工場側が産廃費を削減できるため送料を工場負担にしても利益が残る価格テーブル ③全国高専の部活・研究室へのダイレクト導入リスト。'
+      },
+      {
+        id: 'seed-i3', code: 'NXT-103', seg: '大学生', creator: '地方国立大3年・建築学専攻（21歳）', isMinor: false,
+        askType: 'buyout', price: 180000, terms: '企画・防音施工設計図一式買取 ¥180,000', views: 1420, corps: 15, isSeed: true,
+        title: '地方のシャッター空きガレージを初期費用19万円で「無人スマートロック防音スタジオ」へ転用する標準施工パッケージ',
+        problem: '地方都市で月1万円以下で放置されている鉄骨ガレージと、高校生・大学生が放課後に楽器練習やDIY作業をできる場所が皆無という現地120名調査から着想。',
+        core: '【NDA保護・核心設計】①既存シャッターを傷つけず原状回復可能な「入れ子式遮音パネル」DIY資材BOM表（実測-32dB減衰・資材原価18.6万円） ②予約連動スマートロック＋電流センサーによる無断延長検知フロー ③1時間450円貸しで初期投資を3.8ヶ月で回収する収支モデル。'
+      }
+    ];
+
+    const REVIVAL_TAGS = [
+      { code: 'REV-01', role: '撤退SaaS開発者（コード・運用実績保有）', need: '既存営業網・法人顧客基盤を持つ企業', split: '共同再生・売上シェア協議（成約時定額フィー ¥55,000〜 企業負担）', desc: '解約率1.9%の予約管理システムを保有。美容・整体・フィットネス等の代理店網を持つ企業と組み、再ローンチを目指すタッグ募集。' },
+      { code: 'REV-02', role: '大学生・高専生チーム（試作・調査データ保有）', need: '実証実験フィールド・資金スポンサー（Pro法人）', split: '共同開発・スポンサー契約（親権者同意2段階ゲート対応）', desc: '地域交通・端材循環・ローカル空間活用の検証済プロトタイプを保有。事業化予算と実証先を提供いただける法人パートナーを募集。' }
+    ];
+
+    // =========================================================================
+    // 3. FULL 5 LEGAL DOCUMENTS
+    // =========================================================================
+    const LEGAL_DOCS = {
+      terms: {
+        label: '1. 利用規約（全10条）',
+        html: `
+          <h3 class="f-serif text-lg font-bold">RELAY 利用規約</h3>
+          <p class="text-xs text-[#575550]">事業資産・知見継承および次世代アイデア共創プラットフォーム「RELAY（relay-jp.com）」公式規約</p>
+          <div class="space-y-3 text-xs leading-relaxed">
+            <p><strong>第1条（適用および目的）</strong> 本規約は、RELAY運営事務局（以下「当事務局」）が運営する「RELAY」（以下「本サービス」）の利用条件を定めます。本サービスは①撤退・縮小事業の収支・敗因分析記事（検死レポート）配信および再利用可能な事業資産（解体パーツ）譲渡マッチング、②高校生・高専生・大学生・個人クリエイター等による未公開企画（次世代アイデア）と法人会員との買取・共同開発マッチングの「場の提供および決済・契約成立の仲介」を行うものであり、当事務局は会員間契約の当事者とはなりません。</p>
+            <p><strong>第2条（会員登録および法人実名審査）</strong> Pro（法人・事業開発）プランおよびEnterpriseプランの登録には、法人番号・法人ドメインメールアドレス・担当者氏名等の実名審査を実施します。一般個人が法人と偽って登録する行為、およびアイデア盗用を目的とした登録を固く禁じます。18歳未満の出品には「18歳未満・親権者同意ルール」が優先適用されます。</p>
+            <p><strong>第3条（4段階会員プランおよび月額料金）</strong> ①Free（無料会員：月額0円）記事・パーツ・アイデア出品永久無料、概要閲覧。 ②Standard（個人会員：月額2,980円税込）検死レポート有料部分（月次PL実数・敗因分析）全文閲覧、100,000円以下の解体パーツ購入申込可（※次世代アイデアの核心開示・オファー不可）。 ③Pro（法人会員：定価月額14,800円税込／創設メンバー先着100社限定 月額9,800円税込）全レポート閲覧、全価格帯パーツ購入申込、電磁的NDA同意による次世代アイデア核心開示・買取・共同開発オファー可。 ④Enterprise（特別法人：月額49,800円税込〜）複数アカウント発行および自社課題テーマ公募機能。申込日を起算日として1ヶ月ごとにStripe自動更新され、更新日前日までの解約で翌月請求を停止します（日割返金不可）。</p>
+            <p><strong>第4条（検死レポート投稿および15%閲覧還元プール）</strong> 当事務局は、毎月のStandardおよびPro会員の月額会費売上（消費税・決済手数料控除後の純売上）の<strong>15%</strong>を「レポート還元プール」として計上し、有料会員の有効精読数シェアに応じて各執筆者へ按分付与します。</p>
+            <p><strong>第5条（解体パーツ出品・最低価格3万円・7日間検収エスクロー）</strong> 解体パーツの最低出品価格は<strong>30,000円（税込）</strong>とし、顧客個人データの完全消去を必須とします。代金決済後、データ受領通知日から<strong>7暦日以内（検収期間）</strong>に主要ファイル欠損や起動不能等の重大な不一致がある場合のみ異議申立て・返金が可能です。検収完了操作または7暦日経過をもって取引確定（現状有姿免責）とし、成約代金の<strong>15%（税込・最低手数料15,000円）</strong>を出品者受取額から控除します。</p>
+            <p><strong>第6条（次世代アイデア成約手数料・企業負担原則）</strong> ①企画買取成立時：合意買取対価とは別に、買取対価の<strong>15%（税込・最低手数料15,000円）</strong>をPro法人がシステム仲介手数料として負担し、出品者には買取対価の100%が精算されます。 ②共同開発・スポンサー契約成立時：合意書締結時点でPro法人が当事務局へ<strong>成約手数料55,000円（税込）［事業化予算100万円以上の案件は110,000円（税込）］</strong>を支払うものとし、成立後のロイヤリティ配分は当事者間の直接契約に従います。</p>
+            <p><strong>第7条（売上金・還元報酬の翌月末自動精算と6ヶ月未満ルール）</strong> 確定報酬残高が月末時点で<strong>3,000円以上</strong>に達した場合、<strong>翌月末日</strong>までに登録銀行口座へ振込手数料（実費）控除のうえ自動送金します。資金決済法遵守のため、3,000円未満であっても最初の報酬確定月から<strong>5ヶ月経過月末（最長保有6ヶ月未満）</strong>に残高がある場合は強制精算します。</p>
+            <p><strong>第8条（直接取引・中抜き禁止と違約金）</strong> 当事務局の仲介を経ずにサービス外で直接取引（中抜き）を行った会員は、本来発生すべき手数料相当額の<strong>2倍または金300,000円</strong>のいずれか高い金額を違約金として直ちに支払うものとします。</p>
+            <p><strong>第9条（免責および賠償上限）</strong> 当事務局に故意・重過失がある場合を除き、当事務局の損害賠償責任は過去3ヶ月間に当該会員が当事務局へ支払った利用料または手数料総額を上限とします。</p>
+            <p><strong>第10条（規約変更・準拠法・管轄）</strong> 日本法を準拠法とし、東京地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
+          </div>`
+      },
+      nda: {
+        label: '2. 電磁的NDA条項（全4条）',
+        html: `
+          <h3 class="f-serif text-lg font-bold">次世代アイデア核心開示に関する秘密保持特約（電磁的NDA条項）</h3>
+          <div class="space-y-3 text-xs leading-relaxed">
+            <p><strong>第1条（電磁的合意の成立および足跡監査ログの記録）</strong> Pro法人会員またはEnterprise会員（開示受領者）が次世代アイデア詳細画面において「上記NDAに法的同意して核心設計を開示する」ボタンを押下した時点で、当該出品者（情報開示者）との間に法的拘束力のある秘密保持契約が成立します。同時に、開示受領者の法人名・担当者ID・開示日時が監査ログとして記録され、出品者のマイページへ即時通知されます。</p>
+            <p><strong>第2条（秘密情報の範囲と除外事由）</strong> NDAゲート通過後に閲覧可能な核心構造、収益ロジック、試作コード、検証数値等一切の非公開情報を秘密情報とします。ただし公知情報、開示前からの正当保有情報、秘密情報に依拠せず独自開発したことをタイムスタンプ付き文書で立証できる情報は除外されます。</p>
+            <p><strong>第3条（目的外使用および無断出願の禁止）</strong> 開示受領者は、秘密情報を「本サービスを通じた出品者への買取または共同開発オファーの検討」の目的にのみ使用するものとし、正式契約締結なく自社事業化、類似開発、特許・実用新案・意匠・商標等の無断出願、または第三者への開示・漏洩を一切行ってはなりません。</p>
+            <p><strong>第4条（有効期間3年および違反時のログ開示）</strong> 本秘密保持義務は初回開示日から<strong>3年間</strong>（退会後も）存続します。違反が判明した場合、当事務局は直ちにアカウント強制退会処分を行うとともに、出品者の法的措置（差止・損害賠償請求）に必要なアクセス足跡監査ログ一式を開示します。</p>
+          </div>`
+      },
+      minor: {
+        label: '3. 18歳未満・親権者同意ルール',
+        html: `
+          <h3 class="f-serif text-lg font-bold">18歳未満（高校生・高専生等）の出品および親権者同意ガイドライン</h3>
+          <div class="space-y-3 text-xs leading-relaxed">
+            <p>RELAYでは、18歳未満の学生クリエイターが安全にアイデアを発表でき、かつ法人会員が未成年者取消権（民法第5条）のリスクなく安心して契約できるよう<strong>「2段階ゲート方式」</strong>を採用しています。</p>
+            <div class="p-3.5 bg-[#F3F1EC] border border-[#E2DFD7] space-y-1.5">
+              <p><strong>第1段階（アイデアの投稿・公開時）：本人登録のみで無料出品OK・実名非公開</strong><br>出品料は完全無料のため投稿時の書面郵送は不要です。公開画面にはペンネームと学年属性（例：高校2年生）のみ表示され、本名・学校名・住所は一切非公開となります。実名審査済みのPro法人オファー窓口のみ受付ます。</p>
+              <p><strong>第2段階（企業からオファー到着時）：交渉開始前に『親権者同意書』提出必須</strong><br>Pro法人から正式オファーが届いた際、具体的な交渉・契約締結へ進む前に当事務局所定の「親権者同意書」の提出および親権者ご本人への意思確認を必須とします。同意確認完了まで出品者の氏名・連絡先は企業へ開示されません。</p>
+            </div>
+            <h4 class="font-bold pt-2">【公式書式】親権者同意書フォーマット</h4>
+            <pre class="p-3.5 bg-[#FAF9F6] border border-[#E2DFD7] f-mono text-[11px] whitespace-pre-wrap leading-relaxed">                        親 権 者 同 意 書
+
+RELAY運営事務局 御中
+オファー対象法人：【オファー企業名】（契約締結時記載）
+
+私は、下記の未成年者（出品者）の親権者（法定代理人）として、未成年者が「RELAY利用規約」および「18歳未満の出品および親権者同意ガイドライン」に従い、下記対象アイデアに関して法人会員との条件交渉、権利譲渡契約または共同開発契約の締結、ならびに報酬の受領を行うことに同意いたします。
+
+【1. 出品者（未成年者）情報】
+・氏名：　　　　　　　　　　・生年月日：西暦　　　年　　月　　日（満　　歳）
+・現住所：〒
+・RELAY登録ID／対象アイデア管理番号：
+
+【2. 親権者（法定代理人）情報】※必ず親権者ご本人がご記入ください
+・同意日：2026年　　月　　日
+・親権者氏名（署名）：　　　　　　　　　　　　（続柄：　　）
+・現住所（出品者と同一の場合は「同上」）：
+・日中連絡可能な電話番号：　　　　　　　・メールアドレス：</pre>
+          </div>`
+      },
+      tokushoho: {
+        label: '4. 特定商取引法に基づく表記',
+        html: `
+          <h3 class="f-serif text-lg font-bold">特定商取引法に基づく表記（Stripe決済審査対応版）</h3>
+          <div class="tbl-wrap border border-[#E2DFD7]">
+            <table class="w-full text-xs text-left">
+              <tbody class="divide-y divide-[#E2DFD7]">
+                <tr><th class="p-3 bg-[#F3F1EC] w-36 sm:w-48 font-semibold">販売事業者名（屋号）</th><td class="p-3">RELAY運営事務局</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">運営統括責任者</th><td class="p-3">【運営統括責任者 本名フルネーム記載欄】</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">所在地</th><td class="p-3">請求があったら遅滞なく開示します</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">電話番号</th><td class="p-3">請求があったら遅滞なく開示します（※お問い合わせは下記メールまたはサイト内窓口にて承ります）</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">メールアドレス</th><td class="p-3 f-mono">support@relay-jp.com</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">販売価格・手数料</th><td class="p-3 space-y-1">
+                  <div><strong>1. 月額会員プラン（税込）</strong>：Free 0円 ／ Standard 月額2,980円 ／ Pro 定価月額14,800円（創設先着100社：月額9,800円） ／ Enterprise 月額49,800円〜</div>
+                  <div><strong>2. 解体パーツ売買</strong>：各出品ページ表示価格（税込30,000円以上）。出品者仲介手数料：成約代金の15%（最低15,000円・精算時控除）</div>
+                  <div><strong>3. 次世代アイデア成約手数料（Pro法人負担）</strong>：企画買取時は買取対価の15%（最低15,000円）／ 共同開発契約成立時は成約手数料55,000円（予算100万円以上は110,000円）</div>
+                </td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">代金以外の必要料金</th><td class="p-3">インターネット通信料、出品者精算時の銀行振込手数料（実費）、銀行振込決済時の振込手数料</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">支払方法・支払時期</th><td class="p-3">クレジットカード決済（Stripe：初回申込時および毎月同日自動決済）、個別仲介取引における請求リンク決済または銀行振込（発行後7日以内）</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">役務・商品の引渡時期</th><td class="p-3">月額プラン：決済完了後即時。解体パーツ：決済完了後原則3営業日以内にデータ引渡し。アイデア仲介：成約決済および親権者同意書確認後即時。</td></tr>
+                <tr><th class="p-3 bg-[#F3F1EC] font-semibold">解約・検収・返金条件</th><td class="p-3">月額プランは決済後の返金不可（次回更新日前日までの解約で翌月請求停止）。解体パーツはデータ受領通知日から<strong>7暦日以内（検収期間内）</strong>に主要ファイル欠損・起動不能等の重大な不一致が確認された場合のみ全額返金対応。検収完了後または7暦日経過後の返金不可。</td></tr>
+              </tbody>
+            </table>
+          </div>`
+      },
+      privacy: {
+        label: '5. プライバシーポリシー',
+        html: `
+          <h3 class="f-serif text-lg font-bold">プライバシーポリシー（個人情報およびNDA監査ログ保護方針）</h3>
+          <div class="space-y-3 text-xs leading-relaxed">
+            <p><strong>1. 取得する情報</strong> 当事務局は、アカウント登録情報、決済連携識別子、Pro法人実名審査情報、18歳未満出品者の親権者同意確認書類、および電磁的NDA同意時のアクセス監査ログ（法人名・ユーザーID・開示日時）を適法に取得します。</p>
+            <p><strong>2. 利用目的とNDA足跡通知</strong> 取得した情報は、本人確認、不正・盗用防止、料金決済、報酬精算のほか、<strong>次世代アイデア核心設計が開示された際に出品者マイページへ「閲覧法人名および開示日時」を通知する監査機能</strong>のために利用します。</p>
+            <p><strong>3. 18歳未満の出品者情報の厳格保護</strong> 18歳未満の会員の本名・在籍学校名・住所・親権者連絡先は非公開領域で厳重に管理し、親権者同意書の確認が完了し正式契約手続きへ移行するまで、オファー企業を含む第三者へ一切開示しません。</p>
+            <p><strong>4. 安全管理および開示・訂正請求</strong> 通信のSSL暗号化およびアクセス権限分離を実施し、ご本人からの個人情報開示・訂正・利用停止請求には法令に基づき遅滞なく対応します（窓口：support@relay-jp.com）。</p>
+          </div>`
+      }
+    };
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    const st = {
+      sec: 'home',
+      previewTier: 'free', // 'free' | 'standard' | 'pro'
+      menu: false,
+      rId: null,
+      mCat: 'すべて',
+      iFilter: 'すべて',
+      deskType: 'idea', // 'idea' | 'part' | 'report'
+      myTab: 'analytics', // 'analytics' | 'offers' | 'auth'
+      authMode: 'login', // 'login' | 'signup'
+      drawerType: null,
+      drawerId: null,
+      pendingNdaId: null,
+      legalKey: 'terms',
+      dbConnected: false,
+      user: null,
+      profile: null,
+      reports: [...SEED_REPORTS],
+      assets: [...SEED_PARTS],
+      ideas: [...SEED_IDEAS],
+      unlockedSecrets: {}, // ideaId -> { core_architecture, monetization_logic, prototype_note }
+      localUnlockedNda: {}, // fallback when viewing seed ideas without DB row
+      footprints: [],
+      offers: [],
+      sentOffersMap: {},
+      simPrice: 280000,
+      simReads: 450,
+      proRemaining: 63,
+      seeding: false,
+      submitting: false
+    };
+
+    const SECTIONS = [
+      { id: 'home', num: '01', name: '総合トップ', url: 'relay-jp.com', desc: '撤退事業資産の継承×次世代アイデア共創の総合ハブ' },
+      { id: 'reports', num: '02', name: '検死レポート', url: 'relay-jp.com/reports', desc: '撤退事業の敗因分析と月次PL実数（Std ¥2,980〜全文）' },
+      { id: 'market', num: '03', name: '解体パーツ取引所', url: 'relay-jp.com/market', desc: '最低3万円・7日間検収エスクロー付パーツ売買' },
+      { id: 'ideas', num: '04', name: '次世代アイデア共創', url: 'relay-jp.com/ideas', desc: '高校生・高専生・大学生・個人の企画×Pro法人NDA開示' },
+      { id: 'revival', num: '05', name: '共同再生タッグ', url: 'relay-jp.com/revival', desc: '撤退資産の再起動＆学生・個人と法人の共創マッチング' },
+      { id: 'pricing', num: '06', name: '料金・出品デスク', url: 'relay-jp.com/pricing', desc: '4段階会員プラン・手数料規定・DB出品フォーム' },
+      { id: 'mypage', num: '07', name: '会員マイページ', url: 'relay-jp.com/mypage', desc: 'ログイン・視聴数・企業NDA足跡ログ・受信オファー' }
+    ];
+
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function calcPartFee(price) {
+      return Math.max(15000, Math.round(Number(price || 0) * 0.15));
+    }
+
+    // Effective tier merges real Supabase profile when logged in + preview toggle
+    function getEffectiveTier() {
+      if (st.profile && st.profile.plan) {
+        if (st.profile.plan === 'pro' || st.profile.plan === 'enterprise') return 'pro';
+        if (st.profile.plan === 'standard') return 'standard';
+      }
+      return st.previewTier;
+    }
+
+    function isVerifiedProUser() {
+      if (st.profile && (st.profile.plan === 'pro' || st.profile.plan === 'enterprise') && st.profile.is_verified_corp) {
+        return true;
+      }
+      // Allow interactive testing when user switched previewTier to 'pro'
+      return st.previewTier === 'pro';
+    }
+
+    // =========================================================================
+    // 5. SUPABASE DATA LOADING & RPC ACTIONS
+    // =========================================================================
+    async function initSupabase() {
+      if (!sb) {
+        document.getElementById('db-status-text').textContent = 'クライアント初期化失敗（オフライン表示）';
+        renderChrome();
+        renderMain();
+        return;
+      }
+
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        st.user = session?.user || null;
+        if (st.user) await loadProfile();
+      } catch (e) {
+        console.warn('Session check warning:', e);
+      }
+
+      sb.auth.onAuthStateChange(async (_event, session) => {
+        st.user = session?.user || null;
+        if (st.user) {
+          await loadProfile();
+        } else {
+          st.profile = null;
+          st.footprints = [];
+          st.offers = [];
+        }
+        await loadAllMarketData();
+        renderChrome();
+        renderMain();
+      });
+
+      await loadAllMarketData();
+      renderChrome();
+      renderMain();
+    }
+
+    async function loadProfile() {
+      if (!sb || !st.user) return;
+      const { data, error } = await sb.from('profiles').select('*').eq('id', st.user.id).single();
+      if (!error && data) {
+        st.profile = data;
+      }
+      await Promise.all([loadFootprints(), loadOffers()]);
+    }
+
+    async function loadFootprints() {
+      if (!sb || !st.user) return;
+      const { data, error } = await sb
+        .from('nda_footprints')
+        .select('id, idea_id, viewer_company_name, nda_version, agreed_at')
+        .eq('idea_author_id', st.user.id)
+        .order('agreed_at', { ascending: false })
+        .limit(30);
+      if (!error && Array.isArray(data)) {
+        st.footprints = data;
+      }
+    }
+
+    async function loadOffers() {
+      if (!sb || !st.user) return;
+      const { data, error } = await sb
+        .from('offers')
+        .select('*')
+        .or(`seller_id.eq.${st.user.id},buyer_id.eq.${st.user.id}`)
+        .order('created_at', { ascending: false })
+        .limit(30);
+      if (!error && Array.isArray(data)) {
+        st.offers = data;
+      }
+    }
+
+    async function loadAllMarketData() {
+      if (!sb) return;
+      try {
+        const [rRes, aRes, iRes] = await Promise.all([
+          sb.from('reports').select('*').eq('is_published', true).order('created_at', { ascending: false }),
+          sb.from('assets').select('*').order('created_at', { ascending: false }),
+          sb.from('ideas').select('*').order('created_at', { ascending: false })
+        ]);
+
+        const hasDbError = rRes.error || aRes.error || iRes.error;
+        st.dbConnected = !hasDbError;
+
+        if (!hasDbError) {
+          const dbReports = (rRes.data || []).map((row, idx) => ({
+            id: row.id,
+            code: `DB-R${String(idx + 1).padStart(2, '0')}`,
+            cat: row.industry || '事業検死',
+            term: row.duration_text || '撤退記録',
+            inv: '公開データ準拠',
+            loss: row.loss_amount_text || '-¥0',
+            views: row.view_count || 0,
+            partId: null,
+            isSeed: false,
+            authorId: row.author_id,
+            title: row.title,
+            lead: row.free_summary.slice(0, 95),
+            freeBody: row.free_summary,
+            proAnalysis: null,
+            pl: []
+          }));
+
+          // Fetch secrets if paid member or own report
+          const tier = getEffectiveTier();
+          if (tier === 'standard' || tier === 'pro' || st.user) {
+            const { data: secRows } = await sb.from('report_secrets').select('*');
+            if (Array.isArray(secRows)) {
+              const secMap = {};
+              secRows.forEach(s => { secMap[s.report_id] = s; });
+              dbReports.forEach(rep => {
+                const s = secMap[rep.id];
+                if (s) {
+                  rep.proAnalysis = `${s.fatal_cause_detail}\n\n【再利用可能知見】${s.reusable_lesson}`;
+                  rep.pl = Array.isArray(s.pl_data_json) ? s.pl_data_json : [];
+                }
+              });
+            }
+          }
+
+          const dbAssets = (aRes.data || []).map((row, idx) => ({
+            id: row.id,
+            code: `DB-M${String(idx + 101).padStart(3, '0')}`,
+            cat: row.category || '事業資産',
+            price: row.price_yen || 30000,
+            orig: (row.price_yen || 30000) * 4,
+            views: row.view_count || 0,
+            reportId: row.related_report_id || null,
+            isSeed: false,
+            authorId: row.author_id,
+            title: row.title,
+            summary: row.summary,
+            items: Array.isArray(row.included_items) && row.included_items.length ? row.included_items : [row.summary]
+          }));
+
+          const dbIdeas = (iRes.data || []).map((row, idx) => ({
+            id: row.id,
+            code: `DB-N${String(idx + 101).padStart(3, '0')}`,
+            seg: row.author_attribute || '個人・学生',
+            creator: row.author_attribute || '個人・学生クリエイター',
+            isMinor: Boolean(row.is_minor_project),
+            askType: row.preferred_scheme || 'both',
+            price: 250000,
+            terms: row.budget_scale_text || '共同開発・買取相談',
+            views: row.view_count || 0,
+            corps: row.nda_unlock_count || 0,
+            isSeed: false,
+            authorId: row.author_id,
+            title: row.title,
+            problem: row.public_pitch,
+            core: null
+          }));
+
+          // Merge DB rows at top + Seed rows when DB has few items
+          st.reports = [...dbReports, ...SEED_REPORTS];
+          st.assets = [...dbAssets, ...SEED_PARTS];
+          st.ideas = [...dbIdeas, ...SEED_IDEAS];
+        }
+
+        document.getElementById('db-status-text').textContent = st.dbConnected
+          ? `Supabase接続済（DB件数: 検死${rRes.data?.length || 0} / パーツ${aRes.data?.length || 0} / アイデア${iRes.data?.length || 0}）`
+          : 'DB未初期化または確認中（サンプル表示中）';
+      } catch (e) {
+        document.getElementById('db-status-text').textContent = '接続待機中（サンプル表示中）';
+      }
+    }
+
+    async function seedInitialSampleData() {
+      if (!sb || !st.user) {
+        notify('Supabaseにデータを投入するには、先にマイページからログインしてください。');
+        go('mypage', { myTab: 'auth' });
+        return;
+      }
+      if (st.seeding) return;
+      st.seeding = true;
+      renderMain();
+
+      try {
+        const uid = st.user.id;
+        const { data: insRep, error: rErr } = await sb.from('reports').insert({
+          author_id: uid,
+          title: '【初期投入】地方クラフトベーカリー13ヶ月撤退の検死——仕込み時間過多と原価率38%の記録',
+          industry: '飲食・実店舗',
+          loss_amount_text: '-¥7,400,000',
+          duration_text: '13ヶ月撤退',
+          free_summary: '深夜3時仕込みによる人件費増と午後売上の失速で13ヶ月目に事業整理を行った実記録。自家製天然酵母の配合比率データと設備レイアウト図面を資産化。',
+          view_count: 120
+        }).select().single();
+        if (rErr) throw rErr;
+
+        if (insRep) {
+          await sb.from('report_secrets').insert({
+            report_id: insRep.id,
+            pl_data_json: [
+              ['開業2ヶ月', '¥1,180,000', '¥448,000', '¥1,120,000', '-¥388,000'],
+              ['開業7ヶ月', '¥1,320,000', '¥488,000', '¥1,290,000', '-¥458,000'],
+              ['最終13ヶ月', '¥1,110,000', '¥410,000', '¥940,000', '-¥240,000']
+            ],
+            fatal_cause_detail: '1日120焼成を前提とした仕込み動線に対し、実需は平日65焼成前後で推移。',
+            reusable_lesson: '冷凍生地ベースへ切り替えることで朝仕込み時間を2.5時間短縮可能。'
+          });
+        }
+
+        const { error: aErr } = await sb.from('assets').insert({
+          author_id: uid,
+          related_report_id: insRep?.id || null,
+          title: '【初期投入】天然酵母パン配合レシピ帳 ＆ 省スペース厨房レイアウト図面一式',
+          category: 'レシピ・仕入先',
+          price_yen: 55000,
+          summary: '加水率・発酵温度ログと12坪厨房の動線図面。7日間検収エスクロー対象。',
+          included_items: ['配合比率・発酵温度シート一式', '厨房レイアウト図面（個人情報消去済）'],
+          view_count: 85
+        });
+        if (aErr) throw aErr;
+
+        const { data: insIdea, error: iErr } = await sb.from('ideas').insert({
+          author_id: uid,
+          author_attribute: '大学生・地域コミュニティ企画',
+          is_minor_project: false,
+          title: '【初期投入】商店街の空きシャッターを週末だけ「学生ポップアップ書店・ZINE棚」として開く仕組み',
+          category: '地域共創・リテール',
+          public_pitch: 'シャッター街の空き区画と、ZINEや自作本を作りたい学生・個人クリエイターを週末単位で繋ぐマイクロ出店モデル。',
+          preferred_scheme: 'both',
+          budget_scale_text: '共同開発または企画買取 ¥200,000',
+          view_count: 150,
+          nda_unlock_count: 0
+        }).select().single();
+        if (iErr) throw iErr;
+
+        if (insIdea) {
+          await sb.from('idea_secrets').insert({
+            idea_id: insIdea.id,
+            core_architecture: '①QRチェックイン式の無人棚割管理シート ②週末2日間限定の簡易保険・鍵受け渡しフロー',
+            monetization_logic: '出店枠利用料＋ZINE売上連動手数料で空き区画の固定費を相殺する二段モデル。',
+            prototype_note: '学内イベントでの実証アンケート48件を反映済。'
+          });
+        }
+
+        await loadAllMarketData();
+        notify('初期サンプルデータ（検死レポート・解体パーツ・次世代アイデア）をSupabaseへ投入しました。');
+      } catch (err) {
+        notify('サンプル投入エラー: ' + (err.message || err));
+      } finally {
+        st.seeding = false;
+        renderMain();
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (!sb) return notify('Supabaseクライアントが初期化されていません。');
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      st.submitting = true;
+      renderMain();
+
+      try {
+        if (st.authMode === 'signup') {
+          const displayName = document.getElementById('auth-name').value.trim() || 'RELAY会員';
+          const companyName = document.getElementById('auth-company').value.trim() || null;
+          const userCategory = document.getElementById('auth-category').value;
+          const isMinor = document.getElementById('auth-minor')?.checked || false;
+
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                display_name: displayName,
+                company_name: companyName,
+                user_category: userCategory,
+                is_minor: isMinor
+              }
+            }
+          });
+          if (error) throw error;
+          if (data.session) {
+            notify('会員登録とログインが完了しました。');
+          } else {
+            notify('確認メールを送信しました。メール内の認証リンクを押した後、ログインしてください。');
+          }
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          notify('ログインしました。');
+        }
+      } catch (err) {
+        notify('認証エラー: ' + (err.message || err));
+      } finally {
+        st.submitting = false;
+        renderChrome();
+        renderMain();
+      }
+    }
+
+    async function handleSignOut() {
+      if (!sb) return;
+      await sb.auth.signOut();
+      st.user = null;
+      st.profile = null;
+      st.unlockedSecrets = {};
+      notify('ログアウトしました。');
+      renderChrome();
+      renderMain();
+    }
+
+    async function submitRealListing(e) {
+      e.preventDefault();
+      if (!sb || !st.user) {
+        notify('出品をデータベースに保存するにはログインが必要です。マイページからログインしてください。');
+        go('mypage', { myTab: 'auth' });
+        return;
+      }
+
+      st.submitting = true;
+      renderMain();
+
+      try {
+        const uid = st.user.id;
+        if (st.deskType === 'idea') {
+          const title = document.getElementById('f-idea-title').value.trim();
+          const attr = document.getElementById('f-idea-attr').value;
+          const isMinor = document.getElementById('f-idea-minor').checked;
+          const scheme = document.getElementById('f-idea-scheme').value;
+          const budget = document.getElementById('f-idea-budget').value.trim();
+          const pitch = document.getElementById('f-idea-pitch').value.trim();
+          const core = document.getElementById('f-idea-core').value.trim();
+
+          const { data: created, error } = await sb.from('ideas').insert({
+            author_id: uid,
+            author_attribute: attr,
+            is_minor_project: isMinor,
+            title,
+            category: attr,
+            public_pitch: pitch,
+            preferred_scheme: scheme,
+            budget_scale_text: budget || '共同開発・買取相談',
+            view_count: 0,
+            nda_unlock_count: 0
+          }).select().single();
+          if (error) throw error;
+
+          if (created) {
+            const { error: sErr } = await sb.from('idea_secrets').insert({
+              idea_id: created.id,
+              core_architecture: core,
+              monetization_logic: budget || '条件協議',
+              prototype_note: isMinor ? '18歳未満案件・親権者同意2段階ゲート適用' : '標準契約適用'
+            });
+            if (sErr) throw sErr;
+          }
+
+          await loadAllMarketData();
+          notify('次世代アイデア（公開概要＋NDA保護の核心設計）をSupabaseへ登録しました。');
+          go('ideas');
+        } else if (st.deskType === 'part') {
+          const title = document.getElementById('f-part-title').value.trim();
+          const cat = document.getElementById('f-part-cat').value;
+          const price = parseInt(document.getElementById('f-part-price').value, 10);
+          const summary = document.getElementById('f-part-summary').value.trim();
+          const itemsRaw = document.getElementById('f-part-items').value.trim();
+
+          if (isNaN(price) || price < 30000) {
+            throw new Error('解体パーツの最低出品価格は ¥30,000 です。');
+          }
+
+          const items = itemsRaw
+            ? itemsRaw.split('\n').map(s => s.trim()).filter(Boolean)
+            : [summary];
+
+          const { error } = await sb.from('assets').insert({
+            author_id: uid,
+            title,
+            category: cat,
+            price_yen: price,
+            summary,
+            included_items: items,
+            view_count: 0,
+            status: 'active'
+          });
+          if (error) throw error;
+
+          await loadAllMarketData();
+          notify('解体パーツをSupabaseへ出品しました（7日間検収エスクロー・手数料15%適用）。');
+          go('market');
+        } else {
+          const title = document.getElementById('f-rep-title').value.trim();
+          const industry = document.getElementById('f-rep-ind').value;
+          const duration = document.getElementById('f-rep-dur').value.trim() || '12ヶ月撤退';
+          const loss = document.getElementById('f-rep-loss').value.trim() || '-¥3,000,000';
+          const freeSummary = document.getElementById('f-rep-free').value.trim();
+          const fatalCause = document.getElementById('f-rep-cause').value.trim();
+          const lesson = document.getElementById('f-rep-lesson').value.trim();
+
+          const { data: created, error } = await sb.from('reports').insert({
+            author_id: uid,
+            title,
+            industry,
+            duration_text: duration,
+            loss_amount_text: loss,
+            free_summary: freeSummary,
+            view_count: 0,
+            is_published: true
+          }).select().single();
+          if (error) throw error;
+
+          if (created) {
+            const { error: rsErr } = await sb.from('report_secrets').insert({
+              report_id: created.id,
+              pl_data_json: [
+                ['撤退6ヶ月前', '公開データ参照', '原価算定中', '固定費算定中', loss],
+                ['撤退最終月', '公開データ参照', '原価算定中', '固定費算定中', loss]
+              ],
+              fatal_cause_detail: fatalCause,
+              reusable_lesson: lesson
+            });
+            if (rsErr) throw rsErr;
+          }
+
+          await loadAllMarketData();
+          notify('検死レポート（公開前半＋有料会員向け敗因・再生知見）をSupabaseへ登録しました。');
+          go('reports');
+        }
+      } catch (err) {
+        notify('出品エラー: ' + (err.message || err));
+      } finally {
+        st.submitting = false;
+        renderMain();
+      }
+    }
+
+    async function bumpViewCount(kind, item) {
+      item.views = (item.views || 0) + 1;
+      if (!item.isSeed && sb) {
+        try {
+          await sb.rpc('increment_view_count', { p_kind: kind, p_target_id: item.id });
+        } catch (_e) {
+          // ignore non-critical view counter error
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. CHROME & NAVIGATION RENDERING
+    // =========================================================================
+    function toggleMenu(e) {
+      e.stopPropagation();
+      st.menu = !st.menu;
+      renderChrome();
+    }
+    document.addEventListener('click', () => {
+      if (st.menu) { st.menu = false; renderChrome(); }
+    });
+
+    async function setPreviewTier(tier) {
+      st.previewTier = tier;
+      renderChrome();
+      await loadAllMarketData();
+      renderMain();
+      if (st.drawerId) renderDrawer();
+      const map = {
+        free: 'Free（¥0）閲覧モード：検死レポート後半とアイデア核心設計はロックされます。',
+        standard: 'Standard（月額¥2,980）閲覧モード：検死レポート全文と10万円以下のパーツ購入が解放されます（※アイデア核心開示は不可）。',
+        pro: 'Pro法人（創設¥9,800）閲覧モード：全パーツ購入に加え、電磁的NDA同意による次世代アイデア核心開示・オファーが可能です。'
+      };
+      notify(map[tier]);
+    }
+
+    function go(sec, opts = {}) {
+      st.sec = sec;
+      st.menu = false;
+      st.rId = opts.rId || null;
+      if (opts.mCat) st.mCat = opts.mCat;
+      if (opts.iFilter) st.iFilter = opts.iFilter;
+      if (opts.deskType) st.deskType = opts.deskType;
+      if (opts.myTab) st.myTab = opts.myTab;
+      renderChrome();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderChrome() {
+      const cur = SECTIONS.find(s => s.id === st.sec) || SECTIONS[0];
+      document.getElementById('hdr-sec').textContent = cur.name;
+      document.getElementById('hdr-tri').style.transform = st.menu ? 'rotate(180deg)' : 'rotate(0deg)';
+
+      const eff = getEffectiveTier();
+      document.getElementById('tier-free').className = `px-1.5 sm:px-2 py-1 rounded-sm font-medium ${eff === 'free' ? 'bg-[#141413] text-white' : 'text-[#575550]'}`;
+      document.getElementById('tier-std').className = `px-1.5 sm:px-2 py-1 rounded-sm font-medium ${eff === 'standard' ? 'bg-[#141413] text-white' : 'text-[#575550]'}`;
+      document.getElementById('tier-pro').className = `px-1.5 sm:px-2 py-1 rounded-sm font-medium ${eff === 'pro' ? 'bg-[#1B4332] text-white' : 'text-[#575550]'}`;
+
+      const badge = document.getElementById('hdr-badge');
+      const authLabel = document.getElementById('hdr-auth-label');
+      if (st.user) {
+        authLabel.textContent = st.profile?.display_name || 'マイページ';
+        badge.textContent = String(st.offers.length);
+      } else {
+        authLabel.textContent = 'ログイン / マイページ';
+        badge.textContent = String(st.footprints.length);
+      }
+
+      const sessEl = document.getElementById('session-status-text');
+      if (st.user) {
+        const planStr = (st.profile?.plan || 'free').toUpperCase();
+        const corpStr = st.profile?.is_verified_corp ? '法人認証済' : '一般/未承認';
+        sessEl.textContent = `ログイン中: ${st.user.email}（プラン:${planStr} / ${corpStr}）`;
+      } else {
+        sessEl.textContent = `閲覧権限: ${eff.toUpperCase()}（ログインするとDB投稿・足跡保存が有効）`;
+      }
+
+      const menuEl = document.getElementById('sw-menu');
+      menuEl.classList.toggle('hidden', !st.menu);
+      menuEl.innerHTML = SECTIONS.map(s => `
+        <button onclick="go('${s.id}')" class="w-full px-4 py-3 text-left flex items-start gap-3 hover:bg-[#FAF9F6] transition-colors ${s.id === st.sec ? 'bg-[#F3F1EC]' : ''}">
+          <span class="f-mono text-xs text-[#575550] pt-0.5">${s.num}</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-semibold text-[#141413]">${s.name}</span>
+              <span class="f-mono text-[10px] text-[#575550]">${s.url}</span>
+            </div>
+            <p class="text-[11px] text-[#575550] mt-0.5 leading-snug">${s.desc}</p>
+          </div>
+        </button>
+      `).join('');
+
+      const mobTabs = [
+        { id: 'home', label: 'トップ', icon: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>' },
+        { id: 'reports', label: '検死記事', icon: '<path d="M4 6h16M4 12h16M4 18h10"/>' },
+        { id: 'market', label: 'パーツ取引', icon: '<path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>' },
+        { id: 'ideas', label: 'アイデア共創', icon: '<path d="M12 2a7 7 0 00-4 12.7V17a1 1 0 001 1h6a1 1 0 001-1v-2.3A7 7 0 0012 2zm-2 19h4"/>' },
+        { id: 'mypage', label: 'マイページ', badge: st.offers.length || st.footprints.length, icon: '<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>' }
+      ];
+      document.getElementById('mob-nav').innerHTML = mobTabs.map(t => {
+        const active = st.sec === t.id;
+        return `
+          <button onclick="go('${t.id}')" class="relative flex flex-col items-center justify-center gap-0.5 h-full ${active ? 'text-[#1B4332] border-t-2 border-[#1B4332] font-semibold' : 'text-[#575550]'}">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${t.icon}</svg>
+            <span>${t.label}</span>
+            ${t.badge ? `<span class="absolute top-1 right-2.5 px-1 bg-[#1B4332] text-white f-mono text-[9px] rounded-sm">${t.badge}</span>` : ''}
+          </button>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. MAIN SECTION RENDERER
+    // =========================================================================
+    function renderMain() {
+      const app = document.getElementById('app');
+      const effTier = getEffectiveTier();
+
+      // 01: HOME HUB
+      if (st.sec === 'home') {
+        app.innerHTML = `
+          <div class="grid grid-cols-2 md:grid-cols-4 bg-white border border-[#E2DFD7] divide-x divide-y md:divide-y-0 divide-[#E2DFD7] mb-6">
+            <div class="p-3.5">
+              <span class="text-[11px] text-[#575550] block">検死レポート＆解体パーツ</span>
+              <span class="f-mono text-base sm:text-lg font-semibold">${st.reports.length + st.assets.length} 件</span>
+            </div>
+            <div class="p-3.5">
+              <span class="text-[11px] text-[#575550] block">次世代アイデア（学生・個人）</span>
+              <span class="f-mono text-base sm:text-lg font-semibold text-[#1B4332]">${st.ideas.length} 企画</span>
+            </div>
+            <div class="p-3.5">
+              <span class="text-[11px] text-[#575550] block">Pro法人創設枠（¥9,800/月）</span>
+              <span class="f-mono text-base sm:text-lg font-semibold">残り ${st.proRemaining} / 100社</span>
+            </div>
+            <div class="p-3.5">
+              <span class="text-[11px] text-[#575550] block">7日間検収・NDA足跡保護</span>
+              <span class="f-mono text-base sm:text-lg font-semibold text-[#1B4332]">RLS 稼働</span>
+            </div>
+          </div>
+
+          <section class="bg-white border border-[#E2DFD7] p-5 sm:p-8 mb-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="f-mono text-[11px] tracking-wider text-[#1B4332] font-semibold">RELAY MARKETPLACE · relay-jp.com</span>
+              <span class="f-mono text-[11px] text-[#575550]">表示権限: <strong class="text-[#141413] uppercase">${effTier}</strong></span>
+            </div>
+            <h1 class="f-serif h-hero font-bold">未完の事業資産と、次世代の才能を次の走者へ繋ぐ。</h1>
+            <p class="text-xs sm:text-sm text-[#575550] mt-2.5 leading-relaxed max-w-4xl">撤退・縮小事業の月次PL（損益）と再利用パーツを引き継ぐ「資産継承市場」と、資金なき高校生・高専生・大学生・個人の鋭い原案にPro法人が資本と開発力を繋ぐ「次世代アイデア共創市場」を単一基盤に統合。出品はすべて永久無料、閲覧企業の足跡はマイページに記録されます。</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-6 pt-5 border-t border-[#E2DFD7]">
+              <div class="p-4 bg-[#FAF9F6] border border-[#E2DFD7] flex flex-col justify-between">
+                <div>
+                  <span class="f-mono text-[10px] text-[#575550]">02 · AUTOPSY REPORTS</span>
+                  <h2 class="f-serif text-sm sm:text-base font-bold mt-0.5">撤退事業の検死レポート</h2>
+                  <p class="text-xs text-[#575550] mt-1 leading-relaxed">月次PL実数と敗因構造を解剖。会費純売上の15%を精読シェアに応じて執筆者へ還元。</p>
+                </div>
+                <button onclick="go('reports')" class="mt-4 px-3 py-2 bg-[#141413] text-white text-xs font-medium rounded-sm text-left flex justify-between items-center"><span>検死レポートを読む</span><span>→</span></button>
+              </div>
+              <div class="p-4 bg-[#FAF9F6] border border-[#E2DFD7] flex flex-col justify-between">
+                <div>
+                  <span class="f-mono text-[10px] text-[#575550]">03 · DISMANTLED ASSETS</span>
+                  <h2 class="f-serif text-sm sm:text-base font-bold mt-0.5">解体パーツ取引所</h2>
+                  <p class="text-xs text-[#575550] mt-1 leading-relaxed">コード・レシピ・調査DBを¥30,000〜分割譲渡。7日間検収エスクロー・手数料15%（最低¥15,000）。</p>
+                </div>
+                <button onclick="go('market')" class="mt-4 px-3 py-2 bg-white border border-[#141413] text-[#141413] text-xs font-medium rounded-sm text-left flex justify-between items-center"><span>解体パーツを探す</span><span>→</span></button>
+              </div>
+              <div class="p-4 bg-[#F3F1EC] border border-[#1B4332]/40 flex flex-col justify-between">
+                <div>
+                  <span class="f-mono text-[10px] text-[#1B4332] font-semibold">04 · NEXT-GEN CO-CREATION</span>
+                  <h2 class="f-serif text-sm sm:text-base font-bold mt-0.5">次世代アイデア共創</h2>
+                  <p class="text-xs text-[#575550] mt-1 leading-relaxed">高校生・大学生・個人の原案を3重ロック保護。18歳未満は親権者同意2段階ゲートを適用。</p>
+                </div>
+                <button onclick="go('ideas')" class="mt-4 px-3 py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm text-left flex justify-between items-center"><span>次世代アイデアを見る</span><span>→</span></button>
+              </div>
+            </div>
+          </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 space-y-3 min-w-0">
+              <div class="flex items-center justify-between pb-2 border-b border-[#E2DFD7]">
+                <h2 class="f-serif text-base font-bold">検死レポート</h2>
+                <button onclick="go('reports')" class="text-xs text-[#575550] hover:text-[#141413]">一覧へ →</button>
+              </div>
+              ${st.reports.slice(0, 3).map(r => `
+                <article onclick="go('reports',{rId:'${r.id}'})" class="bg-white border border-[#E2DFD7] p-4 hover:border-[#141413] cursor-pointer transition-colors">
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span class="text-[#575550]"><strong class="f-mono text-[#141413]">${escapeHtml(r.code)}</strong> · ${escapeHtml(r.cat)}（${escapeHtml(r.term)}）</span>
+                    <span class="f-mono text-[#9B2C2C] font-semibold">純損失 ${escapeHtml(r.loss)}</span>
+                  </div>
+                  <h3 class="f-serif text-sm sm:text-base font-bold leading-snug">${escapeHtml(r.title)}</h3>
+                  <div class="mt-2 pt-2 border-t border-[#E2DFD7] flex items-center justify-between text-[11px] text-[#575550]">
+                    <span class="f-mono">視聴 ${Number(r.views || 0).toLocaleString()} PV</span>
+                    <span class="text-[#1B4332] font-medium">月次PL・詳細を見る →</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+
+            <div class="lg:col-span-6 space-y-3 min-w-0">
+              <div class="flex items-center justify-between pb-2 border-b border-[#E2DFD7]">
+                <h2 class="f-serif text-base font-bold">次世代アイデア（Pro法人NDA保護）</h2>
+                <button onclick="go('ideas')" class="text-xs text-[#1B4332] font-medium hover:underline">一覧へ →</button>
+              </div>
+              ${st.ideas.slice(0, 3).map(item => `
+                <article onclick="openDrawer('idea','${item.id}')" class="bg-white border border-[#E2DFD7] p-4 hover:border-[#1B4332] cursor-pointer transition-colors">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] mb-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="f-mono font-semibold text-[#1B4332]">${escapeHtml(item.code)}</span>
+                      <span class="px-1.5 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] font-medium">${escapeHtml(item.creator)}</span>
+                      ${item.isMinor ? `<span class="px-1.5 py-0.5 bg-[#1B4332]/10 text-[#1B4332] font-medium">親権者同意2段階</span>` : ''}
+                    </div>
+                    <span class="f-mono text-[#575550]">NDA開示 ${Number(item.corps || 0)}社</span>
+                  </div>
+                  <h3 class="f-serif text-sm sm:text-base font-bold leading-snug">${escapeHtml(item.title)}</h3>
+                  <div class="mt-2 pt-2 border-t border-[#E2DFD7] flex items-center justify-between text-[11px]">
+                    <span class="f-mono text-[#141413] truncate">${escapeHtml(item.terms)}</span>
+                    <span class="text-[#1B4332] font-medium shrink-0 ml-2">詳細・NDA →</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 02: AUTOPSY REPORTS
+      else if (st.sec === 'reports') {
+        const canReadFull = effTier === 'standard' || effTier === 'pro';
+        if (!st.rId) {
+          app.innerHTML = `
+            <div class="mb-5 pb-4 border-b border-[#E2DFD7] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span class="f-mono text-[11px] text-[#575550]">02 · relay-jp.com/reports</span>
+                <h1 class="f-serif h-sec font-bold mt-0.5">撤退事業の検死レポート図書館</h1>
+                <p class="text-xs text-[#575550] mt-1">Standard（¥2,980/月）以上で月次PL実数・致命傷分析が解放されます。会費純売上の15%を精読シェアに応じて執筆者へ還元。</p>
+              </div>
+              <span class="f-mono text-xs px-2.5 py-1 bg-white border border-[#E2DFD7] shrink-0">${canReadFull ? '全文・PL解放中' : 'Free（前半公開）'}</span>
+            </div>
+            <div class="space-y-4">
+              ${st.reports.map(r => `
+                <article onclick="go('reports',{rId:'${r.id}'})" class="bg-white border border-[#E2DFD7] p-5 sm:p-6 hover:border-[#141413] cursor-pointer transition-colors">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+                    <span class="text-[#575550]"><strong class="f-mono text-[#141413]">${escapeHtml(r.code)}</strong> · ${escapeHtml(r.cat)} · ${escapeHtml(r.term)}</span>
+                    <span class="f-mono">投資 ${escapeHtml(r.inv)} / <strong class="text-[#9B2C2C]">純損失 ${escapeHtml(r.loss)}</strong></span>
+                  </div>
+                  <h2 class="f-serif text-base sm:text-lg font-bold leading-snug">${escapeHtml(r.title)}</h2>
+                  <p class="text-xs text-[#575550] mt-2 leading-relaxed">${escapeHtml(r.lead)}</p>
+                  <div class="mt-3 pt-3 border-t border-[#E2DFD7] flex items-center justify-between text-[11px]">
+                    <span class="f-mono text-[#575550]">視聴 ${Number(r.views || 0).toLocaleString()} PV · 15%還元プール対象</span>
+                    <span class="font-medium text-[#1B4332]">レポート本文と月次PLを開く →</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          const r = st.reports.find(x => x.id === st.rId) || st.reports[0];
+          bumpViewCount('report', r);
+          const part = st.assets.find(p => p.id === r.partId);
+          const hasSecret = Boolean(r.proAnalysis || (r.pl && r.pl.length));
+
+          app.innerHTML = `
+            <div class="max-w-3xl mx-auto min-w-0">
+              <button onclick="go('reports')" class="text-xs text-[#575550] hover:text-[#141413] mb-4 inline-flex items-center gap-1">← 検死レポート一覧へ戻る</button>
+              <article class="bg-white border border-[#E2DFD7] p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-3 mb-4 border-b border-[#E2DFD7]">
+                  <span class="f-mono text-[#575550]">${escapeHtml(r.code)} · ${escapeHtml(r.cat)} · 視聴 ${Number(r.views || 0).toLocaleString()} PV</span>
+                  <span class="f-mono">投資 ${escapeHtml(r.inv)} / <strong class="text-[#9B2C2C]">損失 ${escapeHtml(r.loss)}</strong></span>
+                </div>
+                <h1 class="f-serif h-sec font-bold">${escapeHtml(r.title)}</h1>
+                <p class="text-xs sm:text-sm text-[#575550] mt-3 leading-relaxed">${escapeHtml(r.lead)}</p>
+
+                <h2 class="f-serif text-base font-bold mt-6 mb-2">1. 撤退までの経緯（無料公開パート）</h2>
+                <p class="text-xs sm:text-sm leading-[1.85] text-[#141413] whitespace-pre-line">${escapeHtml(r.freeBody)}</p>
+
+                ${canReadFull && hasSecret ? `
+                  <div class="mt-7 pt-6 border-t border-[#E2DFD7] space-y-6">
+                    ${r.pl && r.pl.length ? `
+                      <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                          <h2 class="f-serif text-base font-bold">2. 月次損益計算書（PL実数テーブル）</h2>
+                          <span class="f-mono text-[11px] text-[#1B4332] font-semibold">${effTier.toUpperCase()}権限で解放済（横スワイプ可）</span>
+                        </div>
+                        <div class="tbl-wrap border border-[#E2DFD7]">
+                          <table class="w-full min-w-[480px] text-xs f-mono text-left">
+                            <thead class="bg-[#F3F1EC] border-b border-[#E2DFD7] font-sans text-[#575550]">
+                              <tr><th class="p-2.5">対象月</th><th class="p-2.5 text-right">売上高</th><th class="p-2.5 text-right">売上原価</th><th class="p-2.5 text-right">固定費・広告</th><th class="p-2.5 text-right">営業損益</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#E2DFD7]">
+                              ${r.pl.map(row => `<tr><td class="p-2.5 font-sans">${escapeHtml(row[0])}</td><td class="p-2.5 text-right">${escapeHtml(row[1])}</td><td class="p-2.5 text-right">${escapeHtml(row[2])}</td><td class="p-2.5 text-right">${escapeHtml(row[3])}</td><td class="p-2.5 text-right font-semibold ${String(row[4]).startsWith('+') ? 'text-[#1B4332]' : 'text-[#9B2C2C]'}">${escapeHtml(row[4])}</td></tr>`).join('')}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    ${r.proAnalysis ? `
+                      <div>
+                        <h2 class="f-serif text-base font-bold mb-2">3. 敗因構造分析と再利用可能知見</h2>
+                        <p class="text-xs sm:text-sm leading-[1.85] text-[#141413] whitespace-pre-line">${escapeHtml(r.proAnalysis)}</p>
+                      </div>
+                    ` : ''}
+
+                    ${part ? `
+                      <div class="p-4 bg-[#FAF9F6] border border-[#1B4332]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                          <span class="f-mono text-[10px] text-[#1B4332] font-semibold block">LINKED DISMANTLED ASSET</span>
+                          <p class="text-xs sm:text-sm font-semibold mt-0.5">${escapeHtml(part.title)}</p>
+                          <span class="f-mono text-xs text-[#575550]">譲渡価格 ¥${Number(part.price).toLocaleString()}（7日間検収エスクロー対象）</span>
+                        </div>
+                        <button onclick="openDrawer('part','${part.id}')" class="px-4 py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm shrink-0">切り出しパーツ明細を見る →</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : `
+                  <div class="mt-7 p-5 bg-[#F3F1EC] border border-[#141413] space-y-3">
+                    <div class="f-mono text-[10px] text-[#1B4332] font-semibold">STANDARD (¥2,980) OR PRO (¥9,800) REQUIRED</div>
+                    <h3 class="f-serif text-base font-bold">月次PL実数テーブル・敗因構造分析は有料会員限定です</h3>
+                    <p class="text-xs text-[#575550] leading-relaxed">個人向けの<strong>Standard会員（月額¥2,980）</strong>以上で全レポートの損益実数と10万円以下の小型パーツ購入権が解放されます（Supabase上の<code>report_secrets</code>はRLSにより有料会員・投稿者本人以外へ返却されません）。</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      <button onclick="setPreviewTier('standard')" class="px-4 py-2.5 bg-[#141413] text-white text-xs font-medium rounded-sm">Standard（¥2,980）で全文解放を試す</button>
+                      <button onclick="setPreviewTier('pro')" class="px-4 py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">Pro法人（¥9,800）で試す</button>
+                    </div>
+                  </div>
+                `}
+              </article>
+            </div>
+          `;
+        }
+      }
+
+      // 03: DISMANTLED PARTS MARKETPLACE
+      else if (st.sec === 'market') {
+        const cats = ['すべて', 'ソースコード', 'レシピ・仕入先', '調査DB・検証録', 'LP・デザイン'];
+        const list = st.mCat === 'すべて' ? st.assets : st.assets.filter(p => p.cat === st.mCat);
+        app.innerHTML = `
+          <div class="mb-5 pb-4 border-b border-[#E2DFD7]">
+            <span class="f-mono text-[11px] text-[#575550]">03 · relay-jp.com/market</span>
+            <h1 class="f-serif h-sec font-bold mt-0.5">解体パーツ取引所（最低出品 ¥30,000〜 / 7日間検収エスクロー）</h1>
+            <p class="text-xs text-[#575550] mt-1">Standard会員（¥2,980）は<strong>¥100,000以下</strong>のパーツ購入申込が可能、Pro法人会員（¥9,800）は全価格帯の購入仲介が可能です。仲介手数料15%（最低¥15,000）・現状有姿免責。</p>
+            <div class="flex gap-2 overflow-x-auto no-sb mt-4">
+              ${cats.map(c => `<button onclick="go('market',{mCat:'${c}'})" class="px-3 py-1.5 text-xs border shrink-0 rounded-sm ${st.mCat === c ? 'bg-[#141413] text-white border-[#141413]' : 'bg-white border-[#E2DFD7] text-[#575550]'}">${c}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map(p => {
+              const stdOk = Number(p.price) <= 100000;
+              return `
+                <div onclick="openDrawer('part','${p.id}')" class="bg-white border border-[#E2DFD7] p-5 flex flex-col justify-between hover:border-[#141413] cursor-pointer transition-colors">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pb-2.5 border-b border-[#E2DFD7]">
+                      <span class="f-mono font-semibold">${escapeHtml(p.code)} · ${escapeHtml(p.cat)}</span>
+                      <span class="px-2 py-0.5 ${stdOk ? 'bg-[#F3F1EC] text-[#141413]' : 'bg-[#1B4332]/10 text-[#1B4332]'} font-mono text-[10px] font-medium">${stdOk ? 'Standard ¥2,980〜購入可' : 'Pro法人限定（10万円超）'}</span>
+                    </div>
+                    <h2 class="f-serif text-sm sm:text-base font-bold leading-snug mt-3">${escapeHtml(p.title)}</h2>
+                    <p class="text-xs text-[#575550] mt-1.5">${escapeHtml(p.summary || '')}</p>
+                  </div>
+                  <div class="mt-5 pt-3 border-t border-[#E2DFD7] flex items-baseline justify-between">
+                    <div>
+                      <span class="f-mono text-base sm:text-lg font-semibold">¥${Number(p.price).toLocaleString()}</span>
+                      <span class="f-mono text-[11px] text-[#575550] ml-2">視聴 ${Number(p.views || 0).toLocaleString()} PV</span>
+                    </div>
+                    <span class="text-xs font-medium text-[#1B4332]">監査明細・エスクロー →</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // 04: NEXT-GEN IDEA CO-CREATION
+      else if (st.sec === 'ideas') {
+        const filters = ['すべて', '高校生（18歳未満）', '高専生', '大学生'];
+        const list = st.iFilter === 'すべて'
+          ? st.ideas
+          : st.ideas.filter(i => String(i.seg || '').includes(st.iFilter.replace('（18歳未満）', '')));
+
+        app.innerHTML = `
+          <div class="bg-white border border-[#E2DFD7] p-5 sm:p-6 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="f-mono text-[11px] text-[#1B4332] font-semibold">04 · NEXT-GEN IDEA CO-CREATION · 出品料 ¥0</span>
+              <span class="f-mono text-[11px] text-[#575550]">盗用防止3重ロック（法人実名審査 × 電磁的NDA × 足跡即時通知）</span>
+            </div>
+            <h1 class="f-serif h-sec font-bold">次世代アイデア共創市場（高校生・高専生・大学生・個人 × Pro法人）</h1>
+            <p class="text-xs text-[#575550] mt-1.5 leading-relaxed">素性のわからない個人によるアイデア盗用を防ぐため、FreeおよびStandard（個人・¥2,980）では核心設計を開示できません。法人審査を通過した<strong>Pro法人会員のみワンクリック電磁的NDA（3年間秘密保持・目的外使用禁止・足跡ログ記録）に同意のうえ開示・オファーが可能</strong>です。18歳未満案件は交渉開始前に事務局が「親権者同意書」を取得します。</p>
+            <div class="flex gap-2 overflow-x-auto no-sb mt-4 pt-4 border-t border-[#E2DFD7]">
+              ${filters.map(f => `<button onclick="go('ideas',{iFilter:'${f}'})" class="px-3 py-1.5 text-xs border shrink-0 rounded-sm ${st.iFilter === f ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-[#FAF9F6] border-[#E2DFD7] text-[#575550]'}">${f}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map(item => {
+              const isUnlocked = Boolean(st.unlockedSecrets[item.id] || st.localUnlockedNda[item.id]);
+              return `
+                <article onclick="openDrawer('idea','${item.id}')" class="bg-white border border-[#E2DFD7] p-5 flex flex-col justify-between hover:border-[#1B4332] cursor-pointer transition-colors">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] pb-3 border-b border-[#E2DFD7]">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="f-mono font-semibold text-[#1B4332]">${escapeHtml(item.code)}</span>
+                        <span class="px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] font-medium">${escapeHtml(item.creator)}</span>
+                      </div>
+                      ${item.isMinor ? `<span class="px-2 py-0.5 bg-[#1B4332]/10 text-[#1B4332] font-medium">18歳未満・親権者同意2段階ゲート</span>` : `<span class="px-2 py-0.5 bg-[#F3F1EC] text-[#575550]">成人学生・個人</span>`}
+                    </div>
+                    <h2 class="f-serif text-base sm:text-lg font-bold leading-snug mt-3">${escapeHtml(item.title)}</h2>
+                    <p class="text-xs text-[#575550] mt-2 leading-relaxed">${escapeHtml(item.problem)}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-[#E2DFD7] space-y-2">
+                    <div class="flex items-center justify-between text-xs gap-2">
+                      <span class="text-[#575550] shrink-0">希望条件:</span>
+                      <span class="f-mono font-semibold truncate">${escapeHtml(item.terms)}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] bg-[#FAF9F6] px-3 py-1.5 border border-[#E2DFD7]">
+                      <span class="f-mono text-[#575550]">視聴 <strong class="text-[#141413]">${Number(item.views || 0).toLocaleString()}</strong> · NDA開示 <strong class="text-[#1B4332]">${Number(item.corps || 0)}社</strong></span>
+                      <span class="font-medium text-[#1B4332]">${isUnlocked ? 'NDA開示済 →' : '核心設計・NDA →'}</span>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // 05: CO-REVIVAL & CO-CREATION MATCHING
+      else if (st.sec === 'revival') {
+        app.innerHTML = `
+          <div class="mb-6 pb-4 border-b border-[#E2DFD7]">
+            <span class="f-mono text-[11px] text-[#575550]">05 · relay-jp.com/revival</span>
+            <h1 class="f-serif h-sec font-bold mt-0.5">共同再生タッグ ＆ 共創パートナー募集</h1>
+            <p class="text-xs text-[#575550] mt-1">「プロダクトや知見はあるが販売・資本網がない側」と「事業基盤・資金を持つPro法人」が組んで再起動・事業化する共創ボードです。</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${REVIVAL_TAGS.map(t => `
+              <div class="bg-white border border-[#E2DFD7] p-5 flex flex-col justify-between space-y-4">
+                <div>
+                  <span class="f-mono text-[11px] text-[#1B4332] font-semibold">${t.code}</span>
+                  <h2 class="f-serif text-base font-bold mt-1">${t.role}</h2>
+                  <p class="text-xs text-[#575550] mt-2 leading-relaxed">${t.desc}</p>
+                  <div class="mt-3 pt-3 border-t border-[#E2DFD7] text-xs space-y-1">
+                    <div><span class="text-[#575550]">求めるパートナー：</span><strong>${t.need}</strong></div>
+                    <div><span class="text-[#575550]">条件・手数料目安：</span><span class="f-mono">${t.split}</span></div>
+                  </div>
+                </div>
+                <button onclick="go('pricing',{deskType:'idea'})" class="w-full py-2.5 bg-[#141413] text-white text-xs font-medium rounded-sm">この枠で無料出品・共創募集を始める →</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // 06: 4-TIER PRICING & REAL DB SUBMISSION DESK
+      else if (st.sec === 'pricing') {
+        const partFee = calcPartFee(st.simPrice);
+        const ideaBuyFee = Math.max(15000, Math.round(st.simPrice * 0.15));
+
+        app.innerHTML = `
+          <div class="mb-6 pb-4 border-b border-[#E2DFD7]">
+            <span class="f-mono text-[11px] text-[#575550]">06 · relay-jp.com/pricing</span>
+            <h1 class="f-serif h-sec font-bold mt-0.5">4段階会員プラン ＆ 本番DB出品デスク</h1>
+            <p class="text-xs text-[#575550] mt-1">検死レポート・解体パーツ・次世代アイデアの出品はすべて永久無料（Free）。ログイン中のアカウントでSupabaseへ直接登録できます。</p>
+          </div>
+
+          <!-- 4-Tier Pricing Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white border border-[#E2DFD7] p-5 flex flex-col justify-between">
+              <div>
+                <span class="f-mono text-[11px] text-[#575550]">TIER 01 · 出品者・一般読者</span>
+                <h2 class="f-serif text-lg font-bold mt-1">Free</h2>
+                <div class="f-mono text-2xl font-semibold mt-2">¥0 <span class="text-xs font-normal text-[#575550]">/ 月</span></div>
+                <ul class="mt-4 pt-4 border-t border-[#E2DFD7] space-y-1.5 text-xs">
+                  <li>・全出品<strong>永久無料</strong>（実名/学校名非公開可）</li>
+                  <li>・検死レポート前半・概要閲覧</li>
+                  <li>・マイページで視聴数＆NDA足跡ログ確認</li>
+                </ul>
+              </div>
+              <button onclick="setPreviewTier('free')" class="mt-5 w-full py-2 border border-[#141413] text-xs font-medium rounded-sm ${effTier === 'free' ? 'bg-[#141413] text-white' : 'bg-white text-[#141413]'}">Free表示で試す</button>
+            </div>
+
+            <div class="bg-white border border-[#E2DFD7] p-5 flex flex-col justify-between">
+              <div>
+                <span class="f-mono text-[11px] text-[#575550]">TIER 02 · 開業準備・個人事業主</span>
+                <h2 class="f-serif text-lg font-bold mt-1">Standard <span class="text-xs font-normal">（個人）</span></h2>
+                <div class="f-mono text-2xl font-semibold mt-2">¥2,980 <span class="text-xs font-normal text-[#575550]">/ 月</span></div>
+                <ul class="mt-4 pt-4 border-t border-[#E2DFD7] space-y-1.5 text-xs">
+                  <li>・検死レポート全文＆<strong>月次PL実数全解放</strong></li>
+                  <li>・<strong>¥100,000以下</strong>の解体パーツ購入申込可</li>
+                  <li class="text-[#9B2C2C] font-medium">× アイデア核心開示（NDA）は不可</li>
+                </ul>
+              </div>
+              <button onclick="setPreviewTier('standard')" class="mt-5 w-full py-2 border border-[#141413] text-xs font-medium rounded-sm ${effTier === 'standard' ? 'bg-[#141413] text-white' : 'bg-white text-[#141413]'}">Standard表示で試す</button>
+            </div>
+
+            <div class="bg-white border-2 border-[#1B4332] p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="f-mono text-[11px] text-[#1B4332] font-semibold">TIER 03 · 法人実名審査</span>
+                  <span class="px-1.5 py-0.5 bg-[#1B4332] text-white f-mono text-[10px]">残${st.proRemaining}枠</span>
+                </div>
+                <h2 class="f-serif text-lg font-bold mt-1">Pro <span class="text-xs font-normal">（法人）</span></h2>
+                <div class="mt-2">
+                  <span class="f-mono text-xs text-[#575550] line-through block">定価 ¥14,800 / 月</span>
+                  <span class="f-mono text-2xl font-semibold text-[#1B4332]">¥9,800</span> <span class="text-xs text-[#575550]">/ 月（創設100社）</span>
+                </div>
+                <ul class="mt-4 pt-4 border-t border-[#E2DFD7] space-y-1.5 text-xs">
+                  <li>・全PL閲覧＆<strong>全価格帯パーツ購入権</strong></li>
+                  <li>・<strong>次世代アイデア電磁的NDA開示＆オファー</strong></li>
+                  <li>・18歳未満案件の親権者同意ゲート対応</li>
+                </ul>
+              </div>
+              <button onclick="setPreviewTier('pro')" class="mt-5 w-full py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm">Pro法人表示で試す</button>
+            </div>
+
+            <div class="bg-[#F3F1EC] border border-[#E2DFD7] p-5 flex flex-col justify-between">
+              <div>
+                <span class="f-mono text-[11px] text-[#575550]">TIER 04 · 大企業新規事業</span>
+                <h2 class="f-serif text-lg font-bold mt-1">Enterprise</h2>
+                <div class="f-mono text-2xl font-semibold mt-2">¥49,800〜 <span class="text-xs font-normal text-[#575550]">/ 月</span></div>
+                <ul class="mt-4 pt-4 border-t border-[#E2DFD7] space-y-1.5 text-xs">
+                  <li>・Pro全権限 ＋ 複数担当者アカウント</li>
+                  <li>・自社課題テーマを提示してアイデア公募</li>
+                </ul>
+              </div>
+              <button onclick="notify('Enterprise先行案内を受け付けました（support@relay-jp.com）。')" class="mt-5 w-full py-2 bg-white border border-[#141413] text-xs font-medium rounded-sm">先行案内を希望</button>
+            </div>
+          </div>
+
+          <!-- Real DB Submission Form + Simulator -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white border border-[#E2DFD7] p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#E2DFD7]">
+                <div>
+                  <h2 class="f-serif text-base font-bold">出品フォーム（出品無料・Supabaseへ直接保存）</h2>
+                  <p class="text-[11px] text-[#575550]">${st.user ? `ログイン中: ${escapeHtml(st.user.email)}` : '※未ログインの場合は先にマイページからログインしてください'}</p>
+                </div>
+                <div class="flex gap-1 text-xs">
+                  <button type="button" onclick="go('pricing',{deskType:'idea'})" class="px-2.5 py-1.5 border rounded-sm ${st.deskType === 'idea' ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-[#FAF9F6] border-[#E2DFD7]'}">アイデア</button>
+                  <button type="button" onclick="go('pricing',{deskType:'part'})" class="px-2.5 py-1.5 border rounded-sm ${st.deskType === 'part' ? 'bg-[#141413] text-white border-[#141413]' : 'bg-[#FAF9F6] border-[#E2DFD7]'}">パーツ</button>
+                  <button type="button" onclick="go('pricing',{deskType:'report'})" class="px-2.5 py-1.5 border rounded-sm ${st.deskType === 'report' ? 'bg-[#141413] text-white border-[#141413]' : 'bg-[#FAF9F6] border-[#E2DFD7]'}">検死記事</button>
+                </div>
+              </div>
+
+              <form onsubmit="submitRealListing(event)" class="space-y-3.5 text-xs">
+                ${st.deskType === 'idea' ? `
+                  <div>
+                    <label class="block font-medium mb-1">企画タイトル</label>
+                    <input id="f-idea-title" required placeholder="例：学食の余剰食材を夕方17時に学生へ定額シェアする仕組み" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block font-medium mb-1">出品者属性（公開表示用・実名/学校名は非公開）</label>
+                      <select id="f-idea-attr" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm">
+                        <option value="高校生（18歳未満）">高校生（18歳未満）</option>
+                        <option value="高専生">高専生</option>
+                        <option value="大学生">大学生</option>
+                        <option value="個人クリエイター">個人クリエイター</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block font-medium mb-1">希望する共創・譲渡形態</label>
+                      <select id="f-idea-scheme" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm">
+                        <option value="both">共同開発・企画買取どちらも相談可</option>
+                        <option value="codev">共同開発・スポンサー希望</option>
+                        <option value="buyout">企画買取希望</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1">希望条件・予算規模の目安</label>
+                    <input id="f-idea-budget" placeholder="例：企画買取 ¥200,000 または 共同開発＋ロイヤリティ 5%" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1">公開概要（着眼した課題・調査背景）</label>
+                    <textarea id="f-idea-pitch" rows="3" required placeholder="現場で気づいた課題や検証のきっかけを入力してください。" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"></textarea>
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1 text-[#1B4332]">核心設計・試作コード・収益ロジック（NDA同意済Pro法人のみ閲覧可・DB分離保存）</label>
+                    <textarea id="f-idea-core" rows="3" required placeholder="Pro法人が電磁的NDAに同意した後にのみ開示されるコア設計を入力してください。" class="w-full px-3 py-2 border border-[#1B4332]/50 bg-[#FAF9F6] rounded-sm"></textarea>
+                  </div>
+                  <label class="flex items-start gap-2 pt-1 cursor-pointer">
+                    <input id="f-idea-minor" type="checkbox" class="mt-0.5" />
+                    <span>出品者は<strong>18歳未満</strong>です（交渉開始前に事務局が親権者同意書を取得する2段階ゲートに同意します）。</span>
+                  </label>
+                ` : st.deskType === 'part' ? `
+                  <div>
+                    <label class="block font-medium mb-1">解体パーツ名</label>
+                    <input id="f-part-title" required placeholder="例：ECショップ向け自動在庫連携スクリプト＆顧客セグメント分析シート" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block font-medium mb-1">カテゴリ</label>
+                      <select id="f-part-cat" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm">
+                        <option value="ソースコード">ソースコード</option>
+                        <option value="レシピ・仕入先">レシピ・仕入先</option>
+                        <option value="調査DB・検証録">調査DB・検証録</option>
+                        <option value="LP・デザイン">LP・デザイン</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block font-medium mb-1">譲渡価格（税込・最低 ¥30,000）</label>
+                      <input id="f-part-price" type="number" min="30000" step="1000" value="80000" required class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm f-mono" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1">概要（現状有姿・7日間検収エスクロー対象）</label>
+                    <textarea id="f-part-summary" rows="2" required placeholder="資産の概要と動作環境を入力してください（顧客個人情報は含めないでください）。" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"></textarea>
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1">同梱ファイル・引き継ぎ項目（1行1項目）</label>
+                    <textarea id="f-part-items" rows="3" placeholder="プログラムコード一式&#10;セットアップ手順書" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"></textarea>
+                  </div>
+                ` : `
+                  <div>
+                    <label class="block font-medium mb-1">検死レポートタイトル</label>
+                    <input id="f-rep-title" required placeholder="例：予約制スタジオ9ヶ月撤退の検死——初期内装費回収遅延の記録" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label class="block font-medium mb-1">業種・領域</label>
+                      <select id="f-rep-ind" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm">
+                        <option value="飲食・実店舗">飲食・実店舗</option>
+                        <option value="D2C・サブスク">D2C・サブスク</option>
+                        <option value="SaaS・開発">SaaS・開発</option>
+                        <option value="地域・その他">地域・その他</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block font-medium mb-1">撤退・中断期間</label>
+                      <input id="f-rep-dur" value="12ヶ月撤退" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                    </div>
+                    <div>
+                      <label class="block font-medium mb-1">純損失額目安</label>
+                      <input id="f-rep-loss" value="-¥4,500,000" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm f-mono" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1">無料公開パート（撤退経緯の要約）</label>
+                    <textarea id="f-rep-free" rows="3" required class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"></textarea>
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1">致命傷となった敗因分析（有料会員限定・15%還元プール対象）</label>
+                    <textarea id="f-rep-cause" rows="2" required class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"></textarea>
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1">次に活かす再利用可能知見</label>
+                    <input id="f-rep-lesson" required class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                  </div>
+                `}
+
+                <button type="submit" disabled="${st.submitting}" class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm hover:bg-[#1B4332] transition-colors disabled:opacity-50">
+                  ${st.submitting ? 'Supabaseへ保存中...' : '無料で出品をSupabaseへ登録する →'}
+                </button>
+              </form>
+            </div>
+
+            <!-- Right Fee & Revenue Simulator -->
+            <div class="lg:col-span-5 bg-white border border-[#E2DFD7] p-5 sm:p-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-4 text-xs">
+                <h2 class="f-serif text-base font-bold pb-3 border-b border-[#E2DFD7]">手数料・手取り試算シミュレーター</h2>
+                <div>
+                  <div class="flex justify-between mb-1.5"><span>対象金額（買取対価 / パーツ価格）</span><span class="f-mono font-semibold">¥${st.simPrice.toLocaleString()}</span></div>
+                  <input type="range" min="30000" max="1000000" step="10000" value="${st.simPrice}" oninput="st.simPrice=+this.value;renderMain()" class="w-full" />
+                </div>
+                <div class="p-4 bg-[#F3F1EC] border border-[#E2DFD7] space-y-2">
+                  <div class="flex justify-between"><span>パーツ売却時・出品者手取り（15%・最低¥15,000控除）</span><span class="f-mono font-semibold text-[#1B4332]">¥${(st.simPrice - partFee).toLocaleString()}</span></div>
+                  <div class="flex justify-between text-[#575550]"><span>パーツ仲介手数料</span><span class="f-mono">¥${partFee.toLocaleString()}</span></div>
+                  <div class="pt-2 border-t border-[#E2DFD7] flex justify-between"><span>アイデア買取時・出品者受取（100%受領）</span><span class="f-mono font-semibold text-[#141413]">¥${st.simPrice.toLocaleString()}</span></div>
+                  <div class="flex justify-between text-[#575550]"><span>アイデア買取時・企業負担手数料（15%・最低¥15,000）</span><span class="f-mono">+¥${ideaBuyFee.toLocaleString()}</span></div>
+                  <div class="flex justify-between text-[#575550]"><span>共同開発成約時・企業負担定額手数料</span><span class="f-mono">${st.simPrice >= 1000000 ? '¥110,000' : '¥55,000'}</span></div>
+                </div>
+                <p class="text-[11px] text-[#575550] leading-relaxed">確定報酬は月末残高3,000円以上で翌月末自動振込（最長保有6ヶ月未満で強制精算）。</p>
+              </div>
+              <button type="button" onclick="openLegal('terms')" class="w-full py-2.5 border border-[#141413] text-xs font-medium rounded-sm">利用規約・手数料条項（第4〜8条）を確認</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 07: MEMBER MY PAGE & SUPABASE AUTH
+      else if (st.sec === 'mypage') {
+        const totalIdeaNda = st.ideas.reduce((acc, x) => acc + Number(x.corps || 0), 0);
+        const totalViews =
+          st.reports.reduce((acc, x) => acc + Number(x.views || 0), 0) +
+          st.assets.reduce((acc, x) => acc + Number(x.views || 0), 0) +
+          st.ideas.reduce((acc, x) => acc + Number(x.views || 0), 0);
+
+        app.innerHTML = `
+          <div class="bg-white border border-[#E2DFD7] p-4 sm:p-6 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="f-serif h-sec font-bold">会員マイページ（ログイン・視聴数・NDA足跡ログ）</h1>
+                <span class="px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] f-mono text-[10px]">権限: ${effTier.toUpperCase()}</span>
+              </div>
+              <p class="text-xs text-[#575550] mt-1">Supabase認証によるアカウント管理、初期サンプルデータの投入、出品物の視聴数、電磁的NDAの閲覧足跡ログを確認できます。</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="seedInitialSampleData()" disabled="${st.seeding}" class="px-3 py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm disabled:opacity-50">${st.seeding ? '投入中...' : '初期サンプルをDBへ投入'}</button>
+              ${st.user ? `<button onclick="handleSignOut()" class="px-3 py-2 border border-[#141413] text-xs font-medium rounded-sm">ログアウト</button>` : ''}
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 md:grid-cols-4 bg-white border border-[#E2DFD7] divide-x divide-y md:divide-y-0 divide-[#E2DFD7] mb-6">
+            <div class="p-3.5 sm:p-4">
+              <span class="text-[11px] text-[#575550] block">累計総視聴数（PV）</span>
+              <span class="f-mono text-lg sm:text-xl font-semibold mt-0.5 block">${totalViews.toLocaleString()} PV</span>
+            </div>
+            <div class="p-3.5 sm:p-4">
+              <span class="text-[11px] text-[#575550] block">電磁的NDA開示累計</span>
+              <span class="f-mono text-lg sm:text-xl font-semibold text-[#1B4332] mt-0.5 block">${totalIdeaNda} 社</span>
+            </div>
+            <div class="p-3.5 sm:p-4">
+              <span class="text-[11px] text-[#575550] block">マイページNDA足跡ログ</span>
+              <span class="f-mono text-lg sm:text-xl font-semibold mt-0.5 block">${st.footprints.length} 件</span>
+            </div>
+            <div class="p-3.5 sm:p-4">
+              <span class="text-[11px] text-[#575550] block">受信・送信オファー</span>
+              <span class="f-mono text-lg sm:text-xl font-semibold mt-0.5 block">${st.offers.length} 件</span>
+            </div>
+          </div>
+
+          <!-- Sub-tabs -->
+          <div class="flex gap-2 border-b border-[#E2DFD7] mb-6 overflow-x-auto no-sb">
+            <button onclick="go('mypage',{myTab:'analytics'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'analytics' ? 'border-[#141413] text-[#141413]' : 'border-transparent text-[#575550]'}">視聴数＆NDA足跡ログ</button>
+            <button onclick="go('mypage',{myTab:'offers'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'offers' ? 'border-[#1B4332] text-[#1B4332]' : 'border-transparent text-[#575550]'}">オファー一覧（${st.offers.length}）</button>
+            <button onclick="go('mypage',{myTab:'auth'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'auth' ? 'border-[#141413] text-[#141413]' : 'border-transparent text-[#575550]'}">${st.user ? 'アカウント情報' : '会員登録 / ログイン'}</button>
+          </div>
+
+          ${st.myTab === 'auth' || !st.user ? `
+            <div class="max-w-xl bg-white border border-[#E2DFD7] p-5 sm:p-6 space-y-4">
+              ${st.user ? `
+                <div class="space-y-2 text-xs">
+                  <div class="f-mono text-[#1B4332] font-semibold">SUPABASE AUTHENTICATED SESSION</div>
+                  <h2 class="f-serif text-base font-bold">ログイン中のアカウント</h2>
+                  <div class="p-3.5 bg-[#FAF9F6] border border-[#E2DFD7] space-y-1 f-mono">
+                    <div>Email: ${escapeHtml(st.user.email)}</div>
+                    <div>表示名: ${escapeHtml(st.profile?.display_name || '-')}</div>
+                    <div>区分: ${escapeHtml(st.profile?.user_category || 'individual')} / 18歳未満: ${st.profile?.is_minor ? 'はい' : 'いいえ'}</div>
+                    <div>DBプラン: ${escapeHtml(st.profile?.plan || 'free')} / 法人承認: ${st.profile?.is_verified_corp ? '承認済' : '未承認'}</div>
+                  </div>
+                  <p class="text-[11px] text-[#575550]">※プランや法人承認フラグはセキュリティ保護のためSupabase Table Editor（<code>profiles</code>）から運営側で更新します。</p>
+                </div>
+              ` : `
+                <div class="flex gap-2 border-b border-[#E2DFD7] pb-3 text-xs">
+                  <button type="button" onclick="st.authMode='login';renderMain()" class="px-3 py-1.5 rounded-sm font-medium ${st.authMode === 'login' ? 'bg-[#141413] text-white' : 'bg-[#F3F1EC]'}">ログイン</button>
+                  <button type="button" onclick="st.authMode='signup';renderMain()" class="px-3 py-1.5 rounded-sm font-medium ${st.authMode === 'signup' ? 'bg-[#141413] text-white' : 'bg-[#F3F1EC]'}">新規会員登録</button>
+                </div>
+                <form onsubmit="handleAuthSubmit(event)" class="space-y-3 text-xs">
+                  ${st.authMode === 'signup' ? `
+                    <div>
+                      <label class="block font-medium mb-1">表示名・ペンネーム</label>
+                      <input id="auth-name" required placeholder="例：山田太郎 / 高校2年企画班" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label class="block font-medium mb-1">会員区分</label>
+                        <select id="auth-category" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm">
+                          <option value="individual">個人・一般</option>
+                          <option value="highschool">高校生（18歳未満）</option>
+                          <option value="college">高専生・大学生</option>
+                          <option value="business_owner">事業オーナー・撤退経験者</option>
+                          <option value="corporation">法人・新規事業担当</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block font-medium mb-1">法人名（法人の場合）</label>
+                        <input id="auth-company" placeholder="例：〇〇株式会社" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                      </div>
+                    </div>
+                    <label class="flex items-center gap-2 pt-1 cursor-pointer">
+                      <input id="auth-minor" type="checkbox" />
+                      <span>18歳未満です（親権者同意2段階ゲートを適用します）</span>
+                    </label>
+                  ` : ''}
+                  <div>
+                    <label class="block font-medium mb-1">メールアドレス</label>
+                    <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1">パスワード（6文字以上）</label>
+                    <input id="auth-password" type="password" minlength="6" required placeholder="••••••••" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
+                  </div>
+                  <button type="submit" disabled="${st.submitting}" class="w-full py-2.5 bg-[#141413] text-white font-medium rounded-sm">
+                    ${st.submitting ? '処理中...' : (st.authMode === 'signup' ? '無料会員登録を実行する' : 'ログインする')}
+                  </button>
+                </form>
+              `}
+            </div>
+          ` : st.myTab === 'analytics' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 bg-white border border-[#E2DFD7] p-5 space-y-3">
+                <h2 class="text-xs sm:text-sm font-bold">出品物別の視聴数（PV）＆ NDA開示数</h2>
+                <div class="divide-y divide-[#E2DFD7] text-xs">
+                  ${st.ideas.slice(0, 4).map(it => `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                      <span class="truncate font-medium">${escapeHtml(it.title)}</span>
+                      <span class="f-mono text-[11px] shrink-0 text-[#1B4332]">${Number(it.views || 0)}PV / NDA ${Number(it.corps || 0)}社</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 bg-white border border-[#E2DFD7] p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E2DFD7]">
+                  <div>
+                    <h2 class="text-xs sm:text-sm font-bold">電磁的NDA 閲覧足跡ログ（あなたの出品に対する記録）</h2>
+                    <p class="text-[11px] text-[#575550]">Supabaseの <code>nda_footprints</code> テーブルから取得しています。</p>
+                  </div>
+                  <span class="px-2 py-0.5 bg-[#1B4332]/10 text-[#1B4332] f-mono text-[10px] font-semibold">NDA監査記録</span>
+                </div>
+                ${st.footprints.length ? `
+                  <div class="divide-y divide-[#E2DFD7] text-xs">
+                    ${st.footprints.map(fp => `
+                      <div class="py-2.5">
+                        <div class="flex justify-between gap-2">
+                          <span class="font-semibold">${escapeHtml(fp.viewer_company_name)}</span>
+                          <span class="f-mono text-[11px] text-[#575550]">${escapeHtml(new Date(fp.agreed_at).toLocaleString('ja-JP'))}</span>
+                        </div>
+                        <div class="text-[11px] text-[#1B4332] mt-0.5">規約版: ${escapeHtml(fp.nda_version)} · 電磁的NDA同意済</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <p class="text-xs text-[#575550] py-6 text-center">まだあなたの出品アイデアに対するNDA開示足跡はありません。他のアイデアをPro法人モードで開くと<code>sign_nda_and_unlock_idea</code> RPCにより足跡が記録されます。</p>
+                `}
+              </div>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${st.offers.length ? st.offers.map(of => `
+                <div class="bg-white border border-[#E2DFD7] p-4 text-xs space-y-1.5">
+                  <div class="flex justify-between">
+                    <span class="px-2 py-0.5 bg-[#1B4332] text-white font-medium">${escapeHtml(of.offer_scheme)}</span>
+                    <span class="f-mono text-[#575550]">状態: ${escapeHtml(of.status)}</span>
+                  </div>
+                  <p class="text-[#141413]">${escapeHtml(of.message)}</p>
+                  ${of.requires_parental_consent ? `<div class="text-[11px] text-[#1B4332] font-medium">※18歳未満案件のため親権者同意2段階ゲート適用（交渉開始前に親権者同意書を取得）</div>` : ''}
+                </div>
+              `).join('') : `
+                <div class="bg-white border border-[#E2DFD7] p-6 text-center text-xs text-[#575550]">オファー履歴はまだありません。</div>
+              `}
+            </div>
+          `}
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 8. SLIDE-OVER DRAWER & ELECTRONIC NDA WORKFLOW
+    // =========================================================================
+    async function openDrawer(type, id) {
+      st.drawerType = type;
+      st.drawerId = id;
+      if (type === 'idea') {
+        const item = st.ideas.find(x => x.id === id);
+        if (item) await bumpViewCount('idea', item);
+      } else {
+        const part = st.assets.find(x => x.id === id);
+        if (part) await bumpViewCount('asset', part);
+      }
+      renderDrawer();
+      renderMain();
+      document.getElementById('drawer').classList.replace('hidden', 'flex');
+    }
+
+    function closeDrawer() {
+      st.drawerId = null;
+      document.getElementById('drawer').classList.replace('flex', 'hidden');
+    }
+
+    function promptNdaModal(ideaId) {
+      if (!isVerifiedProUser()) {
+        notify('次世代アイデアの核心開示にはPro法人（¥9,800/月）または法人審査済アカウントが必要です。');
+        return;
+      }
+      st.pendingNdaId = ideaId;
+      document.getElementById('nda-modal').classList.replace('hidden', 'flex');
+    }
+
+    function closeNdaModal() {
+      st.pendingNdaId = null;
+      document.getElementById('nda-modal').classList.replace('flex', 'hidden');
+    }
+
+    async function confirmNdaUnlock() {
+      const id = st.pendingNdaId;
+      const item = st.ideas.find(x => x.id === id);
+      closeNdaModal();
+      if (!item) return;
+
+      if (!item.isSeed && sb && st.user) {
+        try {
+          const { data, error } = await sb.rpc('sign_nda_and_unlock_idea', { p_idea_id: id });
+          if (error) throw error;
+          st.unlockedSecrets[id] = data;
+          item.corps = Number(item.corps || 0) + 1;
+          await loadFootprints();
+          notify('Supabase上で電磁的NDA（3年間有効）が成立し、核心設計を開示しました（足跡ログ記録済）。');
+        } catch (err) {
+          notify('NDA開示処理: ' + (err.message || err));
+        }
+      } else {
+        // Seed / preview mode fallback
+        if (!st.localUnlockedNda[id]) {
+          st.localUnlockedNda[id] = true;
+          item.corps = Number(item.corps || 0) + 1;
+        }
+        notify('電磁的NDA（3年間有効）に同意し核心設計を開示しました（ログイン時はSupabase RPCで足跡を永続保存します）。');
+      }
+
+      renderDrawer();
+      renderMain();
+    }
+
+    async function sendOfferFromDrawer(targetType, targetId, sellerId, scheme, amountYen, isMinor) {
+      if (!st.user || !sb) {
+        notify('正式なオファー送信をDBへ保存するにはログインが必要です。マイページへ移動します。');
+        closeDrawer();
+        go('mypage', { myTab: 'auth' });
+        return;
+      }
+
+      try {
+        const { error } = await sb.from('offers').insert({
+          target_type: targetType,
+          target_id: targetId,
+          seller_id: sellerId,
+          buyer_id: st.user.id,
+          offer_scheme: scheme,
+          proposed_amount_yen: amountYen || null,
+          message: `RELAY経由の${scheme}オファー申込（手数料規定・${isMinor ? '親権者同意2段階ゲート' : '7日間検収エスクロー'}準拠）`,
+          requires_parental_consent: Boolean(isMinor),
+          status: isMinor ? 'awaiting_parental_consent' : 'pending_admin'
+        });
+        if (error) throw error;
+
+        st.sentOffersMap[targetId] = scheme;
+        await loadOffers();
+        renderChrome();
+        renderDrawer();
+        notify(isMinor
+          ? 'オファーを送信しました。18歳未満案件のため、交渉開始前に事務局が親権者同意書を取得します。'
+          : 'オファーをSupabaseへ送信しました。マイページのオファー一覧から確認できます。');
+      } catch (err) {
+        notify('オファー送信エラー: ' + (err.message || err));
+      }
+    }
+
+    function renderDrawer() {
+      const box = document.getElementById('drawer-body');
+      const effTier = getEffectiveTier();
+
+      if (st.drawerType === 'part') {
+        const p = st.assets.find(x => x.id === st.drawerId);
+        if (!p) return;
+        const fee = calcPartFee(p.price);
+        const canBuy = effTier === 'pro' || (effTier === 'standard' && Number(p.price) <= 100000);
+        const alreadySent = st.sentOffersMap[p.id];
+
+        box.innerHTML = `
+          <div class="p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E2DFD7]">
+              <span class="f-mono text-xs text-[#1B4332] font-semibold">${escapeHtml(p.code)} · 7日間検収エスクロー</span>
+              <button onclick="closeDrawer()" class="px-3 py-1 text-xs border border-[#E2DFD7] hover:border-[#141413]">閉じる ✕</button>
+            </div>
+            <div>
+              <span class="text-xs text-[#575550]">${escapeHtml(p.cat)} · 視聴 ${Number(p.views || 0).toLocaleString()} PV · 最低出品 ¥30,000</span>
+              <h2 class="f-serif text-base sm:text-lg font-bold mt-1 leading-snug">${escapeHtml(p.title)}</h2>
+            </div>
+            <div class="grid grid-cols-2 bg-[#FAF9F6] border border-[#E2DFD7] divide-x divide-[#E2DFD7]">
+              <div class="p-3"><span class="text-[10px] text-[#575550] block">譲渡価格（税込）</span><span class="f-mono text-base font-semibold">¥${Number(p.price).toLocaleString()}</span></div>
+              <div class="p-3"><span class="text-[10px] text-[#575550] block">購入可能会員</span><span class="f-mono text-xs font-semibold ${Number(p.price) <= 100000 ? 'text-[#141413]' : 'text-[#1B4332]'}">${Number(p.price) <= 100000 ? 'Standard ¥2,980〜' : 'Pro法人限定'}</span></div>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold mb-2">同梱ファイル・引き継ぎ項目</h3>
+              <ul class="border-t border-[#E2DFD7] divide-y divide-[#E2DFD7] text-xs">
+                ${(p.items || []).map(i => `<li class="py-2.5 flex gap-2"><span class="f-mono text-[#1B4332] font-bold">✓</span><span>${escapeHtml(i)}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-3.5 bg-[#F3F1EC] border border-[#E2DFD7] text-xs space-y-1">
+              <div class="font-semibold">7日間検収エスクロー内訳（利用規約 第5条・現状有姿免責）</div>
+              <div class="flex justify-between text-[#575550]"><span>購入者お支払額</span><span class="f-mono">¥${Number(p.price).toLocaleString()}</span></div>
+              <div class="flex justify-between text-[#575550]"><span>仲介手数料（15%・最低¥15,000）</span><span class="f-mono">-¥${fee.toLocaleString()}</span></div>
+              <div class="flex justify-between font-medium"><span>検収完了後の出品者精算額</span><span class="f-mono text-[#1B4332]">¥${(Number(p.price) - fee).toLocaleString()}</span></div>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 border-t border-[#E2DFD7] bg-white">
+            ${alreadySent ? `
+              <div class="p-3 bg-[#1B4332] text-white text-xs rounded-sm">7日間検収エスクロー購入申込を受付済です。</div>
+            ` : canBuy ? `
+              <button onclick="sendOfferFromDrawer('asset','${p.id}','${p.authorId || ''}','7日間検収エスクロー購入',${Number(p.price)},false)" class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm">7日間検収エスクローで購入申込（¥${Number(p.price).toLocaleString()}）</button>
+            ` : `
+              <button onclick="setPreviewTier('${Number(p.price) <= 100000 ? 'standard' : 'pro'}')" class="w-full py-3 bg-[#1B4332] text-white text-xs font-medium rounded-sm">${Number(p.price) <= 100000 ? 'Standard（¥2,980）以上に切り替えて購入申込' : 'Pro法人（¥9,800）に切り替えて購入申込'}</button>
+            `}
+          </div>
+        `;
+      } else if (st.drawerType === 'idea') {
+        const item = st.ideas.find(x => x.id === st.drawerId);
+        if (!item) return;
+        const dbSecret = st.unlockedSecrets[item.id];
+        const isUnlocked = Boolean(dbSecret || st.localUnlockedNda[item.id]);
+        const sentScheme = st.sentOffersMap[item.id];
+        const buyFee = Math.max(15000, Math.round(Number(item.price || 200000) * 0.15));
+
+        const coreText = dbSecret
+          ? `【核心設計】${dbSecret.core_architecture}\n【収益ロジック】${dbSecret.monetization_logic}${dbSecret.prototype_note ? `\n【補足】${dbSecret.prototype_note}` : ''}`
+          : item.core;
+
+        box.innerHTML = `
+          <div class="p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E2DFD7]">
+              <span class="f-mono text-xs text-[#1B4332] font-semibold">${escapeHtml(item.code)} · 盗用防止3重ロック保護</span>
+              <button onclick="closeDrawer()" class="px-3 py-1 text-xs border border-[#E2DFD7] hover:border-[#141413]">閉じる ✕</button>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] mb-1.5">
+                <span class="px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] font-medium">${escapeHtml(item.creator)}</span>
+                ${item.isMinor ? `<span class="px-2 py-0.5 bg-[#1B4332]/10 text-[#1B4332] font-medium">18歳未満・親権者同意2段階ゲート対象</span>` : ''}
+              </div>
+              <h2 class="f-serif text-base sm:text-lg font-bold leading-snug">${escapeHtml(item.title)}</h2>
+              <div class="f-mono text-[11px] text-[#575550] mt-1.5">視聴 ${Number(item.views || 0).toLocaleString()} PV · Pro法人NDA開示 ${Number(item.corps || 0)} 社</div>
+            </div>
+
+            <div class="p-3.5 bg-[#FAF9F6] border border-[#E2DFD7] text-xs">
+              <span class="text-[11px] text-[#575550] block">出品者の希望条件</span>
+              <span class="f-mono font-semibold text-sm text-[#141413] mt-0.5 block">${escapeHtml(item.terms)}</span>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-bold mb-1.5">1. 公開概要・着眼した課題</h3>
+              <p class="text-xs leading-relaxed text-[#141413]">${escapeHtml(item.problem)}</p>
+            </div>
+
+            <div class="pt-3 border-t border-[#E2DFD7]">
+              <h3 class="text-xs font-bold mb-2">2. 核心設計・収益ロジック（Pro法人NDA限定）</h3>
+              ${!isVerifiedProUser() ? `
+                <div class="p-4 bg-[#F3F1EC] border border-[#141413] space-y-2.5 text-xs">
+                  <div class="f-mono text-[10px] text-[#9B2C2C] font-semibold">3-LAYER ANTI-THEFT LOCK · 個人閲覧遮断中</div>
+                  <p class="text-[#141413] font-medium">個人の盗用防止のため、法人審査を通過したPro法人会員のみNDA同意のうえで開示可能です。</p>
+                  <button onclick="setPreviewTier('pro')" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">Pro法人モード（創設価格 ¥9,800）に切り替える</button>
+                </div>
+              ` : !isUnlocked ? `
+                <div class="p-4 bg-[#FAF9F6] border border-[#1B4332] space-y-2.5 text-xs">
+                  <div class="font-semibold text-[#1B4332]">Pro法人権限 — ワンクリック電磁的NDAゲート</div>
+                  <p class="text-[#575550] leading-relaxed">秘密保持誓約（3年間有効・目的外使用禁止）に同意すると核心設計が開示され、足跡ログが記録されます。</p>
+                  <button onclick="promptNdaModal('${item.id}')" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">電磁的NDAに同意して核心設計を開示する</button>
+                </div>
+              ` : `
+                <div class="p-4 bg-[#FAF9F6] border border-[#1B4332] space-y-2 text-xs">
+                  <div class="flex items-center justify-between text-[11px] text-[#1B4332] font-semibold">
+                    <span>✓ 電磁的NDA成立・足跡記録済</span>
+                    <button onclick="closeDrawer();go('mypage')" class="underline">マイページへ →</button>
+                  </div>
+                  <p class="leading-relaxed text-[#141413] pt-1.5 border-t border-[#E2DFD7] whitespace-pre-line">${escapeHtml(coreText || '核心設計データはNDA同意後に表示されます。')}</p>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 border-t border-[#E2DFD7] bg-white space-y-2">
+            ${sentScheme ? `
+              <div class="p-3 bg-[#1B4332] text-white text-xs rounded-sm">オファー送信済（${escapeHtml(sentScheme)}）。</div>
+            ` : isVerifiedProUser() && isUnlocked ? `
+              <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','共同開発・スポンサー（成約時¥55,000企業負担）',${Number(item.price || 350000)},${Boolean(item.isMinor)})" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">共同開発・スポンサー打診（成約時手数料 ¥55,000 企業負担）</button>
+              <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','企画買取（手数料15%企業負担・出品者100%受領）',${Number(item.price || 200000)},${Boolean(item.isMinor)})" class="w-full py-2.5 bg-white border border-[#141413] text-[#141413] text-xs font-medium rounded-sm">企画買取オファー（¥${Number(item.price || 200000).toLocaleString()} ＋手数料15% ¥${buyFee.toLocaleString()} 企業負担）</button>
+            ` : `
+              <div class="text-[11px] text-center text-[#575550] py-1">オファー送信にはPro法人モードでの「電磁的NDA同意・核心開示」が必要です</div>
+            `}
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 9. LEGAL MODAL & BOOT
+    // =========================================================================
+    function openLegal(key) {
+      st.legalKey = key || 'terms';
+      renderLegalModal();
+      document.getElementById('legal-modal').classList.replace('hidden', 'flex');
+    }
+    function closeLegal() {
+      document.getElementById('legal-modal').classList.replace('flex', 'hidden');
+    }
+    function renderLegalModal() {
+      document.getElementById('legal-tabs').innerHTML = Object.keys(LEGAL_DOCS).map(k => `
+        <button onclick="st.legalKey='${k}';renderLegalModal()" class="px-3 py-2.5 text-xs font-medium border-b-2 shrink-0 ${st.legalKey === k ? 'border-[#141413] text-[#141413] bg-white' : 'border-transparent text-[#575550]'}">${LEGAL_DOCS[k].label}</button>
+      `).join('');
+      document.getElementById('legal-body').innerHTML = LEGAL_DOCS[st.legalKey].html;
+    }
+
+    renderChrome();
+    renderMain();
+    initSupabase();
+  </script>
+</body>
+</html>
