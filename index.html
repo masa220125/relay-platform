@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>RELAY（relay-jp.com）— 終わった事業に、次の可能性を。事業資産継承×次世代アイデア共創</title>
+  <title>RELAY（relay-jp.com）— 終わった事業に、次の可能性を。</title>
   <meta name="description" content="撤退事業の検死レポート・解体パーツの継承と、高校生・大学生・個人の未公開アイデアをPro法人と共創するプラットフォーム RELAY。" />
   <meta property="og:title" content="RELAY — 終わった事業に、次の可能性を。" />
   <meta property="og:description" content="撤退事業の知見・事業資産の継承と、次世代アイデアの法人共創プラットフォーム（出品無料・電磁的NDA・親権者同意2段階ゲート）。" />
@@ -30,7 +30,6 @@
     .no-sb { -ms-overflow-style: none; scrollbar-width: none; }
     .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     input[type="range"] { accent-color: #1B4332; }
-    /* スマホでのiOS自動ズーム防止＆押しやすさ確保 */
     @media (max-width: 767px) {
       body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
       input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], input[type="date"], textarea, select {
@@ -51,7 +50,6 @@
         </button>
         <nav id="top-nav" class="hidden xl:flex items-center gap-0.5 text-xs"></nav>
       </div>
-
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button onclick="go('corporate')" class="hidden md:inline-flex items-center px-2.5 py-2 border border-[#E2DFD7] bg-white hover:border-[#141413] text-xs font-medium rounded-sm">企業の皆様へ</button>
         <button onclick="go('submit')" class="hidden sm:inline-flex items-center px-3 py-2 bg-[#1B4332] text-white hover:bg-[#141413] text-xs font-medium rounded-sm">＋ 出品</button>
@@ -65,7 +63,7 @@
     </div>
   </header>
 
-  <!-- Mobile / Tablet Full Menu Drawer -->
+  <!-- Mobile / Tablet Menu Drawer -->
   <div id="mob-drawer" onclick="toggleMobDrawer(false)" class="hidden fixed inset-0 z-50 bg-[#141413]/50 justify-end">
     <div onclick="event.stopPropagation()" class="w-[290px] max-w-[85vw] h-full bg-white p-5 flex flex-col justify-between overflow-y-auto">
       <div class="space-y-4">
@@ -82,13 +80,11 @@
     </div>
   </div>
 
-  <!-- Site Announcement & Maintenance Banners -->
+  <!-- Site Banners -->
   <div id="site-banner" class="hidden bg-[#1B4332] text-white text-xs sm:text-sm">
-    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="px-1.5 py-0.5 bg-white/15 f-mono text-[10px] font-semibold shrink-0">NOTICE</span>
-        <span id="site-banner-text" class="leading-snug"></span>
-      </div>
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2">
+      <span class="px-1.5 py-0.5 bg-white/15 f-mono text-[10px] font-semibold shrink-0">NOTICE</span>
+      <span id="site-banner-text" class="leading-snug"></span>
     </div>
   </div>
   <div id="maint-banner" class="hidden bg-[#9B2C2C] text-white text-xs sm:text-sm">
@@ -146,7 +142,7 @@
   <!-- Mobile Bottom 5-Tab Bar -->
   <nav id="mob-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-[#E2DFD7] z-30 grid grid-cols-5 text-[10px]" style="height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);"></nav>
 
-  <!-- Right Slide-Over Drawer (Asset / Idea Detail) -->
+  <!-- Right Slide-Over Drawer -->
   <div id="drawer" onclick="closeDrawer()" class="hidden fixed inset-0 z-50 bg-[#141413]/45 justify-end">
     <aside id="drawer-body" onclick="event.stopPropagation()" class="w-full sm:w-[540px] h-full bg-white sm:border-l border-[#E2DFD7] flex flex-col justify-between overflow-y-auto"></aside>
   </div>
@@ -156,7 +152,7 @@
     <div id="edit-modal-body" onclick="event.stopPropagation()" class="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white border border-[#141413] p-5 sm:p-6"></div>
   </div>
 
-  <!-- NDA Consent Modal -->
+  <!-- NDA Modal -->
   <div id="nda-modal" onclick="closeNdaModal()" class="hidden fixed inset-0 z-50 bg-[#141413]/55 items-center justify-center p-3.5">
     <div onclick="event.stopPropagation()" class="w-full max-w-lg bg-white border border-[#141413] p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between pb-3 border-b border-[#E2DFD7]">
@@ -197,9 +193,23 @@
     const SUPABASE_URL = 'https://pkwhrjrwukhtvidsovcj.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_62UZlcqyPYSZckF7CpHweQ_rrfm3xas';
     const ADMIN_EMAIL = 'sota.inagaki@mystj.co.jp';
-    const PART_MIN_FEE = 5000;   // 解体パーツ最低手数料 ¥5,000（基本15%）
-    const IDEA_MIN_FEE = 15000;  // アイデア買取最低手数料 ¥15,000（企業負担15%）
-    const SALES_STATUSES = ['未接触','初回連絡','返信あり','商談中','契約検討','契約成立','失注'];
+    const PART_MIN_FEE = 5000;
+    const IDEA_MIN_FEE = 15000;
+    const SALES_STATUSES = ['未対応','初回連絡済み','商談中','提案済み','契約成立','失注'];
+    const PAGE_TITLES = {
+      home: 'RELAY — 終わった事業に、次の可能性を。',
+      corporate: '企業の皆様へ | RELAY',
+      partner: '創設パートナー企業募集（先着100社） | RELAY',
+      reports: '検死レポート図書館 | RELAY',
+      market: '解体パーツ取引所 | RELAY',
+      ideas: '次世代アイデア共創市場 | RELAY',
+      deals: '取引専用ルーム | RELAY',
+      seller: '出品者ダッシュボード | RELAY',
+      submit: '新規出品デスク | RELAY',
+      pricing: '料金プラン・シミュレーター | RELAY',
+      mypage: 'マイページ | RELAY',
+      admin: '運営管理センター | RELAY'
+    };
 
     const sb = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
@@ -265,7 +275,7 @@
     ];
 
     const LEGAL_DOCS = {
-      terms: { label: '1. 利用規約', html: `<h3 class="f-serif text-base font-bold">RELAY 利用規約（全10条）</h3><p><strong>第1条（目的）</strong> 事業資産継承および次世代アイデア共創のマッチング・仲介の場を提供します。</p><p><strong>第2条（法人審査・未成年保護）</strong> Pro法人登録には実名審査を実施し、18歳未満出品には親権者同意2段階ゲートを適用します。</p><p><strong>第3条（料金プラン・創設枠条件）</strong> Free（¥0）／Standard（月額¥2,980：PL閲覧＋10万円以下パーツ購入）／Pro（定価¥14,800・創設先着100社¥9,800：全パーツ購入＋アイデアNDA開示・オファー）／Enterprise（月額¥49,800〜）。創設枠（¥9,800）は契約継続中ずっと適用され、100社到達後の新規契約および解約後の再契約は通常価格¥14,800となります。正式公開前の先行登録では自動課金されず、正式公開後の本契約時に課金が開始されます。</p><p><strong>第4条（15%還元プール）</strong> 月額会費純売上の15%を検死レポート執筆者へ有効精読シェアに応じ按分還元します。</p><p><strong>第5条（解体パーツ売買・7日間検収）</strong> 最低出品価格¥30,000。受領後7暦日以内の重大欠陥のみ返金対象。仲介手数料は成約額の<strong>15%（最低手数料¥5,000・税込）</strong>とし、精算時に控除します。決済・資金分配はStripe Connect等の適法な決済基盤を利用し、法令遵守のもと運用します。</p><p><strong>第6条（アイデア成約手数料・企業負担）</strong> 買取時は買取額の15%（最低¥15,000）を企業負担（出品者は100%受領）。共同開発契約時は¥55,000（予算100万円以上は¥110,000）を企業負担。</p><p><strong>第7条（精算）</strong> 確定残高¥3,000以上で翌月末精算（最長保有6ヶ月未満ルール準拠）。</p><p><strong>第8条（直接取引・中抜き禁止）</strong> 本サービス経由で知り得た当事者間で当事務局の仲介を故意に回避する直接取引を禁じます。悪質な違反が確認された場合、法令の範囲内で本来手数料相当額および損害賠償を請求する場合があります。</p><p><strong>第9〜10条（免責・管轄）</strong> 賠償上限は過去3ヶ月の支払額。準拠法は日本法、管轄は東京地方裁判所。</p>` },
+      terms: { label: '1. 利用規約', html: `<h3 class="f-serif text-base font-bold">RELAY 利用規約（全10条）</h3><p><strong>第1条（目的）</strong> 事業資産継承および次世代アイデア共創のマッチング・仲介の場を提供します。</p><p><strong>第2条（法人審査・未成年保護）</strong> Pro法人登録には実名審査を実施し、18歳未満出品には親権者同意2段階ゲートを適用します。</p><p><strong>第3条（料金プラン・創設枠条件）</strong> Free（¥0）／Standard（月額¥2,980：PL閲覧＋10万円以下パーツ購入）／Pro（定価¥14,800・創設先着100社¥9,800：全パーツ購入＋アイデアNDA開示・オファー）／Enterprise（月額¥49,800〜）。創設枠（¥9,800）は先着100社限定（サーバー側排他制御）で契約継続中ずっと適用され、100社到達後の新規契約および解約後の再契約は通常価格¥14,800となります。正式公開前の先行登録では自動課金されず、本契約同意後に課金が開始されます。</p><p><strong>第4条（15%還元プール）</strong> 月額会費純売上の15%を検死レポート執筆者へ有効精読シェアに応じ按分還元します。</p><p><strong>第5条（解体パーツ売買・7日間検収）</strong> 最低出品価格¥30,000。受領後7暦日以内の重大欠陥のみ返金対象。仲介手数料は成約額の<strong>15%（最低手数料¥5,000・税込）</strong>とし、精算時に控除します。決済・資金分配はStripe Connect等の適法な決済基盤を利用し、法令遵守のもと運用します。</p><p><strong>第6条（アイデア成約手数料・企業負担）</strong> 買取時は買取額の15%（最低¥15,000）を企業負担（出品者は100%受領）。共同開発契約時は¥55,000（予算100万円以上は¥110,000）を企業負担。</p><p><strong>第7条（精算）</strong> 確定残高¥3,000以上で翌月末精算（最長保有6ヶ月未満ルール準拠）。</p><p><strong>第8条（直接取引・中抜き禁止）</strong> 本サービス経由で知り得た当事者間で当事務局の仲介を故意に回避する直接取引を禁じます。悪質な違反が確認された場合、法令の範囲内で本来手数料相当額および損害賠償を請求する場合があります。</p><p><strong>第9〜10条（免責・管轄）</strong> 賠償上限は過去3ヶ月の支払額。準拠法は日本法、管轄は東京地方裁判所。</p>` },
       nda: { label: '2. 電磁的NDA', html: `<h3 class="f-serif text-base font-bold">電磁的秘密保持特約（NDA・全4条）</h3><p><strong>第1条（成立・足跡通知）</strong> 同意ボタン押下時点で法的拘束力のあるNDAが成立し、法人名・日時が出品者へ即時通知されます。</p><p><strong>第2条（対象）</strong> NDAゲート通過後に開示される核心設計・コード・収益ロジック全般。</p><p><strong>第3条（禁止事項）</strong> オファー検討以外の目的外使用、自社無断開発、無断出願、第三者開示を固く禁じます。</p><p><strong>第4条（有効期間3年・ログ開示）</strong> 初回開示日から3年間存続。違反時は強制退会および法的措置用の監査ログ一式を開示します。</p>` },
       minor: { label: '3. 18歳未満ルール', html: `<h3 class="f-serif text-base font-bold">18歳未満・親権者同意ルール（2段階ゲート）</h3><p><strong>第1段階（出品時）：</strong> 本人登録のみで無料出品可。本名・学校名・住所は完全非公開。</p><p><strong>第2段階（オファー到着時）：</strong> 交渉・チャット開放前に事務局が所定の「親権者同意書」および親権者本人への意思確認を実施。確認完了まで連絡先は非開示。</p><pre class="p-3 bg-[#FAF9F6] border border-[#E2DFD7] f-mono text-[11px] whitespace-pre-wrap">親権者同意書（RELAY運営事務局 御中）\n未成年出品者氏名・生年月日・対象アイデアIDに対し、法人会員との条件交渉・契約締結・報酬受領に同意いたします。\n同意日：2026年 月 日 / 親権者署名・続柄・連絡先：</pre>` },
       tokushoho: { label: '4. 特商法表記', html: `<h3 class="f-serif text-base font-bold">特定商取引法に基づく表記</h3><table class="w-full border border-[#E2DFD7] text-xs"><tbody class="divide-y divide-[#E2DFD7]"><tr><th class="p-2.5 bg-[#F3F1EC] w-36 text-left">事業者名 / 責任者</th><td class="p-2.5">RELAY運営事務局 / 稲垣聡太</td></tr><tr><th class="p-2.5 bg-[#F3F1EC] text-left">所在地 / 電話番号</th><td class="p-2.5">請求があったら遅滞なく開示します</td></tr><tr><th class="p-2.5 bg-[#F3F1EC] text-left">メール</th><td class="p-2.5 f-mono">sota.inagaki@mystj.co.jp</td></tr><tr><th class="p-2.5 bg-[#F3F1EC] text-left">料金・手数料</th><td class="p-2.5">月額プラン（Free ¥0 / Std ¥2,980 / Pro定価¥14,800・創設¥9,800 / Ent ¥49,800〜）・解体パーツ仲介15%（最低¥5,000）・アイデア成約手数料（企業負担）</td></tr><tr><th class="p-2.5 bg-[#F3F1EC] text-left">返金・検収</th><td class="p-2.5">月額課金の日割返金不可（先行登録段階での自動課金なし）。解体パーツは受領後7暦日以内の重大欠陥のみ返金対象。</td></tr></tbody></table>` },
@@ -279,7 +289,7 @@
       sec: 'home', rId: null, mCat: 'すべて', iFilter: 'すべて',
       searchQ: '', sortBy: 'new',
       submitType: 'idea', submitPricePreview: 80000,
-      authMode: 'login', adminTab: 'dashboard', adminSearch: '',
+      authMode: 'login', adminTab: 'dashboard', adminSearch: '', crmFilter: 'all',
       activeDealId: null, mobileDealView: 'list',
       drawerType: null, drawerId: null, editTarget: null, pendingNdaId: null, legalKey: 'terms',
       user: null, profile: null, dbConnected: false,
@@ -307,10 +317,11 @@
     const likeCnt = (t, id, seedOff = 0) => (st.likeCounts[lkKey(t, id)] || 0) + seedOff;
     const hasContactLeak = txt => /(@|line|ライン|0\d0-?\d{4}-?\d{4}|http|gmail|yahoo)/i.test(String(txt || ''));
     const sampleBadge = item => item?.isSeed ? `<span class="px-1.5 py-0.5 bg-[#575550] text-white f-mono text-[9px] rounded-sm">SAMPLE</span>` : '';
+    const todayIso = () => new Date().toISOString().slice(0, 10);
+    const normCrmStatus = s => (s === '未接触' ? '未対応' : s === '初回連絡' ? '初回連絡済み' : s === '返信あり' ? '商談中' : s === '契約検討' ? '提案済み' : (s || '未対応'));
+    const isOverdueLead = i => Boolean(i.next_followup_date && i.next_followup_date < todayIso() && !['契約成立','失注'].includes(normCrmStatus(i.sales_status)));
 
-    function visibleList(arr) {
-      return st.siteSettings.show_samples === false ? arr.filter(x => !x.isSeed) : arr;
-    }
+    function visibleList(arr) { return st.siteSettings.show_samples === false ? arr.filter(x => !x.isSeed) : arr; }
 
     function notify(msg) {
       const el = document.getElementById('toast');
@@ -322,21 +333,12 @@
 
     function copyShareUrl(hashPath) {
       const url = `${location.origin}${location.pathname}#${hashPath || st.sec}`;
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(url).then(() => notify(`URLをコピーしました：${url}`)).catch(() => notify(url));
-      } else {
-        notify(`共有URL：${url}`);
-      }
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => notify(`URLをコピーしました：${url}`)).catch(() => notify(url));
+      else notify(`共有URL：${url}`);
     }
 
     function fmtStatus(s) {
-      return ({
-        awaiting_parental_consent: '親権者同意待ち',
-        pending_admin: '進行中・チャット可',
-        negotiating: '条件調整中',
-        completed: '取引完了',
-        cancelled: 'キャンセル'
-      })[s] || s || '進行中';
+      return ({ awaiting_parental_consent: '親権者同意待ち', pending_admin: '進行中・チャット可', negotiating: '条件調整中', completed: '取引完了', cancelled: 'キャンセル' })[s] || s || '進行中';
     }
 
     function ratingBadge(uid) {
@@ -373,8 +375,15 @@
       el.classList.toggle('flex', show);
     }
 
+    function scrollDealChatToBottom() {
+      setTimeout(() => {
+        const box = document.getElementById('deal-chat-scroll');
+        if (box) box.scrollTop = box.scrollHeight;
+      }, 40);
+    }
+
     // =========================================================================
-    // 5. DATA LOADING & HASH ROUTING
+    // 5. DATA LOADING & HASH ROUTING (#corporate, #partner, #deals/ID, #reports/ID)
     // =========================================================================
     const VALID_SECS = ['home','corporate','partner','reports','market','ideas','deals','seller','submit','pricing','mypage','admin'];
 
@@ -384,9 +393,14 @@
       if (VALID_SECS.includes(sec)) {
         st.sec = sec;
         if (sec === 'reports' && sub) st.rId = sub;
+        if (sec === 'deals' && sub) { st.activeDealId = sub; st.mobileDealView = 'chat'; }
       }
     }
-    window.addEventListener('hashchange', () => { syncFromHash(); renderAll(); });
+    window.addEventListener('hashchange', async () => {
+      syncFromHash();
+      if (st.sec === 'deals' && st.activeDealId) await loadDealMsgs(st.activeDealId);
+      renderAll();
+    });
 
     async function initApp() {
       syncFromHash();
@@ -406,6 +420,7 @@
       });
 
       await loadPublicData();
+      if (st.sec === 'deals' && st.activeDealId) await loadDealMsgs(st.activeDealId);
       renderAll();
     }
 
@@ -523,14 +538,28 @@
     }
 
     // =========================================================================
-    // 6. CORPORATE INQUIRY & CRM ACTIONS
+    // 6. CORPORATE INQUIRY (WITH SPAM GUARD), CRM & FOUNDING SLOT RPC
     // =========================================================================
     async function submitCorporateInquiry(e, type) {
       e.preventDefault();
       if (st.busy || !sb) return;
       const f = e.target;
+      // ハニーポット（ボット対策）
+      if (f.website_hp && f.website_hp.value.trim() !== '') {
+        f.reset(); notify('送信を受け付けました。'); return;
+      }
+      // 連続送信レート制限（60秒）
+      const lastTs = Number(localStorage.getItem('relay_last_inq_ts') || 0);
+      if (Date.now() - lastTs < 60000) {
+        notify('短時間での連続送信はできません。1分ほど待ってから再度お試しください。');
+        return;
+      }
+
+      const utm = new URLSearchParams(location.search).get('utm_source');
+      const source = utm || (type === 'founding_partner' ? 'partner_page' : 'corporate_page');
       const row = {
         inquiry_type: type || 'corporate',
+        lead_source: source,
         company_name: f.company_name.value.trim(),
         corporate_number: (f.corporate_number?.value || '').trim(),
         contact_name: f.contact_name.value.trim(),
@@ -539,7 +568,7 @@
         phone: (f.phone?.value || '').trim(),
         interest: (f.interest?.value || 'Pro創設パートナー（月額¥9,800）').trim(),
         message: (f.message?.value || '').trim(),
-        sales_status: '未接触',
+        sales_status: '未対応',
         proposed_plan: type === 'founding_partner' ? 'Pro創設（¥9,800）' : (f.interest?.value || 'Pro創設（¥9,800）'),
         expected_amount_yen: String(f.interest?.value || '').includes('Enterprise') ? 49800 : 9800
       };
@@ -547,9 +576,9 @@
       try {
         const { error } = await sb.from('corporate_inquiries').insert(row);
         if (error) throw error;
-        // Discord通知Edge Functionがあれば非同期通知（失敗してもDB登録は維持）
+        localStorage.setItem('relay_last_inq_ts', String(Date.now()));
         sb.functions.invoke('notify-discord', {
-          body: { event: 'corporate_inquiry', title: `🏢 法人問い合わせ (${row.company_name})`, details: `${row.contact_name} / ${row.email} / ${row.interest}\n${row.message}` }
+          body: { event: 'corporate_inquiry', title: `🏢 法人問い合わせ (${row.company_name})`, details: `流入:${source}\n担当:${row.contact_name} (${row.email})\n希望:${row.interest}\n${row.message}` }
         }).catch(() => {});
         f.reset();
         notify('お問い合わせ・先行登録を受け付けました。運営事務局（sota.inagaki@mystj.co.jp）より2営業日以内にご連絡いたします。');
@@ -566,6 +595,7 @@
       const f = e.target;
       const { error } = await sb.from('corporate_inquiries').insert({
         inquiry_type: 'manual_sales',
+        lead_source: f.lead_source.value.trim() || 'manual',
         company_name: f.company_name.value.trim(),
         contact_name: f.contact_name.value.trim() || 'ご担当者様',
         email: f.email.value.trim() || '-',
@@ -576,11 +606,8 @@
         sales_memo: f.sales_memo.value.trim()
       });
       if (error) { notify('登録エラー: ' + error.message); return; }
-      await logAdmin('営業先企業を手動登録', f.company_name.value.trim());
-      f.reset();
-      await loadAdminData();
-      notify('営業先企業をCRMへ追加しました。');
-      renderMain();
+      await logAdmin('営業先手動登録', f.company_name.value.trim());
+      f.reset(); await loadAdminData(); notify('営業先企業をCRMへ追加しました。'); renderMain();
     }
 
     async function adminUpdateLead(id) {
@@ -596,9 +623,33 @@
       const { error } = await sb.from('corporate_inquiries').update(patch).eq('id', id);
       if (error) { notify('更新エラー: ' + error.message); return; }
       await logAdmin('CRM更新', `${id.slice(0,8)} → ${patch.sales_status}`);
-      await loadAdminData();
-      notify('営業ステータス・メモを保存しました。');
-      renderMain();
+      await loadAdminData(); notify('営業ステータス・メモを保存しました。'); renderMain();
+    }
+
+    async function adminGrantFounding(uid, label) {
+      if (!sb || !isAdmin()) return;
+      const { data, error } = await sb.rpc('claim_founding_partner_slot', { p_user_id: uid });
+      if (error) { notify('創設枠確定エラー: ' + error.message); return; }
+      if (!data?.ok) {
+        const msg = data?.reason === 'slots_full' ? '先着100社枠が満枠のため付与できません。'
+          : data?.reason === 'forfeited_rejoin_standard_price' ? '過去に解約済みのアカウントのため、再契約は通常価格（¥14,800）となります。'
+          : '付与できませんでした: ' + (data?.reason || '');
+        notify(msg); return;
+      }
+      await logAdmin('創設パートナー枠確定（排他制御）', `${label} / 残${data.remaining}枠`);
+      await Promise.all([loadPublicData(), loadAdminData()]);
+      notify(`創設メンバー枠を確定しました（残り ${data.remaining} 社）。`);
+      renderAll();
+    }
+
+    async function adminForfeitFounding(uid, label) {
+      if (!sb || !isAdmin() || !confirm('この会員の創設メンバー契約を解約（失効）にしますか？\n※再契約時は通常価格¥14,800扱いになります。')) return;
+      const { error } = await sb.rpc('forfeit_founding_partner_slot', { p_user_id: uid });
+      if (error) { notify('処理エラー: ' + error.message); return; }
+      await logAdmin('創設枠解約・失効', label);
+      await Promise.all([loadPublicData(), loadAdminData()]);
+      notify('創設メンバー枠を解約済（再契約時は通常価格）へ更新しました。');
+      renderAll();
     }
 
     // =========================================================================
@@ -654,8 +705,7 @@
     async function postQuestion(e, t, id, sellerId) {
       e.preventDefault();
       if (st.busy || !st.user || !sb) return;
-      const body = document.getElementById(`q-in-${t}-${id}`).value.trim();
-      if (!body) return;
+      const body = document.getElementById(`q-in-${t}-${id}`).value.trim(); if (!body) return;
       st.busy = true;
       try {
         const name = st.profile?.company_name ? `${st.profile.company_name}（${st.profile.display_name || '担当'}）` : (st.profile?.display_name || 'RELAY会員');
@@ -664,8 +714,7 @@
           is_seller_reply: Boolean(sellerId && st.user.id === sellerId), body
         });
         if (error) throw error;
-        await loadQuestions(t, id);
-        notify('質問コメントを投稿しました。');
+        await loadQuestions(t, id); notify('質問コメントを投稿しました。');
       } catch (err) { notify('投稿エラー: ' + err.message); }
       finally { st.busy = false; if (st.drawerId) renderDrawer(); else renderMain(); }
     }
@@ -694,8 +743,7 @@
             idea_id: c.id, core_architecture: document.getElementById('s-i-core').value.trim(),
             monetization_logic: budget, prototype_note: isMinor ? '18歳未満・親権者同意ゲート' : '標準'
           });
-          notify('次世代アイデアを出品しました！');
-          await loadPublicData(); go('seller');
+          notify('次世代アイデアを出品しました！'); await loadPublicData(); go('seller');
         } else if (st.submitType === 'part') {
           const price = parseInt(document.getElementById('s-p-price').value, 10);
           if (isNaN(price) || price < 30000) throw new Error('最低出品価格は¥30,000です。');
@@ -707,8 +755,7 @@
             summary: sum, included_items: items.length ? items : [sum], status: 'active'
           });
           if (error) throw error;
-          notify('解体パーツを出品しました！');
-          await loadPublicData(); go('seller');
+          notify('解体パーツを出品しました！'); await loadPublicData(); go('seller');
         } else {
           const loss = document.getElementById('s-r-loss').value.trim() || '-¥3,000,000';
           const { data: c, error } = await sb.from('reports').insert({
@@ -722,8 +769,7 @@
             fatal_cause_detail: document.getElementById('s-r-cause').value.trim(),
             reusable_lesson: document.getElementById('s-r-lesson').value.trim()
           });
-          notify('検死レポートを公開しました！');
-          await loadPublicData(); go('seller');
+          notify('検死レポートを公開しました！'); await loadPublicData(); go('seller');
         }
       } catch (err) { notify('出品エラー: ' + (err.message || err)); }
       finally { st.busy = false; renderMain(); }
@@ -735,10 +781,7 @@
       if (!item || item.isSeed) { notify('サンプルデータは編集できません。'); return; }
       st.editTarget = { kind, item };
       document.getElementById('edit-modal-body').innerHTML = `
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#E2DFD7]">
-          <h3 class="f-serif text-base font-bold">出品内容の編集</h3>
-          <button onclick="closeEditModal()" class="w-8 h-8 border border-[#E2DFD7] text-xs">✕</button>
-        </div>
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#E2DFD7]"><h3 class="f-serif text-base font-bold">出品内容の編集</h3><button onclick="closeEditModal()" class="w-8 h-8 border border-[#E2DFD7] text-xs">✕</button></div>
         <form onsubmit="saveEditListing(event)" class="space-y-3 text-sm">
           <div><label class="block text-xs font-medium mb-1">タイトル</label><input id="ed-title" required value="${esc(item.title)}" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/></div>
           ${kind === 'idea' ? `
@@ -813,11 +856,9 @@
           status: isMinor ? 'awaiting_parental_consent' : 'pending_admin'
         }).select().single();
         if (error) throw error;
-        await loadUserBundle();
-        closeDrawer();
-        st.activeDealId = of.id; st.mobileDealView = 'chat';
+        await loadUserBundle(); closeDrawer();
         notify('オファーを送信しました！専用取引ルームを開きます。');
-        go('deals');
+        go('deals', { dealId: of.id });
       } catch (err) { notify('オファーエラー: ' + err.message); }
       finally { st.busy = false; }
     }
@@ -834,7 +875,7 @@
       try {
         const { error } = await sb.from('offer_messages').insert({ offer_id: offerId, sender_id: st.user.id, sender_name: name, sender_role: role, body });
         if (error) throw error;
-        inp.value = ''; await loadDealMsgs(offerId); renderMain();
+        inp.value = ''; await loadDealMsgs(offerId); renderMain(); scrollDealChatToBottom();
       } catch (err) { notify('送信エラー: ' + err.message); }
       finally { st.busy = false; }
     }
@@ -918,8 +959,9 @@
       if (opts.dealId) { st.activeDealId = opts.dealId; st.mobileDealView = 'chat'; }
       if (!opts.keepSearch) { st.searchQ = ''; st.sortBy = 'new'; }
 
-      const newHash = sec === 'reports' && st.rId ? `#reports/${st.rId}` : `#${sec}`;
+      const newHash = sec === 'reports' && st.rId ? `#reports/${st.rId}` : (sec === 'deals' && st.activeDealId ? `#deals/${st.activeDealId}` : `#${sec}`);
       if (location.hash !== newHash) history.replaceState(null, '', newHash);
+      document.title = PAGE_TITLES[sec] || PAGE_TITLES.home;
 
       if (sec === 'reports' && st.rId) await loadQuestions('report', st.rId);
       if (sec === 'deals' && st.activeDealId) await loadDealMsgs(st.activeDealId);
@@ -927,10 +969,12 @@
 
       toggleMobDrawer(false);
       renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (sec === 'deals') scrollDealChatToBottom();
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderAll() {
+      document.title = PAGE_TITLES[st.sec] || PAGE_TITLES.home;
       const sbEl = document.getElementById('site-banner');
       if (st.siteSettings.banner_enabled && st.siteSettings.banner_text) {
         document.getElementById('site-banner-text').textContent = st.siteSettings.banner_text;
@@ -992,22 +1036,16 @@
     }
 
     // =========================================================================
-    // 9. SHARED UI BLOCKS (Q&A, CORPORATE FORM, SEARCH BAR)
+    // 9. SHARED UI BLOCKS
     // =========================================================================
     function renderQABlock(t, id, sellerId) {
       const list = st.questionsMap[lkKey(t, id)] || [];
       return `
         <div class="mt-6 pt-5 border-t border-[#E2DFD7] space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold">公開質問コメント（${list.length}件）</h3>
-            <span class="f-mono text-[10px] text-[#575550]">外部連絡先の記載禁止</span>
-          </div>
+          <div class="flex items-center justify-between"><h3 class="text-sm font-bold">公開質問コメント（${list.length}件）</h3><span class="f-mono text-[10px] text-[#575550]">外部連絡先の記載禁止</span></div>
           ${list.length ? `<div class="space-y-2.5">${list.map(q => `
             <div class="p-3.5 border border-[#E2DFD7] text-xs sm:text-sm ${q.is_seller_reply ? 'bg-[#F3F1EC] border-l-2 border-l-[#1B4332]' : 'bg-[#FAF9F6]'}">
-              <div class="flex justify-between gap-2 mb-1 text-xs">
-                <span class="font-semibold">${esc(q.author_name)} ${q.is_seller_reply ? '<span class="ml-1 px-1.5 py-0.5 bg-[#1B4332] text-white text-[10px]">出品者回答</span>' : ''}</span>
-                <span class="f-mono text-[10px] text-[#575550]">${new Date(q.created_at).toLocaleString('ja-JP')}</span>
-              </div>
+              <div class="flex justify-between gap-2 mb-1 text-xs"><span class="font-semibold">${esc(q.author_name)} ${q.is_seller_reply ? '<span class="ml-1 px-1.5 py-0.5 bg-[#1B4332] text-white text-[10px]">出品者回答</span>' : ''}</span><span class="f-mono text-[10px] text-[#575550]">${new Date(q.created_at).toLocaleString('ja-JP')}</span></div>
               <p class="whitespace-pre-line leading-relaxed">${esc(q.body)}</p>
             </div>`).join('')}</div>` : `<p class="text-xs text-[#575550]">まだ質問はありません。</p>`}
           ${st.user ? `
@@ -1021,6 +1059,8 @@
     function renderCorporateForm(type, btnLabel) {
       return `
         <form onsubmit="submitCorporateInquiry(event,'${type}')" class="space-y-3.5 text-sm">
+          <!-- スパム対策用ハニーポット（一般ユーザーには非表示） -->
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true"><input name="website_hp" tabindex="-1" autocomplete="off"/></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="block text-xs font-semibold mb-1">会社名 <span class="text-[#9B2C2C]">*</span></label><input name="company_name" required placeholder="例：株式会社〇〇" class="w-full px-3 py-2.5 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/></div>
             <div><label class="block text-xs font-semibold mb-1">法人番号（任意）</label><input name="corporate_number" placeholder="13桁の法人番号" class="w-full px-3 py-2.5 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm f-mono"/></div>
@@ -1034,7 +1074,7 @@
             <div><label class="block text-xs font-semibold mb-1">電話番号（任意）</label><input name="phone" type="tel" placeholder="03-XXXX-XXXX" class="w-full px-3 py-2.5 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/></div>
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">ご興味のある内容</label>
+            <label class="block text-xs font-semibold mb-1">ご希望プラン・ご興味のある内容</label>
             <select name="interest" class="w-full px-3 py-2.5 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm">
               <option value="Pro創設パートナー先行登録（月額¥9,800・先着100社）">Pro創設パートナー先行登録（月額¥9,800・先着100社）</option>
               <option value="法人向けオンライン説明会・資料請求">法人向けオンライン説明会・資料請求</option>
@@ -1044,7 +1084,7 @@
             </select>
           </div>
           <div><label class="block text-xs font-semibold mb-1">お問い合わせ・ご要望</label><textarea name="message" rows="3" placeholder="関心のある分野やオンライン説明会のご希望日時などをご記入ください。" class="w-full px-3 py-2.5 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"></textarea></div>
-          <p class="text-xs text-[#575550] leading-relaxed">※公開前の先行登録・お問い合わせの段階では料金は一切発生しません（自動課金なし）。正式公開日・利用開始条件をご案内の上、本契約時にのみ課金が開始されます。</p>
+          <p class="text-xs text-[#575550] leading-relaxed">※公開前の先行登録・お問い合わせは無料です（自動課金なし）。本契約に同意いただくまで料金は発生しません。</p>
           <button type="submit" ${st.busy?'disabled':''} class="w-full py-3 bg-[#1B4332] hover:bg-[#141413] text-white text-sm font-semibold rounded-sm transition-colors disabled:opacity-50">${st.busy?'送信中...':btnLabel}</button>
         </form>`;
     }
@@ -1073,7 +1113,6 @@
       // 1. HOME
       if (st.sec === 'home') {
         app.innerHTML = `
-          <!-- Hero -->
           <section class="bg-white border border-[#E2DFD7] p-5 sm:p-10 mb-8">
             <div class="max-w-3xl">
               <div class="flex flex-wrap items-center gap-2">
@@ -1096,7 +1135,6 @@
             </div>
           </section>
 
-          <!-- Value Props: Corporate vs Seller -->
           <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
             <div class="bg-white border border-[#E2DFD7] p-6 space-y-3">
               <span class="f-mono text-[11px] text-[#1B4332] font-semibold">FOR ENTERPRISE &amp; SMB</span>
@@ -1120,7 +1158,6 @@
             </div>
           </section>
 
-          <!-- Simple 4-Step Flow -->
           <section class="bg-[#F3F1EC] border border-[#E2DFD7] p-5 sm:p-6 mb-8">
             <h2 class="f-serif text-base font-bold mb-3">安心の取引フロー（公開質問 → NDA → 鍵付き取引ルーム）</h2>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
@@ -1131,13 +1168,9 @@
             </div>
           </section>
 
-          <!-- Featured Listings -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
             <div class="space-y-3">
-              <div class="flex justify-between items-center pb-2 border-b border-[#E2DFD7]">
-                <h2 class="f-serif text-base font-bold">注目の次世代アイデア</h2>
-                <button onclick="go('ideas')" class="text-xs text-[#1B4332] font-medium">すべて見る →</button>
-              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-[#E2DFD7]"><h2 class="f-serif text-base font-bold">注目の次世代アイデア</h2><button onclick="go('ideas')" class="text-xs text-[#1B4332] font-medium">すべて見る →</button></div>
               ${vIdeas.slice(0,3).map((x,i) => `
                 <article onclick="openDrawer('idea','${x.id}')" class="bg-white border border-[#E2DFD7] p-4 hover:border-[#1B4332] cursor-pointer space-y-2">
                   <div class="flex flex-wrap justify-between items-center gap-1 text-xs">
@@ -1150,10 +1183,7 @@
             </div>
 
             <div class="space-y-3">
-              <div class="flex justify-between items-center pb-2 border-b border-[#E2DFD7]">
-                <h2 class="f-serif text-base font-bold">最新の検死レポート</h2>
-                <button onclick="go('reports')" class="text-xs text-[#575550] hover:text-[#141413]">すべて見る →</button>
-              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-[#E2DFD7]"><h2 class="f-serif text-base font-bold">最新の検死レポート</h2><button onclick="go('reports')" class="text-xs text-[#575550] hover:text-[#141413]">すべて見る →</button></div>
               ${vReports.slice(0,3).map((r,i) => `
                 <article onclick="go('reports',{rId:'${r.id}'})" class="bg-white border border-[#E2DFD7] p-4 hover:border-[#141413] cursor-pointer space-y-2">
                   <div class="flex flex-wrap justify-between items-center gap-1 text-xs">
@@ -1170,7 +1200,7 @@
           </div>`;
       }
 
-      // 2. CORPORATE SALES PAGE (#corporate)
+      // 2. CORPORATE PAGE (#corporate)
       else if (st.sec === 'corporate') {
         app.innerHTML = `
           <div class="max-w-5xl mx-auto space-y-8">
@@ -1211,17 +1241,14 @@
             <section class="bg-[#F3F1EC] border border-[#E2DFD7] p-6 space-y-3 text-sm">
               <h2 class="f-serif text-lg font-bold">よくあるご質問（法人向け）</h2>
               <div class="space-y-2.5">
-                <div class="bg-white p-4 border border-[#E2DFD7]"><strong>Q. 正式公開前に先行登録すると、すぐ課金されますか？</strong><p class="text-[#575550] mt-1">いいえ。公開前の先行登録は無料であり、自動課金は一切行われません。正式公開と本契約手続きの完了後に課金が開始されます。</p></div>
-                <div class="bg-white p-4 border border-[#E2DFD7]"><strong>Q. 創設価格（月額¥9,800）はいつまで適用されますか？</strong><p class="text-[#575550] mt-1">先着100社枠でご契約いただいた場合、ご契約を継続されている間はずっと月額¥9,800が適用されます。100社到達後の新規契約、および一度解約された後の再契約は通常価格（月額¥14,800）となります。</p></div>
+                <div class="bg-white p-4 border border-[#E2DFD7]"><strong>Q. 正式公開前に先行登録すると、すぐ課金されますか？</strong><p class="text-[#575550] mt-1">いいえ。公開前の先行登録は無料であり、自動課金は一切行われません。本契約に同意いただくまで料金は発生しません。</p></div>
+                <div class="bg-white p-4 border border-[#E2DFD7]"><strong>Q. 創設価格（月額¥9,800）はいつまで適用されますか？</strong><p class="text-[#575550] mt-1">先着100社枠でご契約いただいた場合、ご契約継続中はずっと月額¥9,800が適用されます。100社到達後の新規契約、および解約後の再契約は通常価格（月額¥14,800）となります。</p></div>
                 <div class="bg-white p-4 border border-[#E2DFD7]"><strong>Q. 高校生（18歳未満）との契約リスクは大丈夫ですか？</strong><p class="text-[#575550] mt-1">オファー到着後、チャット開放および交渉開始の前に、事務局が親権者同意書の取得とご本人確認を行う2段階ゲートを必須としています。</p></div>
               </div>
             </section>
 
             <section id="corp-form" class="bg-white border-2 border-[#1B4332] p-6 sm:p-8 space-y-4">
-              <div>
-                <span class="f-mono text-xs text-[#1B4332] font-semibold">CORPORATE INQUIRY</span>
-                <h2 class="f-serif text-xl font-bold mt-1">法人お問い合わせ・先行登録・オンライン説明会申込</h2>
-              </div>
+              <div><span class="f-mono text-xs text-[#1B4332] font-semibold">CORPORATE INQUIRY</span><h2 class="f-serif text-xl font-bold mt-1">法人お問い合わせ・先行登録・オンライン説明会申込</h2></div>
               ${renderCorporateForm('corporate', '法人問い合わせ・先行登録を送信する →')}
             </section>
           </div>`;
@@ -1242,29 +1269,29 @@
 
             <section class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div class="bg-white border border-[#E2DFD7] p-6 space-y-2.5">
-                <h2 class="f-serif text-base font-bold text-[#1B4332]">創設メンバー6大特典</h2>
+                <h2 class="f-serif text-base font-bold text-[#1B4332]">創設パートナー6大特典</h2>
                 <ul class="space-y-1.5 text-[#141413]">
-                  <li>✓ <strong>創設メンバー認定バッジ</strong>の付与</li>
-                  <li>✓ <strong>先行公開案件</strong>への優先アクセス</li>
-                  <li>✓ <strong>初回アイデア公募</strong>の優先掲載</li>
-                  <li>✓ <strong>創設企業一覧</strong>への掲載（ご希望制）</li>
-                  <li>✓ <strong>Enterpriseプラン</strong>への優待案内</li>
-                  <li>✓ 創設メンバー限定の先行情報共有</li>
+                  <li>✓ Proプランを<strong>月額¥9,800（税込）</strong>で利用可能</li>
+                  <li>✓ <strong>契約継続中は創設価格を永続適用</strong></li>
+                  <li>✓ <strong>RELAY創設パートナーとして掲載</strong>（ご希望制）</li>
+                  <li>✓ <strong>新機能・新サービスの先行利用</strong></li>
+                  <li>✓ <strong>運営への優先要望・相談窓口</strong></li>
+                  <li>✓ 創設パートナー限定の先行情報提供</li>
                 </ul>
               </div>
               <div class="bg-[#F3F1EC] border border-[#E2DFD7] p-6 space-y-2.5">
-                <h2 class="f-serif text-base font-bold">料金・課金開始の明確なルール</h2>
+                <h2 class="f-serif text-base font-bold">価格適用・排他制御の明確なルール</h2>
                 <ul class="space-y-1.5 text-xs sm:text-sm text-[#575550]">
-                  <li>・<strong>先行登録と有料契約の分離：</strong>本フォームでの登録は「先行枠の仮確保」です。公開前に自動課金されることはありません。</li>
-                  <li>・<strong>適用期間：</strong>本契約開始後、解約されない限り永続的に月額¥9,800が適用されます。</li>
-                  <li>・<strong>100社到達後／再契約時：</strong>通常価格の月額¥14,800（税込）となります。</li>
+                  <li>・<strong>先行登録は無料：</strong>本登録だけでは枠消費・自動課金されません。本契約同意後にのみ課金開始。</li>
+                  <li>・<strong>100社厳格管理：</strong>サーバー側の排他制御により、契約成立順に先着100社で自動終了します。</li>
+                  <li>・<strong>100社到達後／解約後の再契約：</strong>通常価格の月額¥14,800（税込）となります。</li>
                 </ul>
               </div>
             </section>
 
             <section class="bg-white border-2 border-[#1B4332] p-6 sm:p-8 space-y-4">
               <h2 class="f-serif text-xl font-bold">創設パートナー先行登録フォーム（無料・自動課金なし）</h2>
-              ${renderCorporateForm('founding_partner', '創設パートナー枠（¥9,800/月）を無料で仮確保する →')}
+              ${renderCorporateForm('founding_partner', '創設パートナー先行登録を送信する →')}
             </section>
           </div>`;
       }
@@ -1392,14 +1419,14 @@
             </article>`).join('') || '<p class="text-sm text-[#575550] col-span-2 py-8 text-center">該当するアイデアがありません。</p>'}</div>`;
       }
 
-      // 7. DEDICATED DEAL ROOM (DESKTOP 2-COL / MOBILE MASTER-DETAIL)
+      // 7. DEDICATED DEAL ROOM (AUTO-SCROLL & DIRECT LINK #deals/ID)
       else if (st.sec === 'deals') {
         if (!st.user) {
           app.innerHTML = `<div class="max-w-lg mx-auto bg-white border border-[#E2DFD7] p-8 text-center space-y-3"><h1 class="f-serif text-lg font-bold">取引専用ルーム</h1><p class="text-sm text-[#575550]">取引チャット・進行管理・評価を行うにはログインが必要です。</p><button onclick="go('mypage')" class="px-5 py-2.5 bg-[#141413] text-white text-xs rounded-sm">ログインする</button></div>`;
           return;
         }
         const active = st.offers.find(o => o.id === st.activeDealId) || st.offers[0] || null;
-        if (active && active.id !== st.activeDealId) { st.activeDealId = active.id; loadDealMsgs(active.id).then(() => renderMain()); }
+        if (active && active.id !== st.activeDealId) { st.activeDealId = active.id; loadDealMsgs(active.id).then(() => { renderMain(); scrollDealChatToBottom(); }); }
         const msgs = active ? (st.dealMessagesMap[active.id] || []) : [];
         const isLocked = active && active.requires_parental_consent && active.status === 'awaiting_parental_consent' && !isAdmin();
         const partnerId = active ? (active.buyer_id === st.user.id ? active.seller_id : active.buyer_id) : null;
@@ -1419,7 +1446,6 @@
             </div>
           ` : `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              <!-- Left List -->
               <div class="${showListMob ? 'block' : 'hidden lg:block'} lg:col-span-4 bg-white border border-[#E2DFD7] divide-y divide-[#E2DFD7]">
                 <div class="p-3.5 bg-[#F3F1EC] text-xs font-bold">取引一覧（${st.offers.length}件）</div>
                 ${st.offers.map(o => {
@@ -1434,11 +1460,13 @@
                 }).join('')}
               </div>
 
-              <!-- Right Chat Room -->
               <div class="${!showListMob ? 'flex' : 'hidden lg:flex'} lg:col-span-8 bg-white border border-[#E2DFD7] flex-col">
                 ${active ? `
                   <div class="p-4 sm:p-5 border-b border-[#E2DFD7] space-y-3">
-                    <button onclick="st.mobileDealView='list';renderMain()" class="lg:hidden text-xs text-[#1B4332] font-semibold">← 取引一覧へ戻る</button>
+                    <div class="flex justify-between items-center gap-2">
+                      <button onclick="st.mobileDealView='list';renderMain()" class="lg:hidden text-xs text-[#1B4332] font-semibold">← 取引一覧へ戻る</button>
+                      <button onclick="copyShareUrl('deals/${active.id}')" class="ml-auto px-2.5 py-1 border border-[#E2DFD7] text-[11px] rounded-sm hover:border-[#141413]">取引直リンクをコピー</button>
+                    </div>
                     <div class="flex flex-wrap justify-between items-start gap-2">
                       <div><span class="f-mono text-[11px] text-[#1B4332] font-semibold">${esc(active.offer_scheme)}</span><h2 class="f-serif text-base sm:text-lg font-bold mt-0.5">${esc(findOfferTitle(active))}</h2></div>
                       <span class="f-mono text-xs px-2.5 py-1 bg-[#F3F1EC] border border-[#E2DFD7] font-semibold">${active.proposed_amount_yen ? '¥' + Number(active.proposed_amount_yen).toLocaleString() : '条件協議'}</span>
@@ -1459,7 +1487,7 @@
                       </div>` : ''}
                   </div>
 
-                  <div class="p-4 sm:p-5 bg-[#FAF9F6] space-y-3 min-h-[280px] max-h-[420px] overflow-y-auto">
+                  <div id="deal-chat-scroll" class="p-4 sm:p-5 bg-[#FAF9F6] space-y-3 min-h-[280px] max-h-[52vh] overflow-y-auto">
                     ${msgs.length ? msgs.map(m => {
                       const mine = m.sender_id === st.user.id, adm = m.sender_role === 'admin';
                       return `<div class="flex ${mine && !adm ? 'justify-end' : 'justify-start'}"><div class="max-w-[88%] p-3.5 border text-sm space-y-1 rounded-sm ${adm ? 'bg-[#F3F1EC] border-[#1B4332]' : (mine ? 'bg-[#141413] text-white border-[#141413]' : 'bg-white border-[#E2DFD7]')}">
@@ -1469,7 +1497,7 @@
                     }).join('') : `<p class="text-xs text-[#575550] text-center py-10">まだメッセージはありません。条件確認やZoom日程調整にご利用ください。</p>`}
                   </div>
 
-                  <div class="p-4 border-t border-[#E2DFD7] bg-white">
+                  <div class="sticky bottom-0 p-3.5 sm:p-4 border-t border-[#E2DFD7] bg-white">
                     ${isLocked ? `<div class="p-3 bg-[#F3F1EC] border border-[#9B2C2C] text-xs text-[#9B2C2C]"><strong>【18歳未満保護ロック中】</strong> 事務局にて親権者同意書を確認後、チャットが開放されます。</div>`
                     : `<form onsubmit="sendDealMsg(event,'${active.id}')" class="flex gap-2"><input id="deal-msg-in" required maxlength="2000" placeholder="メッセージを入力..." class="flex-1 px-3 py-2.5 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/><button type="submit" class="px-5 py-2.5 bg-[#141413] text-white text-xs font-medium rounded-sm shrink-0">送信</button></form>`}
                   </div>
@@ -1539,7 +1567,7 @@
           </div>`;
       }
 
-      // 9. SUBMIT PAGE (WITH REAL-TIME ¥5,000 MIN FEE CALCULATOR)
+      // 9. SUBMIT PAGE
       else if (st.sec === 'submit') {
         const previewFee = calcPartFee(st.submitPricePreview);
         const previewNet = Math.max(0, st.submitPricePreview - previewFee);
@@ -1647,7 +1675,10 @@
               </div>
             ` : `
               <div class="bg-white border border-[#E2DFD7] p-5 text-sm space-y-2.5">
-                <div class="flex flex-wrap justify-between items-center gap-2"><span class="font-bold text-base">${esc(st.profile?.display_name || st.user.email)}</span><span class="f-mono text-xs px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7]">${tier().toUpperCase()} / ${st.profile?.is_verified_corp?'法人認証済':'一般'}</span></div>
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                  <span class="font-bold text-base">${esc(st.profile?.display_name || st.user.email)} ${st.profile?.is_founding_member?'<span class="ml-1 px-2 py-0.5 bg-[#1B4332] text-white f-mono text-[10px]">創設パートナー</span>':''}</span>
+                  <span class="f-mono text-xs px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7]">${tier().toUpperCase()} / ${st.profile?.is_verified_corp?'法人認証済':'一般'}</span>
+                </div>
                 <div class="f-mono text-xs text-[#575550]">${esc(st.user.email)}</div>
                 <div class="flex flex-wrap gap-2 pt-2 text-xs">
                   <button onclick="go('deals')" class="px-4 py-2.5 bg-[#141413] text-white rounded-sm">取引ルーム（${st.offers.length}件）</button>
@@ -1673,7 +1704,7 @@
           </div>`;
       }
 
-      // 12. 7-TAB ADMIN CONSOLE (WITH CORPORATE SALES CRM & SAMPLE TOGGLE)
+      // 12. 7-TAB ADMIN CONSOLE (ENHANCED CRM + FOUNDING SLOT RPC)
       else if (st.sec === 'admin') {
         if (!isAdmin()) {
           app.innerHTML = `<div class="max-w-md mx-auto bg-white border border-[#E2DFD7] p-8 text-center text-sm text-[#9B2C2C]">運営アカウント（${ADMIN_EMAIL}）でのみアクセスできます。</div>`;
@@ -1681,19 +1712,42 @@
         }
         const stdCnt = st.adminProfiles.filter(u => u.plan === 'standard').length;
         const proCnt = st.adminProfiles.filter(u => u.plan === 'pro' || u.plan === 'enterprise').length;
+        const foundingCnt = st.adminProfiles.filter(u => u.is_founding_member).length;
         const estMrr = stdCnt * 2980 + proCnt * 9800;
         const pool15 = Math.round(estMrr * 0.15);
         const pendingCorp = st.adminProfiles.filter(u => u.user_category === 'corporation' && !u.is_verified_corp);
-        const pendingInq = st.adminInquiries.filter(i => i.sales_status === '未接触');
-        const q = st.adminSearch.toLowerCase();
 
+        // CRM Analytics & Duplicate Detection
+        const inqs = st.adminInquiries;
+        const compCount = {}, mailCount = {};
+        inqs.forEach(i => {
+          const c = (i.company_name || '').trim().toLowerCase();
+          const m = (i.email || '').trim().toLowerCase();
+          if (c) compCount[c] = (compCount[c] || 0) + 1;
+          if (m && m !== '-') mailCount[m] = (mailCount[m] || 0) + 1;
+        });
+        const isDup = i => (compCount[(i.company_name||'').trim().toLowerCase()] > 1) || (mailCount[(i.email||'').trim().toLowerCase()] > 1);
+        const pendingInq = inqs.filter(i => normCrmStatus(i.sales_status) === '未対応');
+        const overdueInq = inqs.filter(isOverdueLead);
+        const dupInq = inqs.filter(isDup);
+        const negotCnt = inqs.filter(i => ['商談中','提案済み','契約成立'].includes(normCrmStatus(i.sales_status))).length;
+        const wonCnt = inqs.filter(i => normCrmStatus(i.sales_status) === '契約成立').length;
+        const pipelineYen = inqs.filter(i => normCrmStatus(i.sales_status) !== '失注').reduce((a, b) => a + Number(b.expected_amount_yen || 0), 0);
+        const srcMap = {};
+        inqs.forEach(i => { const s = i.lead_source || i.inquiry_type || 'direct'; srcMap[s] = (srcMap[s] || 0) + 1; });
+
+        const filteredInqs = st.crmFilter === 'pending' ? pendingInq
+          : st.crmFilter === 'overdue' ? overdueInq
+          : st.crmFilter === 'dup' ? dupInq : inqs;
+
+        const q = st.adminSearch.toLowerCase();
         const tabs = [
           ['dashboard','1. 経営ダッシュボード'],
-          ['crm',`2. 法人営業CRM(${st.adminInquiries.length})`],
-          ['users',`3. 会員・法人審査(${st.adminProfiles.length})`],
+          ['crm',`2. 法人営業CRM(${inqs.length})`],
+          ['users',`3. 会員・創設枠(${st.adminProfiles.length})`],
           ['offers',`4. 全取引(${st.offers.length})`],
           ['listings','5. 出品管理'],
-          ['mod',`6. 質問・評価`],
+          ['mod','6. 質問・評価'],
           ['settings','7. 監査・サイト設定']
         ];
 
@@ -1709,16 +1763,16 @@
           ${st.adminTab === 'dashboard' ? `
             <div class="space-y-6">
               <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <div class="bg-white border border-[#E2DFD7] p-4"><span class="text-xs text-[#575550] block">総会員数</span><span class="f-mono text-xl font-bold">${st.adminProfiles.length} 名</span><span class="text-[11px] text-[#575550] block">Std:${stdCnt} / Pro:${proCnt}</span></div>
-                <div class="bg-white border border-[#E2DFD7] p-4"><span class="text-xs text-[#575550] block">概算MRR / ARR</span><span class="f-mono text-xl font-bold text-[#1B4332]">¥${estMrr.toLocaleString()}</span><span class="text-[11px] text-[#575550] block">還元15%枠: ¥${pool15.toLocaleString()}</span></div>
-                <div class="bg-white border border-[#E2DFD7] p-4"><span class="text-xs text-[#575550] block">未接触の法人問合せ</span><span class="f-mono text-xl font-bold ${pendingInq.length?'text-[#9B2C2C]':''}">${pendingInq.length} 社</span></div>
+                <div class="bg-white border border-[#E2DFD7] p-4"><span class="text-xs text-[#575550] block">総会員数 / 創設確定</span><span class="f-mono text-xl font-bold">${st.adminProfiles.length} 名</span><span class="text-[11px] text-[#1B4332] block">創設枠: ${foundingCnt}/100社</span></div>
+                <div class="bg-white border border-[#E2DFD7] p-4"><span class="text-xs text-[#575550] block">概算MRR</span><span class="f-mono text-xl font-bold text-[#1B4332]">¥${estMrr.toLocaleString()}</span><span class="text-[11px] text-[#575550] block">還元15%枠: ¥${pool15.toLocaleString()}</span></div>
+                <div class="bg-white border border-[#E2DFD7] p-4"><span class="text-xs text-[#575550] block">未対応 / 期限超過CRM</span><span class="f-mono text-xl font-bold ${(pendingInq.length+overdueInq.length)?'text-[#9B2C2C]':''}">${pendingInq.length} / ${overdueInq.length}</span></div>
                 <div class="bg-white border border-[#E2DFD7] p-4"><span class="text-xs text-[#575550] block">法人審査待ち</span><span class="f-mono text-xl font-bold ${pendingCorp.length?'text-[#9B2C2C]':''}">${pendingCorp.length} 社</span></div>
               </div>
               <div class="bg-white border border-[#E2DFD7] p-5 space-y-3 text-xs">
                 <h2 class="font-bold text-sm">全データCSVエクスポート</h2>
                 <div class="flex flex-wrap gap-2">
-                  <button onclick="downloadCsv('relay_crm.csv',['会社名','担当者','メール','電話','ステータス','提案プラン','見込額','次回フォロー','メモ'],st.adminInquiries.map(i=>[i.company_name,i.contact_name,i.email,i.phone,i.sales_status,i.proposed_plan,i.expected_amount_yen,i.next_followup_date,i.sales_memo]))" class="px-3.5 py-2 bg-[#1B4332] text-white rounded-sm">法人営業CRM CSV</button>
-                  <button onclick="downloadCsv('relay_users.csv',['ID','Email','表示名','法人名','プラン','法人認証','停止','メモ'],st.adminProfiles.map(u=>[u.id,u.email,u.display_name,u.company_name,u.plan,u.is_verified_corp,u.is_suspended,u.admin_note]))" class="px-3.5 py-2 border border-[#141413] rounded-sm">会員一覧CSV</button>
+                  <button onclick="downloadCsv('relay_crm.csv',['会社名','担当者','メール','流入','ステータス','提案プラン','見込額','次回フォロー','メモ'],inqs.map(i=>[i.company_name,i.contact_name,i.email,i.lead_source,normCrmStatus(i.sales_status),i.proposed_plan,i.expected_amount_yen,i.next_followup_date,i.sales_memo]))" class="px-3.5 py-2 bg-[#1B4332] text-white rounded-sm">法人営業CRM CSV</button>
+                  <button onclick="downloadCsv('relay_users.csv',['ID','Email','表示名','法人名','プラン','法人認証','創設枠','停止','メモ'],st.adminProfiles.map(u=>[u.id,u.email,u.display_name,u.company_name,u.plan,u.is_verified_corp,u.is_founding_member,u.is_suspended,u.admin_note]))" class="px-3.5 py-2 border border-[#141413] rounded-sm">会員一覧CSV</button>
                   <button onclick="downloadCsv('relay_offers.csv',['ID','対象','スキーム','金額','状態','作成日時'],st.offers.map(o=>[o.id,findOfferTitle(o),o.offer_scheme,o.proposed_amount_yen,o.status,o.created_at]))" class="px-3.5 py-2 border border-[#141413] rounded-sm">全取引一覧CSV</button>
                   <button onclick="downloadCsv('relay_nda_audit.csv',['閲覧法人','アイデアID','規約版','同意日時'],st.adminFootprints.map(f=>[f.viewer_company_name,f.idea_id,f.nda_version,f.agreed_at]))" class="px-3.5 py-2 border border-[#1B4332] text-[#1B4332] rounded-sm">NDA監査ログCSV</button>
                 </div>
@@ -1727,12 +1781,30 @@
 
           ` : st.adminTab === 'crm' ? `
             <div class="space-y-6 text-xs">
+              <!-- 営業分析サマリー -->
+              <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5">
+                <div class="bg-white border border-[#E2DFD7] p-3.5"><span class="text-[#575550] block">問い合わせ総数</span><span class="f-mono text-lg font-bold">${inqs.length}</span></div>
+                <div class="bg-white border border-[#E2DFD7] p-3.5"><span class="text-[#575550] block">商談化率</span><span class="f-mono text-lg font-bold">${inqs.length?Math.round(negotCnt/inqs.length*100):0}%</span></div>
+                <div class="bg-white border border-[#E2DFD7] p-3.5"><span class="text-[#575550] block">契約成立数</span><span class="f-mono text-lg font-bold text-[#1B4332]">${wonCnt} 社</span></div>
+                <div class="bg-white border border-[#E2DFD7] p-3.5"><span class="text-[#575550] block">見込月額売上</span><span class="f-mono text-lg font-bold text-[#1B4332]">¥${pipelineYen.toLocaleString()}</span></div>
+                <div class="bg-white border border-[#E2DFD7] p-3.5"><span class="text-[#575550] block">流入経路内訳</span><span class="f-mono text-[11px] block mt-0.5 truncate">${Object.entries(srcMap).map(([k,v])=>`${k}:${v}`).join(' / ') || '-'}</span></div>
+              </div>
+
+              <!-- フィルタ＆手動追加 -->
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="st.crmFilter='all';renderMain()" class="px-3 py-1.5 border rounded-sm ${st.crmFilter==='all'?'bg-[#141413] text-white border-[#141413]':'bg-white border-[#E2DFD7]'}">すべて (${inqs.length})</button>
+                <button onclick="st.crmFilter='pending';renderMain()" class="px-3 py-1.5 border rounded-sm ${st.crmFilter==='pending'?'bg-[#9B2C2C] text-white border-[#9B2C2C]':'bg-white border-[#E2DFD7]'}">未対応 (${pendingInq.length})</button>
+                <button onclick="st.crmFilter='overdue';renderMain()" class="px-3 py-1.5 border rounded-sm ${st.crmFilter==='overdue'?'bg-[#9B2C2C] text-white border-[#9B2C2C]':'bg-white border-[#E2DFD7]'}">期限超過 (${overdueInq.length})</button>
+                <button onclick="st.crmFilter='dup';renderMain()" class="px-3 py-1.5 border rounded-sm ${st.crmFilter==='dup'?'bg-[#1B4332] text-white border-[#1B4332]':'bg-white border-[#E2DFD7]'}">重複候補 (${dupInq.length})</button>
+              </div>
+
               <form onsubmit="adminAddLead(event)" class="bg-white border border-[#E2DFD7] p-5 space-y-3">
                 <h2 class="font-bold text-sm">営業先企業を手動追加</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                   <input name="company_name" required placeholder="会社名 *" class="px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/>
                   <input name="contact_name" placeholder="担当者名" class="px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/>
                   <input name="email" placeholder="メールアドレス" class="px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/>
+                  <input name="lead_source" placeholder="流入経路 (例: 紹介/DM)" class="px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                   <select name="sales_status" class="px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm">${SALES_STATUSES.map(s=>`<option>${s}</option>`).join('')}</select>
@@ -1741,25 +1813,28 @@
                   <input name="next_followup_date" type="date" class="px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/>
                 </div>
                 <div class="flex gap-2">
-                  <input name="sales_memo" placeholder="商談メモ・アプローチ経路..." class="flex-1 px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/>
-                  <button type="submit" class="px-4 py-2 bg-[#1B4332] text-white font-medium rounded-sm shrink-0">＋ 営業先追加</button>
+                  <input name="sales_memo" placeholder="商談メモ..." class="flex-1 px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/>
+                  <button type="submit" class="px-4 py-2 bg-[#1B4332] text-white font-medium rounded-sm shrink-0">＋ 追加</button>
                 </div>
               </form>
 
               <div class="space-y-3">
-                ${st.adminInquiries.map(i => `
-                  <div class="bg-white border border-[#E2DFD7] p-4 space-y-2.5">
+                ${filteredInqs.map(i => {
+                  const ov = isOverdueLead(i), dp = isDup(i), stNorm = normCrmStatus(i.sales_status);
+                  return `<div class="bg-white border p-4 space-y-2.5 ${ov?'border-2 border-[#9B2C2C]':'border-[#E2DFD7]'}">
                     <div class="flex flex-wrap justify-between gap-2">
-                      <div>
-                        <span class="px-1.5 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] f-mono text-[10px] mr-1.5">${esc(i.inquiry_type)}</span>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] f-mono text-[10px]">${esc(i.lead_source || i.inquiry_type)}</span>
+                        ${ov?'<span class="px-1.5 py-0.5 bg-[#9B2C2C] text-white font-bold text-[10px]">⚠ フォロー期限超過</span>':''}
+                        ${dp?'<span class="px-1.5 py-0.5 bg-[#1B4332]/15 text-[#1B4332] font-bold text-[10px]">⚠ 重複候補</span>':''}
                         <strong class="text-sm">${esc(i.company_name)}</strong>
-                        <span class="ml-2 text-[#575550]">${esc(i.contact_name)} ${i.department?`(${esc(i.department)})`:''} / ${esc(i.email)} ${i.phone?`/ ${esc(i.phone)}`:''}</span>
+                        <span class="text-[#575550]">${esc(i.contact_name)} / ${esc(i.email)}</span>
                       </div>
                       <button onclick="adminDeleteItem('corporate_inquiries','${i.id}','営業先')" class="text-[#9B2C2C] underline">削除</button>
                     </div>
                     ${i.message ? `<p class="p-2.5 bg-[#FAF9F6] border border-[#E2DFD7] text-[#575550]">${esc(i.message)}</p>` : ''}
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      <select id="crm-st-${i.id}" class="px-2 py-1.5 border border-[#E2DFD7] bg-white rounded-sm">${SALES_STATUSES.map(s=>`<option ${i.sales_status===s?'selected':''}>${s}</option>`).join('')}</select>
+                      <select id="crm-st-${i.id}" class="px-2 py-1.5 border border-[#E2DFD7] bg-white rounded-sm">${SALES_STATUSES.map(s=>`<option ${stNorm===s?'selected':''}>${s}</option>`).join('')}</select>
                       <input id="crm-pl-${i.id}" value="${esc(i.proposed_plan||'')}" placeholder="提案プラン" class="px-2 py-1.5 border border-[#E2DFD7] rounded-sm"/>
                       <input id="crm-am-${i.id}" type="number" value="${Number(i.expected_amount_yen||0)}" class="px-2 py-1.5 border border-[#E2DFD7] f-mono rounded-sm"/>
                       <input id="crm-dt-${i.id}" type="date" value="${esc(i.next_followup_date||'')}" class="px-2 py-1.5 border border-[#E2DFD7] rounded-sm"/>
@@ -1768,7 +1843,8 @@
                       <input id="crm-mm-${i.id}" value="${esc(i.sales_memo||'')}" placeholder="商談メモ..." class="flex-1 px-2.5 py-1.5 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"/>
                       <button onclick="adminUpdateLead('${i.id}')" class="px-4 py-1.5 bg-[#141413] text-white rounded-sm">保存</button>
                     </div>
-                  </div>`).join('') || '<p class="text-[#575550]">まだ法人問い合わせ・営業先はありません。</p>'}
+                  </div>`;
+                }).join('') || '<p class="text-[#575550]">該当する営業先はありません。</p>'}
               </div>
             </div>
 
@@ -1778,10 +1854,19 @@
               <div class="space-y-2.5">${st.adminProfiles.filter(u => !q || `${u.display_name} ${u.email} ${u.company_name}`.toLowerCase().includes(q)).map(u => `
                 <div class="bg-white border border-[#E2DFD7] p-4 text-xs space-y-2.5 ${u.is_suspended?'opacity-60 border-[#9B2C2C]':''}">
                   <div class="flex flex-wrap justify-between gap-2">
-                    <div><span class="font-bold text-sm">${esc(u.display_name || '未設定')}</span>${u.company_name ? `<span class="ml-1.5 px-1.5 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7]">${esc(u.company_name)}</span>` : ''}<span class="ml-2 f-mono text-[#575550]">${esc(u.email || u.id.slice(0,8))}</span></div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold text-sm">${esc(u.display_name || '未設定')}</span>
+                      ${u.company_name ? `<span class="px-1.5 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7]">${esc(u.company_name)}</span>` : ''}
+                      ${u.is_founding_member ? '<span class="px-1.5 py-0.5 bg-[#1B4332] text-white f-mono text-[10px]">創設¥9,800</span>' : ''}
+                      ${u.founding_forfeited ? '<span class="px-1.5 py-0.5 bg-[#575550] text-white f-mono text-[10px]">創設解約済(再契約¥14,800)</span>' : ''}
+                      <span class="f-mono text-[#575550]">${esc(u.email || u.id.slice(0,8))}</span>
+                    </div>
                     <div class="flex flex-wrap gap-1.5 items-center">
                       <select onchange="adminUpdateUser('${u.id}',{plan:this.value},'プラン変更:'+this.value)" class="px-2 py-1.5 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm f-mono">${['free','standard','pro','enterprise'].map(p=>`<option value="${p}" ${u.plan===p?'selected':''}>${p.toUpperCase()}</option>`).join('')}</select>
-                      <button onclick="adminUpdateUser('${u.id}',{is_verified_corp:${!u.is_verified_corp}},'法人認証切替')" class="px-2.5 py-1.5 rounded-sm ${u.is_verified_corp?'bg-[#1B4332] text-white':'border border-[#1B4332] text-[#1B4332]'}">${u.is_verified_corp?'✓ 法人認証済':'法人承認する'}</button>
+                      <button onclick="adminUpdateUser('${u.id}',{is_verified_corp:${!u.is_verified_corp}},'法人認証切替')" class="px-2.5 py-1.5 rounded-sm ${u.is_verified_corp?'bg-[#1B4332] text-white':'border border-[#1B4332] text-[#1B4332]'}">${u.is_verified_corp?'✓ 法人認証済':'法人承認'}</button>
+                      ${u.is_founding_member
+                        ? `<button onclick="adminForfeitFounding('${u.id}','${esc(u.email||u.id)}')" class="px-2.5 py-1.5 border border-[#575550] text-[#575550] rounded-sm">創設解約</button>`
+                        : `<button onclick="adminGrantFounding('${u.id}','${esc(u.email||u.id)}')" class="px-2.5 py-1.5 bg-[#141413] text-white rounded-sm">創設枠確定</button>`}
                       <button onclick="adminUpdateUser('${u.id}',{is_suspended:${!u.is_suspended}},'利用停止切替')" class="px-2.5 py-1.5 rounded-sm border ${u.is_suspended?'bg-[#9B2C2C] text-white border-[#9B2C2C]':'border-[#9B2C2C] text-[#9B2C2C]'}">${u.is_suspended?'停止解除':'BAN'}</button>
                     </div>
                   </div>
@@ -1818,7 +1903,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
               <form onsubmit="adminSaveSettings(event)" class="lg:col-span-5 bg-white border border-[#E2DFD7] p-5 space-y-4">
                 <h2 class="font-bold text-sm border-b border-[#E2DFD7] pb-2">サイト全体設定（即時反映）</h2>
-                <div><label class="block font-medium mb-1">Pro法人創設枠・残り社数</label><input id="set-slots" type="number" value="${st.siteSettings.pro_remaining_slots}" class="w-full px-3 py-2 border border-[#E2DFD7] f-mono rounded-sm"/></div>
+                <div><label class="block font-medium mb-1">Pro法人創設枠・残り社数（排他制御RPCと自動連動）</label><input id="set-slots" type="number" value="${st.siteSettings.pro_remaining_slots}" class="w-full px-3 py-2 border border-[#E2DFD7] f-mono rounded-sm"/></div>
                 <label class="flex items-center gap-2 font-medium"><input id="set-samples" type="checkbox" ${st.siteSettings.show_samples!==false?'checked':''}/><span>デモ用サンプル案件（SAMPLEラベル付）を表示する</span></label>
                 <label class="flex items-center gap-2"><input id="set-b-en" type="checkbox" ${st.siteSettings.banner_enabled?'checked':''}/><span>サイト上部にお知らせバナーを表示する</span></label>
                 <div><label class="block font-medium mb-1">お知らせバナー文言</label><input id="set-b-txt" value="${esc(st.siteSettings.banner_text)}" placeholder="例：創設パートナー企業 先着100社募集中" class="w-full px-3 py-2 border border-[#E2DFD7] rounded-sm"/></div>
@@ -1834,7 +1919,11 @@
       }
     }
 
-    async function selectDeal(id) { st.activeDealId = id; st.mobileDealView = 'chat'; await loadDealMsgs(id); renderMain(); }
+    async function selectDeal(id) {
+      st.activeDealId = id; st.mobileDealView = 'chat';
+      history.replaceState(null, '', `#deals/${id}`);
+      await loadDealMsgs(id); renderMain(); scrollDealChatToBottom();
+    }
 
     // =========================================================================
     // 11. DETAIL DRAWER, NDA & LEGAL MODALS
