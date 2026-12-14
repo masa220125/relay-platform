@@ -141,7 +141,7 @@
       </div>
       <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-3 border-t border-[#E2DFD7]">
         <button onclick="closeNdaModal()" class="px-4 py-2.5 border border-[#E2DFD7] text-xs font-medium rounded-sm">キャンセル</button>
-        <button id="nda-confirm-btn" onclick="confirmNdaUnlock()" class="px-4 py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">上記NDAに法的同意して核心設計を開示する</button>
+        <button id="nda-confirm-btn" onclick="confirmNdaUnlock()" class="px-4 py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">上記NDAに法的同意して核心設計を開示する</button>
       </div>
     </div>
   </div>
@@ -418,7 +418,9 @@ RELAY運営事務局 御中
       sentOffersMap: {},
       simPrice: 280000,
       proRemaining: 63,
-      submitting: false
+      submitting: false,
+      sendingOffer: false,
+      unlockingNda: false
     };
 
     const SECTIONS = [
@@ -514,6 +516,8 @@ RELAY運営事務局 御中
           st.profile = null;
           st.footprints = [];
           st.offers = [];
+          st.sentOffersMap = {};
+          st.unlockedSecrets = {};
         }
         await loadAllMarketData();
         renderChrome();
@@ -557,6 +561,13 @@ RELAY運営事務局 御中
         .limit(30);
       if (!error && Array.isArray(data)) {
         st.offers = data;
+        const map = {};
+        data.forEach(of => {
+          if (of.buyer_id === st.user.id && of.target_id) {
+            map[of.target_id] = of.offer_scheme;
+          }
+        });
+        st.sentOffersMap = map;
       }
     }
 
@@ -655,6 +666,7 @@ RELAY運営事務局 御中
 
     async function handleAuthSubmit(e) {
       e.preventDefault();
+      if (st.submitting) return;
       if (!sb) {
         const msg = 'Supabaseクライアントが初期化されていません。';
         notify(msg);
@@ -724,6 +736,9 @@ RELAY運営事務局 御中
       await sb.auth.signOut();
       st.user = null;
       st.profile = null;
+      st.footprints = [];
+      st.offers = [];
+      st.sentOffersMap = {};
       st.unlockedSecrets = {};
       notify('ログアウトしました。');
       renderChrome();
@@ -732,6 +747,7 @@ RELAY運営事務局 御中
 
     async function submitRealListing(e) {
       e.preventDefault();
+      if (st.submitting) return;
       if (!sb || !st.user) {
         const msg = '出品をデータベースに保存するにはログインが必要です。マイページからログインしてください。';
         notify(msg);
@@ -1501,7 +1517,7 @@ RELAY運営事務局 御中
                   </div>
                 `}
 
-                <button type="submit" ${st.submitting ? 'disabled' : ''} class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm hover:bg-[#1B4332] transition-colors disabled:opacity-50">
+                <button type="submit" ${st.submitting ? 'disabled' : ''} class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm hover:bg-[#1B4332] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                   ${st.submitting ? 'Supabaseへ保存中...' : '無料で出品をSupabaseへ登録する →'}
                 </button>
               </form>
@@ -1632,7 +1648,7 @@ RELAY運営事務局 御中
                     <label class="block font-medium mb-1">パスワード（6文字以上）</label>
                     <input id="auth-password" type="password" minlength="6" required placeholder="••••••••" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm" />
                   </div>
-                  <button type="submit" ${st.submitting ? 'disabled' : ''} class="w-full py-2.5 bg-[#141413] text-white font-medium rounded-sm disabled:opacity-50">
+                  <button type="submit" ${st.submitting ? 'disabled' : ''} class="w-full py-2.5 bg-[#141413] text-white font-medium rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">
                     ${st.submitting ? '処理中...' : (st.authMode === 'signup' ? '無料会員登録を実行する' : 'ログインする')}
                   </button>
                 </form>
@@ -1721,6 +1737,7 @@ RELAY運営事務局 御中
     }
 
     function promptNdaModal(ideaId) {
+      if (st.unlockingNda) return;
       if (!isVerifiedProUser()) {
         notify('次世代アイデアの核心開示には法人審査済のPro法人プラン（¥9,800/月）が必要です。');
         return;
@@ -1735,41 +1752,50 @@ RELAY運営事務局 御中
     }
 
     async function confirmNdaUnlock() {
+      if (st.unlockingNda) return;
       const id = st.pendingNdaId;
       const item = st.ideas.find(x => x.id === id);
       closeNdaModal();
       if (!item) return;
 
-      if (!item.isSeed && sb && st.user) {
-        try {
+      st.unlockingNda = true;
+      renderDrawer();
+
+      try {
+        if (!item.isSeed && sb && st.user) {
           const { data, error } = await sb.rpc('sign_nda_and_unlock_idea', { p_idea_id: id });
           if (error) throw error;
           st.unlockedSecrets[id] = data;
           item.corps = Number(item.corps || 0) + 1;
           await loadFootprints();
           notify('Supabase上で電磁的NDA（3年間有効）が成立し、核心設計を開示しました（足跡ログ記録済）。');
-        } catch (err) {
-          notify('NDA開示処理: ' + (err.message || err));
+        } else {
+          if (!st.localUnlockedNda[id]) {
+            st.localUnlockedNda[id] = true;
+            item.corps = Number(item.corps || 0) + 1;
+          }
+          notify('電磁的NDA（3年間有効）に同意し核心設計を開示しました。');
         }
-      } else {
-        if (!st.localUnlockedNda[id]) {
-          st.localUnlockedNda[id] = true;
-          item.corps = Number(item.corps || 0) + 1;
-        }
-        notify('電磁的NDA（3年間有効）に同意し核心設計を開示しました。');
+      } catch (err) {
+        notify('NDA開示処理: ' + (err.message || err));
+      } finally {
+        st.unlockingNda = false;
+        renderDrawer();
+        renderMain();
       }
-
-      renderDrawer();
-      renderMain();
     }
 
     async function sendOfferFromDrawer(targetType, targetId, sellerId, scheme, amountYen, isMinor) {
+      if (st.sendingOffer || st.sentOffersMap[targetId]) return;
       if (!st.user || !sb) {
         notify('正式なオファー送信をDBへ保存するにはログインが必要です。マイページへ移動します。');
         closeDrawer();
         go('mypage', { myTab: 'auth' });
         return;
       }
+
+      st.sendingOffer = true;
+      renderDrawer();
 
       try {
         const { error } = await sb.from('offers').insert({
@@ -1788,12 +1814,14 @@ RELAY運営事務局 御中
         st.sentOffersMap[targetId] = scheme;
         await loadOffers();
         renderChrome();
-        renderDrawer();
         notify(isMinor
           ? 'オファーを送信しました。18歳未満案件のため、交渉開始前に事務局が親権者同意書を取得します。'
           : 'オファーをSupabaseへ送信しました。マイページのオファー一覧から確認できます。');
       } catch (err) {
         notify('オファー送信エラー: ' + (err.message || err));
+      } finally {
+        st.sendingOffer = false;
+        renderDrawer();
       }
     }
 
@@ -1807,6 +1835,9 @@ RELAY運営事務局 御中
         const fee = calcPartFee(p.price);
         const canBuy = effTier === 'pro' || (effTier === 'standard' && Number(p.price) <= 100000);
         const alreadySent = st.sentOffersMap[p.id];
+        const partBtnLabel = st.sendingOffer
+          ? 'オファー送信中...'
+          : '7日間検収エスクローで購入申込（¥' + Number(p.price).toLocaleString() + '）';
 
         box.innerHTML = `
           <div class="p-5 sm:p-6 space-y-5">
@@ -1840,7 +1871,7 @@ RELAY運営事務局 御中
             ${alreadySent ? `
               <div class="p-3 bg-[#1B4332] text-white text-xs rounded-sm">7日間検収エスクロー購入申込を受付済です。</div>
             ` : canBuy ? `
-              <button onclick="sendOfferFromDrawer('asset','${p.id}','${p.authorId || ''}','7日間検収エスクロー購入',${Number(p.price)},false)" class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm">7日間検収エスクローで購入申込（¥${Number(p.price).toLocaleString()}）</button>
+              <button onclick="sendOfferFromDrawer('asset','${p.id}','${p.authorId || ''}','7日間検収エスクロー購入',${Number(p.price)},false)" ${st.sendingOffer ? 'disabled' : ''} class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">${partBtnLabel}</button>
             ` : `
               <button onclick="closeDrawer();go('pricing')" class="w-full py-3 bg-[#1B4332] text-white text-xs font-medium rounded-sm">${Number(p.price) <= 100000 ? 'Standard（¥2,980）以上のプランを確認する' : 'Pro法人（¥9,800）プランを確認する'}</button>
             `}
@@ -1853,6 +1884,12 @@ RELAY運営事務局 御中
         const isUnlocked = Boolean(dbSecret || st.localUnlockedNda[item.id]);
         const sentScheme = st.sentOffersMap[item.id];
         const buyFee = Math.max(15000, Math.round(Number(item.price || 200000) * 0.15));
+        const codevBtnLabel = st.sendingOffer
+          ? 'オファー送信中...'
+          : '共同開発・スポンサー打診（成約時手数料 ¥55,000 企業負担）';
+        const buyoutBtnLabel = st.sendingOffer
+          ? 'オファー送信中...'
+          : '企画買取オファー（¥' + Number(item.price || 200000).toLocaleString() + ' ＋手数料15% ¥' + buyFee.toLocaleString() + ' 企業負担）';
 
         const coreText = dbSecret
           ? `【核心設計】${dbSecret.core_architecture}\n【収益ロジック】${dbSecret.monetization_logic}${dbSecret.prototype_note ? `\n【補足】${dbSecret.prototype_note}` : ''}`
@@ -1895,7 +1932,7 @@ RELAY運営事務局 御中
                 <div class="p-4 bg-[#FAF9F6] border border-[#1B4332] space-y-2.5 text-xs">
                   <div class="font-semibold text-[#1B4332]">Pro法人権限 — ワンクリック電磁的NDAゲート</div>
                   <p class="text-[#575550] leading-relaxed">秘密保持誓約（3年間有効・目的外使用禁止）に同意すると核心設計が開示され、足跡ログが記録されます。</p>
-                  <button onclick="promptNdaModal('${item.id}')" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">電磁的NDAに同意して核心設計を開示する</button>
+                  <button onclick="promptNdaModal('${item.id}')" ${st.unlockingNda ? 'disabled' : ''} class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">${st.unlockingNda ? 'NDA開示処理中...' : '電磁的NDAに同意して核心設計を開示する'}</button>
                 </div>
               ` : `
                 <div class="p-4 bg-[#FAF9F6] border border-[#1B4332] space-y-2 text-xs">
@@ -1913,8 +1950,8 @@ RELAY運営事務局 御中
             ${sentScheme ? `
               <div class="p-3 bg-[#1B4332] text-white text-xs rounded-sm">オファー送信済（${escapeHtml(sentScheme)}）。</div>
             ` : isVerifiedProUser() && isUnlocked ? `
-              <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','共同開発・スポンサー（成約時¥55,000企業負担）',${Number(item.price || 350000)},${Boolean(item.isMinor)})" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">共同開発・スポンサー打診（成約時手数料 ¥55,000 企業負担）</button>
-              <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','企画買取（手数料15%企業負担・出品者100%受領）',${Number(item.price || 200000)},${Boolean(item.isMinor)})" class="w-full py-2.5 bg-white border border-[#141413] text-[#141413] text-xs font-medium rounded-sm">企画買取オファー（¥${Number(item.price || 200000).toLocaleString()} ＋手数料15% ¥${buyFee.toLocaleString()} 企業負担）</button>
+              <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','共同開発・スポンサー（成約時¥55,000企業負担）',${Number(item.price || 350000)},${Boolean(item.isMinor)})" ${st.sendingOffer ? 'disabled' : ''} class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">${codevBtnLabel}</button>
+              <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','企画買取（手数料15%企業負担・出品者100%受領）',${Number(item.price || 200000)},${Boolean(item.isMinor)})" ${st.sendingOffer ? 'disabled' : ''} class="w-full py-2.5 bg-white border border-[#141413] text-[#141413] text-xs font-medium rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">${buyoutBtnLabel}</button>
             ` : `
               <div class="text-[11px] text-center text-[#575550] py-1">オファー送信にはPro法人アカウントでの「電磁的NDA同意・核心開示」が必要です</div>
             `}
