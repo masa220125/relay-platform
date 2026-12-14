@@ -66,7 +66,7 @@
         <span class="f-mono font-semibold text-[#1B4332]">SUPABASE LIVE</span>
         <span id="db-status-text">接続確認中...</span>
       </div>
-      <div id="session-status-text" class="f-mono text-[10px] sm:text-[11px] truncate">ゲスト閲覧モード（出品・永続保存はログインで有効化）</div>
+      <div id="session-status-text" class="f-mono text-[10px] sm:text-[11px] truncate">ゲスト閲覧モード（出品・質問・スキ・取引チャットはログインで有効化）</div>
     </div>
   </div>
 
@@ -93,7 +93,7 @@
             <button onclick="go('ideas')" class="text-left text-[#575550] hover:text-[#141413]">04 次世代アイデア共創</button>
             <button onclick="go('revival')" class="text-left text-[#575550] hover:text-[#141413]">05 共同再生タッグ</button>
             <button onclick="go('pricing')" class="text-left text-[#575550] hover:text-[#141413]">06 料金プラン・出品デスク</button>
-            <button onclick="go('mypage')" class="text-left text-[#575550] hover:text-[#141413]">07 会員マイページ</button>
+            <button onclick="go('mypage')" class="text-left text-[#575550] hover:text-[#141413]">07 会員マイページ・取引チャット</button>
           </div>
         </div>
         <div class="md:col-span-4 space-y-1.5 text-xs">
@@ -109,7 +109,7 @@
       </div>
       <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#575550] f-mono">
         <span>© 2026 RELAY Operations Secretariat. All rights reserved.</span>
-        <span>Supabase RLS · 7日間検収エスクロー · 電磁的NDA足跡監査</span>
+        <span>Supabase RLS · 7日間検収エスクロー · 電磁的NDA · 取引専用チャット</span>
       </div>
     </div>
   </footer>
@@ -117,9 +117,9 @@
   <!-- Mobile Sticky Bottom 5-Tab Bar (< 768px) -->
   <nav id="mob-nav" class="md:hidden fixed bottom-0 inset-x-0 h-[56px] bg-white border-t border-[#E2DFD7] z-30 grid grid-cols-5 text-[10px]"></nav>
 
-  <!-- Right Slide-Over Drawer -->
+  <!-- Right Slide-Over Drawer (Asset / Idea / Deal Room Chat & Review) -->
   <div id="drawer" onclick="closeDrawer()" class="hidden fixed inset-0 z-50 bg-[#141413]/45 justify-end">
-    <aside id="drawer-body" onclick="event.stopPropagation()" class="w-full sm:w-[500px] h-full bg-white sm:border-l border-[#E2DFD7] flex flex-col justify-between overflow-y-auto"></aside>
+    <aside id="drawer-body" onclick="event.stopPropagation()" class="w-full sm:w-[540px] h-full bg-white sm:border-l border-[#E2DFD7] flex flex-col justify-between overflow-y-auto"></aside>
   </div>
 
   <!-- One-Click Electronic NDA Consent Modal -->
@@ -172,7 +172,6 @@
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_62UZlcqyPYSZckF7CpHweQ_rrfm3xas';
     const CONTACT_EMAIL = 'sota.inagaki@mystj.co.jp';
 
-    // Stripe Payment Links作成後にここへURLを設定します
     const STRIPE_LINKS = {
       standard: '',
       pro: ''
@@ -416,11 +415,23 @@ RELAY運営事務局 御中
       footprints: [],
       offers: [],
       sentOffersMap: {},
+      // 追加4機能の状態
+      likeCounts: {},
+      myLikes: {},
+      questionsMap: {},
+      dealMessagesMap: {},
+      reviewsByUser: {},
+      reviewsByOffer: {},
+      selectedRating: 5,
       simPrice: 280000,
       proRemaining: 63,
       submitting: false,
       sendingOffer: false,
-      unlockingNda: false
+      unlockingNda: false,
+      postingQuestion: false,
+      sendingChat: false,
+      submittingReview: false,
+      togglingLike: false
     };
 
     const SECTIONS = [
@@ -430,7 +441,7 @@ RELAY運営事務局 御中
       { id: 'ideas', num: '04', name: '次世代アイデア共創', url: 'relay-jp.com/ideas', desc: '高校生・高専生・大学生・個人の企画×Pro法人NDA開示' },
       { id: 'revival', num: '05', name: '共同再生タッグ', url: 'relay-jp.com/revival', desc: '撤退資産の再起動＆学生・個人と法人の共創マッチング' },
       { id: 'pricing', num: '06', name: '料金・出品デスク', url: 'relay-jp.com/pricing', desc: '4段階会員プラン・手数料規定・DB出品フォーム' },
-      { id: 'mypage', num: '07', name: '会員マイページ', url: 'relay-jp.com/mypage', desc: 'ログイン・視聴数・企業NDA足跡ログ・受信オファー' }
+      { id: 'mypage', num: '07', name: '会員マイページ', url: 'relay-jp.com/mypage', desc: 'ログイン・視聴数・NDA足跡ログ・取引チャット＆評価' }
     ];
 
     function notify(msg) {
@@ -453,6 +464,10 @@ RELAY運営事務局 御中
       return Math.max(15000, Math.round(Number(price || 0) * 0.15));
     }
 
+    function isAdminUser() {
+      return Boolean(st.user && String(st.user.email || '').toLowerCase() === CONTACT_EMAIL.toLowerCase());
+    }
+
     function getEffectiveTier() {
       if (st.profile && st.profile.plan) {
         if (st.profile.plan === 'pro' || st.profile.plan === 'enterprise') return 'pro';
@@ -467,6 +482,27 @@ RELAY運営事務局 御中
         (st.profile.plan === 'pro' || st.profile.plan === 'enterprise') &&
         st.profile.is_verified_corp
       );
+    }
+
+    function likeKey(targetType, targetId) {
+      return `${targetType}:${targetId}`;
+    }
+
+    function getLikeCount(targetType, targetId, baseSeedOffset = 0) {
+      const k = likeKey(targetType, targetId);
+      return (st.likeCounts[k] || 0) + baseSeedOffset;
+    }
+
+    function isLikedByMe(targetType, targetId) {
+      return Boolean(st.myLikes[likeKey(targetType, targetId)]);
+    }
+
+    function getSellerRatingBadge(authorId) {
+      if (!authorId) return '';
+      const list = st.reviewsByUser[authorId] || [];
+      if (!list.length) return '';
+      const avg = list.reduce((a, r) => a + Number(r.rating || 0), 0) / list.length;
+      return `<span class="px-1.5 py-0.5 bg-[#FAF9F6] border border-[#E2DFD7] f-mono text-[10px] text-[#141413]">★${avg.toFixed(1)} (${list.length}件)</span>`;
     }
 
     function requestPlanUpgrade(planKey) {
@@ -490,7 +526,7 @@ RELAY運営事務局 御中
     }
 
     // =========================================================================
-    // 5. SUPABASE DATA LOADING & RPC ACTIONS
+    // 5. SUPABASE DATA LOADING & SOCIAL / DEAL ACTIONS
     // =========================================================================
     async function initSupabase() {
       if (!sb) {
@@ -518,6 +554,9 @@ RELAY運営事務局 御中
           st.offers = [];
           st.sentOffersMap = {};
           st.unlockedSecrets = {};
+          st.myLikes = {};
+          st.dealMessagesMap = {};
+          st.reviewsByOffer = {};
         }
         await loadAllMarketData();
         renderChrome();
@@ -553,12 +592,11 @@ RELAY運営事務局 御中
 
     async function loadOffers() {
       if (!sb || !st.user) return;
-      const { data, error } = await sb
-        .from('offers')
-        .select('*')
-        .or(`seller_id.eq.${st.user.id},buyer_id.eq.${st.user.id}`)
-        .order('created_at', { ascending: false })
-        .limit(30);
+      let query = sb.from('offers').select('*').order('created_at', { ascending: false }).limit(50);
+      if (!isAdminUser()) {
+        query = query.or(`seller_id.eq.${st.user.id},buyer_id.eq.${st.user.id}`);
+      }
+      const { data, error } = await query;
       if (!error && Array.isArray(data)) {
         st.offers = data;
         const map = {};
@@ -569,6 +607,332 @@ RELAY運営事務局 御中
         });
         st.sentOffersMap = map;
       }
+    }
+
+    async function loadLikesAndReviews() {
+      if (!sb) return;
+      try {
+        const [likesRes, revRes] = await Promise.all([
+          sb.from('likes').select('id, target_type, target_id, user_id'),
+          sb.from('user_reviews').select('*').order('created_at', { ascending: false }).limit(200)
+        ]);
+
+        if (!likesRes.error && Array.isArray(likesRes.data)) {
+          const counts = {};
+          const mine = {};
+          likesRes.data.forEach(row => {
+            const k = likeKey(row.target_type, row.target_id);
+            counts[k] = (counts[k] || 0) + 1;
+            if (st.user && row.user_id === st.user.id) {
+              mine[k] = row.id;
+            }
+          });
+          st.likeCounts = counts;
+          st.myLikes = mine;
+        }
+
+        if (!revRes.error && Array.isArray(revRes.data)) {
+          const byUser = {};
+          const byOffer = {};
+          revRes.data.forEach(r => {
+            if (!byUser[r.reviewee_id]) byUser[r.reviewee_id] = [];
+            byUser[r.reviewee_id].push(r);
+            if (st.user && r.reviewer_id === st.user.id) {
+              byOffer[r.offer_id] = r;
+            }
+          });
+          st.reviewsByUser = byUser;
+          st.reviewsByOffer = byOffer;
+        }
+      } catch (e) {
+        console.warn('Likes/Reviews load note:', e);
+      }
+    }
+
+    async function loadQuestions(targetType, targetId) {
+      if (!sb) return;
+      const k = likeKey(targetType, targetId);
+      const { data, error } = await sb
+        .from('listing_questions')
+        .select('*')
+        .eq('target_type', targetType)
+        .eq('target_id', String(targetId))
+        .order('created_at', { ascending: true });
+      if (!error && Array.isArray(data)) {
+        st.questionsMap[k] = data;
+      }
+    }
+
+    async function loadDealMessages(offerId) {
+      if (!sb || !st.user) return;
+      const { data, error } = await sb
+        .from('offer_messages')
+        .select('*')
+        .eq('offer_id', offerId)
+        .order('created_at', { ascending: true });
+      if (!error && Array.isArray(data)) {
+        st.dealMessagesMap[offerId] = data;
+      }
+    }
+
+    async function toggleLike(e, targetType, targetId) {
+      if (e) e.stopPropagation();
+      if (st.togglingLike) return;
+      if (!st.user || !sb) {
+        notify('「スキ（いいね）・保存」を使うにはログインが必要です。マイページからログインしてください。');
+        return;
+      }
+
+      const k = likeKey(targetType, targetId);
+      const existingId = st.myLikes[k];
+      st.togglingLike = true;
+
+      try {
+        if (existingId) {
+          const { error } = await sb.from('likes').delete().eq('id', existingId);
+          if (error) throw error;
+          delete st.myLikes[k];
+          st.likeCounts[k] = Math.max(0, (st.likeCounts[k] || 1) - 1);
+          notify('スキ（保存）を解除しました。');
+        } else {
+          const { data, error } = await sb
+            .from('likes')
+            .insert({ target_type: targetType, target_id: String(targetId), user_id: st.user.id })
+            .select()
+            .single();
+          if (error) throw error;
+          st.myLikes[k] = data.id;
+          st.likeCounts[k] = (st.likeCounts[k] || 0) + 1;
+          notify('スキ（保存）しました。マイページの「スキ・保存済」からいつでも見返せます。');
+        }
+      } catch (err) {
+        notify('スキ処理エラー: ' + (err.message || err));
+      } finally {
+        st.togglingLike = false;
+        renderMain();
+        if (st.drawerId) renderDrawer();
+      }
+    }
+
+    async function submitQuestion(e, targetType, targetId, sellerAuthorId) {
+      e.preventDefault();
+      if (st.postingQuestion) return;
+      if (!st.user || !sb) {
+        notify('質問を投稿するにはログインが必要です。');
+        go('mypage', { myTab: 'auth' });
+        return;
+      }
+
+      const inputId = `q-input-${targetType}-${targetId}`;
+      const body = (document.getElementById(inputId)?.value || '').trim();
+      if (!body) return;
+
+      st.postingQuestion = true;
+      if (st.drawerId) renderDrawer();
+      else renderMain();
+
+      try {
+        const senderName = st.profile?.company_name
+          ? `${st.profile.company_name}（${st.profile.display_name || '担当者'}）`
+          : (st.profile?.display_name || 'RELAY会員');
+        const isSeller = Boolean(sellerAuthorId && st.user.id === sellerAuthorId);
+
+        const { error } = await sb.from('listing_questions').insert({
+          target_type: targetType,
+          target_id: String(targetId),
+          author_id: st.user.id,
+          author_name: senderName,
+          is_seller_reply: isSeller,
+          body
+        });
+        if (error) throw error;
+
+        await loadQuestions(targetType, targetId);
+        notify(isSeller ? '出品者として回答を投稿しました。' : '公開質問を投稿しました。');
+      } catch (err) {
+        notify('質問投稿エラー: ' + (err.message || err));
+      } finally {
+        st.postingQuestion = false;
+        if (st.drawerId) renderDrawer();
+        else renderMain();
+      }
+    }
+
+    async function submitDealMessage(e, offerId) {
+      e.preventDefault();
+      if (st.sendingChat) return;
+      if (!st.user || !sb) return;
+
+      const body = (document.getElementById('deal-chat-input')?.value || '').trim();
+      if (!body) return;
+
+      const of = st.offers.find(x => x.id === offerId);
+      if (!of) return;
+
+      let role = 'member';
+      if (isAdminUser()) role = 'admin';
+      else if (of.buyer_id === st.user.id) role = 'buyer';
+      else if (of.seller_id === st.user.id) role = 'seller';
+
+      const senderName = isAdminUser()
+        ? 'RELAY運営事務局'
+        : (st.profile?.company_name
+          ? `${st.profile.company_name}（${st.profile.display_name || '担当者'}）`
+          : (st.profile?.display_name || 'RELAY会員'));
+
+      st.sendingChat = true;
+      renderDrawer();
+
+      try {
+        const { error } = await sb.from('offer_messages').insert({
+          offer_id: offerId,
+          sender_id: st.user.id,
+          sender_name: senderName,
+          sender_role: role,
+          body
+        });
+        if (error) throw error;
+
+        await loadDealMessages(offerId);
+      } catch (err) {
+        notify('メッセージ送信エラー: ' + (err.message || err));
+      } finally {
+        st.sendingChat = false;
+        renderDrawer();
+      }
+    }
+
+    async function updateOfferStatus(offerId, nextStatus) {
+      if (!sb || !st.user) return;
+      try {
+        const { error } = await sb
+          .from('offers')
+          .update({ status: nextStatus })
+          .eq('id', offerId);
+        if (error) throw error;
+
+        await loadOffers();
+        await loadDealMessages(offerId);
+        notify(`取引ステータスを「${formatOfferStatus(nextStatus)}」へ更新しました。`);
+        renderDrawer();
+        renderMain();
+      } catch (err) {
+        notify('ステータス更新エラー: ' + (err.message || err));
+      }
+    }
+
+    async function submitUserReview(e, offerId, revieweeId) {
+      e.preventDefault();
+      if (st.submittingReview || !sb || !st.user) return;
+      if (!revieweeId) {
+        notify('相手方のユーザーIDが確認できないため評価を登録できません。');
+        return;
+      }
+
+      const comment = (document.getElementById('review-comment-input')?.value || '').trim();
+      const reviewerName = st.profile?.company_name
+        ? `${st.profile.company_name}`
+        : (st.profile?.display_name || 'RELAY会員');
+
+      st.submittingReview = true;
+      renderDrawer();
+
+      try {
+        const { error } = await sb.from('user_reviews').insert({
+          offer_id: offerId,
+          reviewer_id: st.user.id,
+          reviewer_name: reviewerName,
+          reviewee_id: revieweeId,
+          rating: st.selectedRating || 5,
+          comment
+        });
+        if (error) throw error;
+
+        await loadLikesAndReviews();
+        notify('取引評価を投稿しました。相手方の信頼スコアに反映されます。');
+      } catch (err) {
+        notify('評価投稿エラー: ' + (err.message || err));
+      } finally {
+        st.submittingReview = false;
+        renderDrawer();
+        renderMain();
+      }
+    }
+
+    function formatOfferStatus(status) {
+      const map = {
+        awaiting_parental_consent: '親権者同意確認待ち（チャットロック中）',
+        pending_admin: '事務局確認・進行中（チャット利用可）',
+        negotiating: '条件調整・取引進行中',
+        completed: '取引完了（評価受付中）',
+        cancelled: 'キャンセル済'
+      };
+      return map[status] || status || '進行中';
+    }
+
+    function findListingTitleByOffer(of) {
+      if (!of) return '対象案件';
+      if (of.target_type === 'idea') {
+        const found = st.ideas.find(x => String(x.id) === String(of.target_id));
+        if (found) return found.title;
+      } else if (of.target_type === 'asset') {
+        const found = st.assets.find(x => String(x.id) === String(of.target_id));
+        if (found) return found.title;
+      }
+      return `対象案件（${of.target_type || '-'}）`;
+    }
+
+    function renderQuestionsBlock(targetType, targetId, sellerAuthorId) {
+      const k = likeKey(targetType, targetId);
+      const list = st.questionsMap[k] || [];
+      const inputId = `q-input-${targetType}-${targetId}`;
+
+      return `
+        <div class="mt-6 pt-5 border-t border-[#E2DFD7] space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs sm:text-sm font-bold">公開質問コメント（${list.length}件）</h3>
+            <span class="f-mono text-[10px] text-[#575550]">PUBLIC Q&amp;A</span>
+          </div>
+          <p class="text-[11px] text-[#575550] bg-[#F3F1EC] border border-[#E2DFD7] px-3 py-2 leading-relaxed">
+            購入・オファー前の疑問点を出品者に公開で質問できます。※中抜き防止および安全保護のため、メールアドレス・LINE ID・電話番号など外部連絡先の記載は禁止されています。
+          </p>
+
+          ${list.length ? `
+            <div class="space-y-2.5">
+              ${list.map(q => `
+                <div class="p-3 border border-[#E2DFD7] ${q.is_seller_reply ? 'bg-[#F3F1EC]/70 border-l-2 border-l-[#1B4332]' : 'bg-[#FAF9F6]'} text-xs space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-semibold">${escapeHtml(q.author_name)}</span>
+                      ${q.is_seller_reply ? `<span class="px-1.5 py-0.5 bg-[#1B4332] text-white text-[10px] font-medium">出品者回答</span>` : ''}
+                    </div>
+                    <span class="f-mono text-[10px] text-[#575550]">${escapeHtml(new Date(q.created_at).toLocaleString('ja-JP'))}</span>
+                  </div>
+                  <p class="text-[#141413] leading-relaxed whitespace-pre-line">${escapeHtml(q.body)}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <p class="text-xs text-[#575550] py-2">まだ質問はありません。最初の質問を投稿できます。</p>
+          `}
+
+          ${st.user ? `
+            <form onsubmit="submitQuestion(event,'${targetType}','${targetId}','${sellerAuthorId || ''}')" class="space-y-2 pt-1">
+              <textarea id="${inputId}" rows="2" required maxlength="1000" placeholder="${sellerAuthorId && st.user.id === sellerAuthorId ? '出品者として回答を入力してください...' : '仕様・引き継ぎ範囲・条件などについて質問を入力してください...'}" class="w-full px-3 py-2 border border-[#E2DFD7] bg-white text-xs rounded-sm"></textarea>
+              <div class="flex justify-end">
+                <button type="submit" ${st.postingQuestion ? 'disabled' : ''} class="px-4 py-2 bg-[#141413] text-white text-xs font-medium rounded-sm disabled:opacity-50">
+                  ${st.postingQuestion ? '送信中...' : (sellerAuthorId && st.user.id === sellerAuthorId ? '回答を投稿する' : '公開質問を投稿する')}
+                </button>
+              </div>
+            </form>
+          ` : `
+            <div class="p-3 bg-[#FAF9F6] border border-[#E2DFD7] flex items-center justify-between gap-2 text-xs">
+              <span class="text-[#575550]">質問を投稿するにはログインが必要です。</span>
+              <button type="button" onclick="closeDrawer();go('mypage',{myTab:'auth'})" class="px-3 py-1.5 bg-[#141413] text-white font-medium rounded-sm shrink-0">ログイン</button>
+            </div>
+          `}
+        </div>
+      `;
     }
 
     async function loadAllMarketData() {
@@ -656,6 +1020,8 @@ RELAY運営事務局 御中
           st.ideas = [...dbIdeas, ...SEED_IDEAS];
         }
 
+        await loadLikesAndReviews();
+
         document.getElementById('db-status-text').textContent = st.dbConnected
           ? `Supabase接続済（DB件数: 検死${rRes.data?.length || 0} / パーツ${aRes.data?.length || 0} / アイデア${iRes.data?.length || 0}）`
           : 'DB確認中（サンプル表示中）';
@@ -740,6 +1106,9 @@ RELAY運営事務局 御中
       st.offers = [];
       st.sentOffersMap = {};
       st.unlockedSecrets = {};
+      st.myLikes = {};
+      st.dealMessagesMap = {};
+      st.reviewsByOffer = {};
       notify('ログアウトしました。');
       renderChrome();
       renderMain();
@@ -905,7 +1274,7 @@ RELAY運営事務局 御中
       if (st.menu) { st.menu = false; renderChrome(); }
     });
 
-    function go(sec, opts = {}) {
+    async function go(sec, opts = {}) {
       st.sec = sec;
       st.menu = false;
       st.rId = opts.rId || null;
@@ -913,6 +1282,15 @@ RELAY運営事務局 御中
       if (opts.iFilter) st.iFilter = opts.iFilter;
       if (opts.deskType) st.deskType = opts.deskType;
       if (opts.myTab) st.myTab = opts.myTab;
+
+      if (sec === 'reports' && st.rId) {
+        const r = st.reports.find(x => x.id === st.rId) || st.reports[0];
+        if (r) {
+          bumpViewCount('report', r);
+          await loadQuestions('report', r.id);
+        }
+      }
+
       renderChrome();
       renderMain();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -939,7 +1317,7 @@ RELAY運営事務局 御中
         const corpStr = st.profile?.is_verified_corp ? '法人認証済' : '一般/未承認';
         sessEl.textContent = `ログイン中: ${st.user.email}（プラン:${planStr} / ${corpStr}）`;
       } else {
-        sessEl.textContent = 'ゲスト閲覧モード（出品・NDA足跡保存はログインで有効化）';
+        sessEl.textContent = 'ゲスト閲覧モード（出品・質問・スキ・取引チャットはログインで有効化）';
       }
 
       const menuEl = document.getElementById('sw-menu');
@@ -999,8 +1377,8 @@ RELAY運営事務局 御中
               <span class="f-mono text-base sm:text-lg font-semibold">残り ${st.proRemaining} / 100社</span>
             </div>
             <div class="p-3.5">
-              <span class="text-[11px] text-[#575550] block">7日間検収・NDA足跡保護</span>
-              <span class="f-mono text-base sm:text-lg font-semibold text-[#1B4332]">RLS 稼働</span>
+              <span class="text-[11px] text-[#575550] block">Q&amp;A・取引チャット・NDA保護</span>
+              <span class="f-mono text-base sm:text-lg font-semibold text-[#1B4332]">FULL ACTIVE</span>
             </div>
           </div>
 
@@ -1010,7 +1388,7 @@ RELAY運営事務局 御中
               <span class="f-mono text-[11px] text-[#575550]">現在のプラン: <strong class="text-[#141413] uppercase">${effTier}</strong></span>
             </div>
             <h1 class="f-serif h-hero font-bold">未完の事業資産と、次世代の才能を次の走者へ繋ぐ。</h1>
-            <p class="text-xs sm:text-sm text-[#575550] mt-2.5 leading-relaxed max-w-4xl">撤退・縮小事業の月次PL（損益）と再利用パーツを引き継ぐ「資産継承市場」と、資金なき高校生・高専生・大学生・個人の鋭い原案にPro法人が資本と開発力を繋ぐ「次世代アイデア共創市場」を単一基盤に統合。出品はすべて永久無料、閲覧企業の足跡はマイページに記録されます。</p>
+            <p class="text-xs sm:text-sm text-[#575550] mt-2.5 leading-relaxed max-w-4xl">撤退・縮小事業の月次PL（損益）と再利用パーツを引き継ぐ「資産継承市場」と、資金なき高校生・高専生・大学生・個人の鋭い原案にPro法人が資本と開発力を繋ぐ「次世代アイデア共創市場」を単一基盤に統合。公開質問・鍵付き取引チャット・取引評価・スキ保存機能を備えています。</p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-6 pt-5 border-t border-[#E2DFD7]">
               <div class="p-4 bg-[#FAF9F6] border border-[#E2DFD7] flex flex-col justify-between">
@@ -1025,7 +1403,7 @@ RELAY運営事務局 御中
                 <div>
                   <span class="f-mono text-[10px] text-[#575550]">03 · DISMANTLED ASSETS</span>
                   <h2 class="f-serif text-sm sm:text-base font-bold mt-0.5">解体パーツ取引所</h2>
-                  <p class="text-xs text-[#575550] mt-1 leading-relaxed">コード・レシピ・調査DBを¥30,000〜分割譲渡。7日間検収エスクロー・手数料15%（最低¥15,000）。</p>
+                  <p class="text-xs text-[#575550] mt-1 leading-relaxed">コード・レシピ・調査DBを¥30,000〜分割譲渡。公開質問＆7日間検収エスクロー付。</p>
                 </div>
                 <button onclick="go('market')" class="mt-4 px-3 py-2 bg-white border border-[#141413] text-[#141413] text-xs font-medium rounded-sm text-left flex justify-between items-center"><span>解体パーツを探す</span><span>→</span></button>
               </div>
@@ -1033,7 +1411,7 @@ RELAY運営事務局 御中
                 <div>
                   <span class="f-mono text-[10px] text-[#1B4332] font-semibold">04 · NEXT-GEN CO-CREATION</span>
                   <h2 class="f-serif text-sm sm:text-base font-bold mt-0.5">次世代アイデア共創</h2>
-                  <p class="text-xs text-[#575550] mt-1 leading-relaxed">高校生・大学生・個人の原案を3重ロック保護。18歳未満は親権者同意2段階ゲートを適用。</p>
+                  <p class="text-xs text-[#575550] mt-1 leading-relaxed">高校生・大学生・個人の原案を3重ロック保護。オファー後は鍵付き取引チャットで進行。</p>
                 </div>
                 <button onclick="go('ideas')" class="mt-4 px-3 py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm text-left flex justify-between items-center"><span>次世代アイデアを見る</span><span>→</span></button>
               </div>
@@ -1046,19 +1424,26 @@ RELAY運営事務局 御中
                 <h2 class="f-serif text-base font-bold">検死レポート</h2>
                 <button onclick="go('reports')" class="text-xs text-[#575550] hover:text-[#141413]">一覧へ →</button>
               </div>
-              ${st.reports.slice(0, 3).map(r => `
-                <article onclick="go('reports',{rId:'${r.id}'})" class="bg-white border border-[#E2DFD7] p-4 hover:border-[#141413] cursor-pointer transition-colors">
-                  <div class="flex items-center justify-between text-[11px] mb-1">
-                    <span class="text-[#575550]"><strong class="f-mono text-[#141413]">${escapeHtml(r.code)}</strong> · ${escapeHtml(r.cat)}（${escapeHtml(r.term)}）</span>
-                    <span class="f-mono text-[#9B2C2C] font-semibold">純損失 ${escapeHtml(r.loss)}</span>
-                  </div>
-                  <h3 class="f-serif text-sm sm:text-base font-bold leading-snug">${escapeHtml(r.title)}</h3>
-                  <div class="mt-2 pt-2 border-t border-[#E2DFD7] flex items-center justify-between text-[11px] text-[#575550]">
-                    <span class="f-mono">視聴 ${Number(r.views || 0).toLocaleString()} PV</span>
-                    <span class="text-[#1B4332] font-medium">月次PL・詳細を見る →</span>
-                  </div>
-                </article>
-              `).join('')}
+              ${st.reports.slice(0, 3).map((r, idx) => {
+                const liked = isLikedByMe('report', r.id);
+                const lcnt = getLikeCount('report', r.id, r.isSeed ? (24 - idx * 5) : 0);
+                return `
+                  <article onclick="go('reports',{rId:'${r.id}'})" class="bg-white border border-[#E2DFD7] p-4 hover:border-[#141413] cursor-pointer transition-colors">
+                    <div class="flex items-center justify-between text-[11px] mb-1">
+                      <span class="text-[#575550]"><strong class="f-mono text-[#141413]">${escapeHtml(r.code)}</strong> · ${escapeHtml(r.cat)}（${escapeHtml(r.term)}）</span>
+                      <span class="f-mono text-[#9B2C2C] font-semibold">純損失 ${escapeHtml(r.loss)}</span>
+                    </div>
+                    <h3 class="f-serif text-sm sm:text-base font-bold leading-snug">${escapeHtml(r.title)}</h3>
+                    <div class="mt-2 pt-2 border-t border-[#E2DFD7] flex items-center justify-between text-[11px] text-[#575550]">
+                      <div class="flex items-center gap-2">
+                        <span class="f-mono">視聴 ${Number(r.views || 0).toLocaleString()} PV</span>
+                        <button type="button" onclick="toggleLike(event,'report','${r.id}')" class="px-2 py-0.5 border rounded-sm f-mono ${liked ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-[#FAF9F6] border-[#E2DFD7] text-[#141413]'}">${liked ? '♥' : '♡'} ${lcnt}</button>
+                      </div>
+                      <span class="text-[#1B4332] font-medium">月次PL・詳細を見る →</span>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
             </div>
 
             <div class="lg:col-span-6 space-y-3 min-w-0">
@@ -1066,23 +1451,31 @@ RELAY運営事務局 御中
                 <h2 class="f-serif text-base font-bold">次世代アイデア（Pro法人NDA保護）</h2>
                 <button onclick="go('ideas')" class="text-xs text-[#1B4332] font-medium hover:underline">一覧へ →</button>
               </div>
-              ${st.ideas.slice(0, 3).map(item => `
-                <article onclick="openDrawer('idea','${item.id}')" class="bg-white border border-[#E2DFD7] p-4 hover:border-[#1B4332] cursor-pointer transition-colors">
-                  <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] mb-1.5">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="f-mono font-semibold text-[#1B4332]">${escapeHtml(item.code)}</span>
-                      <span class="px-1.5 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] font-medium">${escapeHtml(item.creator)}</span>
-                      ${item.isMinor ? `<span class="px-1.5 py-0.5 bg-[#1B4332]/10 text-[#1B4332] font-medium">親権者同意2段階</span>` : ''}
+              ${st.ideas.slice(0, 3).map((item, idx) => {
+                const liked = isLikedByMe('idea', item.id);
+                const lcnt = getLikeCount('idea', item.id, item.isSeed ? (31 - idx * 6) : 0);
+                return `
+                  <article onclick="openDrawer('idea','${item.id}')" class="bg-white border border-[#E2DFD7] p-4 hover:border-[#1B4332] cursor-pointer transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] mb-1.5">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="f-mono font-semibold text-[#1B4332]">${escapeHtml(item.code)}</span>
+                        <span class="px-1.5 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] font-medium">${escapeHtml(item.creator)}</span>
+                        ${getSellerRatingBadge(item.authorId)}
+                        ${item.isMinor ? `<span class="px-1.5 py-0.5 bg-[#1B4332]/10 text-[#1B4332] font-medium">親権者同意2段階</span>` : ''}
+                      </div>
+                      <span class="f-mono text-[#575550]">NDA開示 ${Number(item.corps || 0)}社</span>
                     </div>
-                    <span class="f-mono text-[#575550]">NDA開示 ${Number(item.corps || 0)}社</span>
-                  </div>
-                  <h3 class="f-serif text-sm sm:text-base font-bold leading-snug">${escapeHtml(item.title)}</h3>
-                  <div class="mt-2 pt-2 border-t border-[#E2DFD7] flex items-center justify-between text-[11px]">
-                    <span class="f-mono text-[#141413] truncate">${escapeHtml(item.terms)}</span>
-                    <span class="text-[#1B4332] font-medium shrink-0 ml-2">詳細・NDA →</span>
-                  </div>
-                </article>
-              `).join('')}
+                    <h3 class="f-serif text-sm sm:text-base font-bold leading-snug">${escapeHtml(item.title)}</h3>
+                    <div class="mt-2 pt-2 border-t border-[#E2DFD7] flex items-center justify-between text-[11px]">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <button type="button" onclick="toggleLike(event,'idea','${item.id}')" class="px-2 py-0.5 border rounded-sm f-mono shrink-0 ${liked ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-[#FAF9F6] border-[#E2DFD7] text-[#141413]'}">${liked ? '♥' : '♡'} ${lcnt}</button>
+                        <span class="f-mono text-[#141413] truncate">${escapeHtml(item.terms)}</span>
+                      </div>
+                      <span class="text-[#1B4332] font-medium shrink-0 ml-2">詳細・質問・NDA →</span>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1102,35 +1495,52 @@ RELAY運営事務局 御中
               <span class="f-mono text-xs px-2.5 py-1 bg-white border border-[#E2DFD7] shrink-0">${canReadFull ? '全文・PL解放中' : 'Free（前半公開）'}</span>
             </div>
             <div class="space-y-4">
-              ${st.reports.map(r => `
-                <article onclick="go('reports',{rId:'${r.id}'})" class="bg-white border border-[#E2DFD7] p-5 sm:p-6 hover:border-[#141413] cursor-pointer transition-colors">
-                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
-                    <span class="text-[#575550]"><strong class="f-mono text-[#141413]">${escapeHtml(r.code)}</strong> · ${escapeHtml(r.cat)} · ${escapeHtml(r.term)}</span>
-                    <span class="f-mono">投資 ${escapeHtml(r.inv)} / <strong class="text-[#9B2C2C]">純損失 ${escapeHtml(r.loss)}</strong></span>
-                  </div>
-                  <h2 class="f-serif text-base sm:text-lg font-bold leading-snug">${escapeHtml(r.title)}</h2>
-                  <p class="text-xs text-[#575550] mt-2 leading-relaxed">${escapeHtml(r.lead)}</p>
-                  <div class="mt-3 pt-3 border-t border-[#E2DFD7] flex items-center justify-between text-[11px]">
-                    <span class="f-mono text-[#575550]">視聴 ${Number(r.views || 0).toLocaleString()} PV · 15%還元プール対象</span>
-                    <span class="font-medium text-[#1B4332]">レポート本文と月次PLを開く →</span>
-                  </div>
-                </article>
-              `).join('')}
+              ${st.reports.map((r, idx) => {
+                const liked = isLikedByMe('report', r.id);
+                const lcnt = getLikeCount('report', r.id, r.isSeed ? (24 - idx * 5) : 0);
+                return `
+                  <article onclick="go('reports',{rId:'${r.id}'})" class="bg-white border border-[#E2DFD7] p-5 sm:p-6 hover:border-[#141413] cursor-pointer transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[#575550]"><strong class="f-mono text-[#141413]">${escapeHtml(r.code)}</strong> · ${escapeHtml(r.cat)} · ${escapeHtml(r.term)}</span>
+                        ${getSellerRatingBadge(r.authorId)}
+                      </div>
+                      <span class="f-mono">投資 ${escapeHtml(r.inv)} / <strong class="text-[#9B2C2C]">純損失 ${escapeHtml(r.loss)}</strong></span>
+                    </div>
+                    <h2 class="f-serif text-base sm:text-lg font-bold leading-snug">${escapeHtml(r.title)}</h2>
+                    <p class="text-xs text-[#575550] mt-2 leading-relaxed">${escapeHtml(r.lead)}</p>
+                    <div class="mt-3 pt-3 border-t border-[#E2DFD7] flex items-center justify-between text-[11px]">
+                      <div class="flex items-center gap-2.5">
+                        <span class="f-mono text-[#575550]">視聴 ${Number(r.views || 0).toLocaleString()} PV</span>
+                        <button type="button" onclick="toggleLike(event,'report','${r.id}')" class="px-2 py-0.5 border rounded-sm f-mono ${liked ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-[#FAF9F6] border-[#E2DFD7] text-[#141413]'}">${liked ? '♥ スキ済' : '♡ スキ'} ${lcnt}</button>
+                      </div>
+                      <span class="font-medium text-[#1B4332]">レポート本文・月次PL・質問を開く →</span>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
             </div>
           `;
         } else {
           const r = st.reports.find(x => x.id === st.rId) || st.reports[0];
-          bumpViewCount('report', r);
           const part = st.assets.find(p => p.id === r.partId);
           const isAuthor = Boolean(st.user && r.authorId && st.user.id === r.authorId);
           const hasSecret = Boolean(r.proAnalysis || (r.pl && r.pl.length));
+          const liked = isLikedByMe('report', r.id);
+          const lcnt = getLikeCount('report', r.id, r.isSeed ? 18 : 0);
 
           app.innerHTML = `
             <div class="max-w-3xl mx-auto min-w-0">
-              <button onclick="go('reports')" class="text-xs text-[#575550] hover:text-[#141413] mb-4 inline-flex items-center gap-1">← 検死レポート一覧へ戻る</button>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <button onclick="go('reports')" class="text-xs text-[#575550] hover:text-[#141413] inline-flex items-center gap-1">← 検死レポート一覧へ戻る</button>
+                <button type="button" onclick="toggleLike(event,'report','${r.id}')" class="px-3 py-1.5 border rounded-sm text-xs f-mono ${liked ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-white border-[#E2DFD7] text-[#141413]'}">${liked ? '♥ スキ・保存済' : '♡ スキ・保存する'}（${lcnt}）</button>
+              </div>
               <article class="bg-white border border-[#E2DFD7] p-5 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-3 mb-4 border-b border-[#E2DFD7]">
-                  <span class="f-mono text-[#575550]">${escapeHtml(r.code)} · ${escapeHtml(r.cat)} · 視聴 ${Number(r.views || 0).toLocaleString()} PV</span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="f-mono text-[#575550]">${escapeHtml(r.code)} · ${escapeHtml(r.cat)} · 視聴 ${Number(r.views || 0).toLocaleString()} PV</span>
+                    ${getSellerRatingBadge(r.authorId)}
+                  </div>
                   <span class="f-mono">投資 ${escapeHtml(r.inv)} / <strong class="text-[#9B2C2C]">損失 ${escapeHtml(r.loss)}</strong></span>
                 </div>
                 <h1 class="f-serif h-sec font-bold">${escapeHtml(r.title)}</h1>
@@ -1189,6 +1599,8 @@ RELAY運営事務局 御中
                     </div>
                   </div>
                 `}
+
+                ${renderQuestionsBlock('report', r.id, r.authorId)}
               </article>
             </div>
           `;
@@ -1203,31 +1615,36 @@ RELAY運営事務局 御中
           <div class="mb-5 pb-4 border-b border-[#E2DFD7]">
             <span class="f-mono text-[11px] text-[#575550]">03 · relay-jp.com/market</span>
             <h1 class="f-serif h-sec font-bold mt-0.5">解体パーツ取引所（最低出品 ¥30,000〜 / 7日間検収エスクロー）</h1>
-            <p class="text-xs text-[#575550] mt-1">Standard会員（¥2,980）は<strong>¥100,000以下</strong>のパーツ購入申込が可能、Pro法人会員（¥9,800）は全価格帯の購入仲介が可能です。仲介手数料15%（最低¥15,000）・現状有姿免責。</p>
+            <p class="text-xs text-[#575550] mt-1">Standard会員（¥2,980）は<strong>¥100,000以下</strong>のパーツ購入申込が可能、Pro法人会員（¥9,800）は全価格帯の購入仲介が可能です。各明細画面から公開質問やスキ保存も行えます。</p>
             <div class="flex gap-2 overflow-x-auto no-sb mt-4">
               ${cats.map(c => `<button onclick="go('market',{mCat:'${c}'})" class="px-3 py-1.5 text-xs border shrink-0 rounded-sm ${st.mCat === c ? 'bg-[#141413] text-white border-[#141413]' : 'bg-white border-[#E2DFD7] text-[#575550]'}">${c}</button>`).join('')}
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${list.map(p => {
+            ${list.map((p, idx) => {
               const stdOk = Number(p.price) <= 100000;
+              const liked = isLikedByMe('asset', p.id);
+              const lcnt = getLikeCount('asset', p.id, p.isSeed ? (19 - idx * 3) : 0);
               return `
                 <div onclick="openDrawer('part','${p.id}')" class="bg-white border border-[#E2DFD7] p-5 flex flex-col justify-between hover:border-[#141413] cursor-pointer transition-colors">
                   <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pb-2.5 border-b border-[#E2DFD7]">
-                      <span class="f-mono font-semibold">${escapeHtml(p.code)} · ${escapeHtml(p.cat)}</span>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="f-mono font-semibold">${escapeHtml(p.code)} · ${escapeHtml(p.cat)}</span>
+                        ${getSellerRatingBadge(p.authorId)}
+                      </div>
                       <span class="px-2 py-0.5 ${stdOk ? 'bg-[#F3F1EC] text-[#141413]' : 'bg-[#1B4332]/10 text-[#1B4332]'} font-mono text-[10px] font-medium">${stdOk ? 'Standard ¥2,980〜購入可' : 'Pro法人限定（10万円超）'}</span>
                     </div>
                     <h2 class="f-serif text-sm sm:text-base font-bold leading-snug mt-3">${escapeHtml(p.title)}</h2>
                     <p class="text-xs text-[#575550] mt-1.5">${escapeHtml(p.summary || '')}</p>
                   </div>
-                  <div class="mt-5 pt-3 border-t border-[#E2DFD7] flex items-baseline justify-between">
-                    <div>
+                  <div class="mt-5 pt-3 border-t border-[#E2DFD7] flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
                       <span class="f-mono text-base sm:text-lg font-semibold">¥${Number(p.price).toLocaleString()}</span>
-                      <span class="f-mono text-[11px] text-[#575550] ml-2">視聴 ${Number(p.views || 0).toLocaleString()} PV</span>
+                      <button type="button" onclick="toggleLike(event,'asset','${p.id}')" class="px-2 py-0.5 border rounded-sm f-mono text-[11px] ${liked ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-[#FAF9F6] border-[#E2DFD7] text-[#141413]'}">${liked ? '♥' : '♡'} ${lcnt}</button>
                     </div>
-                    <span class="text-xs font-medium text-[#1B4332]">監査明細・エスクロー →</span>
+                    <span class="text-xs font-medium text-[#1B4332]">明細・質問・購入 →</span>
                   </div>
                 </div>
               `;
@@ -1250,15 +1667,17 @@ RELAY運営事務局 御中
               <span class="f-mono text-[11px] text-[#575550]">盗用防止3重ロック（法人実名審査 × 電磁的NDA × 足跡即時通知）</span>
             </div>
             <h1 class="f-serif h-sec font-bold">次世代アイデア共創市場（高校生・高専生・大学生・個人 × Pro法人）</h1>
-            <p class="text-xs text-[#575550] mt-1.5 leading-relaxed">素性のわからない個人によるアイデア盗用を防ぐため、FreeおよびStandard（個人・¥2,980）では核心設計を開示できません。法人審査を通過した<strong>Pro法人会員のみワンクリック電磁的NDA（3年間秘密保持・目的外使用禁止・足跡ログ記録）に同意のうえ開示・オファーが可能</strong>です。18歳未満案件は交渉開始前に事務局が「親権者同意書」を取得します。</p>
+            <p class="text-xs text-[#575550] mt-1.5 leading-relaxed">法人審査を通過した<strong>Pro法人会員のみワンクリック電磁的NDA（3年間秘密保持・目的外使用禁止・足跡ログ記録）に同意のうえ核心設計の開示・オファーが可能</strong>です。詳細画面から公開質問の投稿や、オファー後の取引専用チャットも利用できます。</p>
             <div class="flex gap-2 overflow-x-auto no-sb mt-4 pt-4 border-t border-[#E2DFD7]">
               ${filters.map(f => `<button onclick="go('ideas',{iFilter:'${f}'})" class="px-3 py-1.5 text-xs border shrink-0 rounded-sm ${st.iFilter === f ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-[#FAF9F6] border-[#E2DFD7] text-[#575550]'}">${f}</button>`).join('')}
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${list.map(item => {
+            ${list.map((item, idx) => {
               const isUnlocked = Boolean(st.unlockedSecrets[item.id] || st.localUnlockedNda[item.id]);
+              const liked = isLikedByMe('idea', item.id);
+              const lcnt = getLikeCount('idea', item.id, item.isSeed ? (31 - idx * 6) : 0);
               return `
                 <article onclick="openDrawer('idea','${item.id}')" class="bg-white border border-[#E2DFD7] p-5 flex flex-col justify-between hover:border-[#1B4332] cursor-pointer transition-colors">
                   <div>
@@ -1266,6 +1685,7 @@ RELAY運営事務局 御中
                       <div class="flex flex-wrap items-center gap-1.5">
                         <span class="f-mono font-semibold text-[#1B4332]">${escapeHtml(item.code)}</span>
                         <span class="px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] font-medium">${escapeHtml(item.creator)}</span>
+                        ${getSellerRatingBadge(item.authorId)}
                       </div>
                       ${item.isMinor ? `<span class="px-2 py-0.5 bg-[#1B4332]/10 text-[#1B4332] font-medium">18歳未満・親権者同意2段階ゲート</span>` : `<span class="px-2 py-0.5 bg-[#F3F1EC] text-[#575550]">成人学生・個人</span>`}
                     </div>
@@ -1278,8 +1698,11 @@ RELAY運営事務局 御中
                       <span class="f-mono font-semibold truncate">${escapeHtml(item.terms)}</span>
                     </div>
                     <div class="flex items-center justify-between text-[11px] bg-[#FAF9F6] px-3 py-1.5 border border-[#E2DFD7]">
-                      <span class="f-mono text-[#575550]">視聴 <strong class="text-[#141413]">${Number(item.views || 0).toLocaleString()}</strong> · NDA開示 <strong class="text-[#1B4332]">${Number(item.corps || 0)}社</strong></span>
-                      <span class="font-medium text-[#1B4332]">${isUnlocked ? 'NDA開示済 →' : '核心設計・NDA →'}</span>
+                      <div class="flex items-center gap-2">
+                        <span class="f-mono text-[#575550]">NDA <strong class="text-[#1B4332]">${Number(item.corps || 0)}社</strong></span>
+                        <button type="button" onclick="toggleLike(event,'idea','${item.id}')" class="px-2 py-0.5 border rounded-sm f-mono ${liked ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-white border-[#E2DFD7] text-[#141413]'}">${liked ? '♥' : '♡'} ${lcnt}</button>
+                      </div>
+                      <span class="font-medium text-[#1B4332]">${isUnlocked ? 'NDA開示済・質問 →' : '核心設計・質問・NDA →'}</span>
                     </div>
                   </div>
                 </article>
@@ -1328,7 +1751,6 @@ RELAY運営事務局 御中
             <p class="text-xs text-[#575550] mt-1">検死レポート・解体パーツ・次世代アイデアの出品はすべて永久無料（Free）。ログイン中のアカウントでSupabaseへ直接登録できます。</p>
           </div>
 
-          <!-- 4-Tier Pricing Grid -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <div class="bg-white border border-[#E2DFD7] p-5 flex flex-col justify-between">
               <div>
@@ -1337,7 +1759,7 @@ RELAY運営事務局 御中
                 <div class="f-mono text-2xl font-semibold mt-2">¥0 <span class="text-xs font-normal text-[#575550]">/ 月</span></div>
                 <ul class="mt-4 pt-4 border-t border-[#E2DFD7] space-y-1.5 text-xs">
                   <li>・全出品<strong>永久無料</strong>（実名/学校名非公開可）</li>
-                  <li>・検死レポート前半・概要閲覧</li>
+                  <li>・公開質問・スキ保存・取引専用チャット利用可</li>
                   <li>・マイページで視聴数＆NDA足跡ログ確認</li>
                 </ul>
               </div>
@@ -1395,7 +1817,6 @@ RELAY運営事務局 御中
             </div>
           </div>
 
-          <!-- Real DB Submission Form + Simulator -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-7 bg-white border border-[#E2DFD7] p-5 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#E2DFD7]">
@@ -1523,7 +1944,6 @@ RELAY運営事務局 御中
               </form>
             </div>
 
-            <!-- Right Fee & Revenue Simulator -->
             <div class="lg:col-span-5 bg-white border border-[#E2DFD7] p-5 sm:p-6 flex flex-col justify-between space-y-5">
               <div class="space-y-4 text-xs">
                 <h2 class="f-serif text-base font-bold pb-3 border-b border-[#E2DFD7]">手数料・手取り試算シミュレーター</h2>
@@ -1546,22 +1966,23 @@ RELAY運営事務局 御中
         `;
       }
 
-      // 07: MEMBER MY PAGE & SUPABASE AUTH
+      // 07: MEMBER MY PAGE, DEAL CHAT, REVIEWS & LIKES
       else if (st.sec === 'mypage') {
-        const totalIdeaNda = st.ideas.reduce((acc, x) => acc + Number(x.corps || 0), 0);
-        const totalViews =
-          st.reports.reduce((acc, x) => acc + Number(x.views || 0), 0) +
-          st.assets.reduce((acc, x) => acc + Number(x.views || 0), 0) +
-          st.ideas.reduce((acc, x) => acc + Number(x.views || 0), 0);
+        const myLikedCount = Object.keys(st.myLikes).length;
+        const myReviews = st.user ? (st.reviewsByUser[st.user.id] || []) : [];
+        const myAvgRating = myReviews.length
+          ? (myReviews.reduce((a, r) => a + Number(r.rating || 0), 0) / myReviews.length).toFixed(1)
+          : '-';
 
         app.innerHTML = `
           <div class="bg-white border border-[#E2DFD7] p-4 sm:p-6 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <h1 class="f-serif h-sec font-bold">会員マイページ（ログイン・視聴数・NDA足跡ログ）</h1>
+                <h1 class="f-serif h-sec font-bold">会員マイページ（取引専用チャット・評価・NDA足跡）</h1>
                 <span class="px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] f-mono text-[10px]">プラン: ${effTier.toUpperCase()}</span>
+                ${isAdminUser() ? `<span class="px-2 py-0.5 bg-[#1B4332] text-white f-mono text-[10px]">ADMIN 全取引監視モード</span>` : ''}
               </div>
-              <p class="text-xs text-[#575550] mt-1">アカウント管理、出品物の視聴数、電磁的NDAの閲覧足跡ログ、受信・送信オファーを確認できます。</p>
+              <p class="text-xs text-[#575550] mt-1">オファーの専用チャット進行・取引完了後の評価・スキ保存した案件・NDA足跡ログを管理できます。</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="go('pricing')" class="px-3 py-2 bg-[#1B4332] text-white text-xs font-medium rounded-sm">新規出品・プラン確認</button>
@@ -1571,26 +1992,27 @@ RELAY運営事務局 御中
 
           <div class="grid grid-cols-2 md:grid-cols-4 bg-white border border-[#E2DFD7] divide-x divide-y md:divide-y-0 divide-[#E2DFD7] mb-6">
             <div class="p-3.5 sm:p-4">
-              <span class="text-[11px] text-[#575550] block">累計総視聴数（PV）</span>
-              <span class="f-mono text-lg sm:text-xl font-semibold mt-0.5 block">${totalViews.toLocaleString()} PV</span>
+              <span class="text-[11px] text-[#575550] block">取引・オファー（チャット可）</span>
+              <span class="f-mono text-lg sm:text-xl font-semibold text-[#1B4332] mt-0.5 block">${st.offers.length} 件</span>
             </div>
             <div class="p-3.5 sm:p-4">
-              <span class="text-[11px] text-[#575550] block">電磁的NDA開示累計</span>
-              <span class="f-mono text-lg sm:text-xl font-semibold text-[#1B4332] mt-0.5 block">${totalIdeaNda} 社</span>
+              <span class="text-[11px] text-[#575550] block">自分の取引評価スコア</span>
+              <span class="f-mono text-lg sm:text-xl font-semibold mt-0.5 block">${myReviews.length ? `★${myAvgRating} (${myReviews.length}件)` : '未評価'}</span>
+            </div>
+            <div class="p-3.5 sm:p-4">
+              <span class="text-[11px] text-[#575550] block">スキ・保存した案件</span>
+              <span class="f-mono text-lg sm:text-xl font-semibold mt-0.5 block">${myLikedCount} 件</span>
             </div>
             <div class="p-3.5 sm:p-4">
               <span class="text-[11px] text-[#575550] block">マイページNDA足跡ログ</span>
               <span class="f-mono text-lg sm:text-xl font-semibold mt-0.5 block">${st.footprints.length} 件</span>
             </div>
-            <div class="p-3.5 sm:p-4">
-              <span class="text-[11px] text-[#575550] block">受信・送信オファー</span>
-              <span class="f-mono text-lg sm:text-xl font-semibold mt-0.5 block">${st.offers.length} 件</span>
-            </div>
           </div>
 
           <div class="flex gap-2 border-b border-[#E2DFD7] mb-6 overflow-x-auto no-sb">
-            <button onclick="go('mypage',{myTab:'analytics'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'analytics' ? 'border-[#141413] text-[#141413]' : 'border-transparent text-[#575550]'}">視聴数＆NDA足跡ログ</button>
-            <button onclick="go('mypage',{myTab:'offers'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'offers' ? 'border-[#1B4332] text-[#1B4332]' : 'border-transparent text-[#575550]'}">オファー一覧（${st.offers.length}）</button>
+            <button onclick="go('mypage',{myTab:'offers'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'offers' ? 'border-[#1B4332] text-[#1B4332]' : 'border-transparent text-[#575550]'}">取引チャット＆評価（${st.offers.length}）</button>
+            <button onclick="go('mypage',{myTab:'likes'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'likes' ? 'border-[#141413] text-[#141413]' : 'border-transparent text-[#575550]'}">スキ・保存済（${myLikedCount}）</button>
+            <button onclick="go('mypage',{myTab:'analytics'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'analytics' ? 'border-[#141413] text-[#141413]' : 'border-transparent text-[#575550]'}">NDA足跡＆評価一覧</button>
             <button onclick="go('mypage',{myTab:'auth'})" class="px-4 py-2.5 text-xs font-semibold border-b-2 shrink-0 ${st.myTab === 'auth' ? 'border-[#141413] text-[#141413]' : 'border-transparent text-[#575550]'}">${st.user ? 'アカウント情報' : '会員登録 / ログイン'}</button>
           </div>
 
@@ -1654,18 +2076,97 @@ RELAY運営事務局 御中
                 </form>
               `}
             </div>
-          ` : st.myTab === 'analytics' ? `
+          ` : st.myTab === 'offers' ? `
+            <div class="space-y-3">
+              ${st.offers.length ? st.offers.map(of => {
+                const title = findListingTitleByOffer(of);
+                const isBuyer = st.user && of.buyer_id === st.user.id;
+                const roleBadge = isAdminUser() && !isBuyer && of.seller_id !== st.user.id
+                  ? '運営監視'
+                  : (isBuyer ? 'あなたが申込（買主側）' : 'あなたへのオファー（出品者側）');
+                const alreadyReviewed = Boolean(st.reviewsByOffer[of.id]);
+                return `
+                  <div class="bg-white border border-[#E2DFD7] p-4 sm:p-5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1.5 min-w-0">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-2 py-0.5 bg-[#1B4332] text-white font-medium">${escapeHtml(of.offer_scheme)}</span>
+                        <span class="px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] font-medium">${roleBadge}</span>
+                        <span class="f-mono text-[#575550]">状態: ${escapeHtml(formatOfferStatus(of.status))}</span>
+                      </div>
+                      <div class="f-serif text-sm sm:text-base font-bold truncate">${escapeHtml(title)}</div>
+                      <p class="text-[#575550]">${escapeHtml(of.message)}</p>
+                      ${of.requires_parental_consent && of.status === 'awaiting_parental_consent'
+                        ? `<div class="text-[11px] text-[#9B2C2C] font-medium">※18歳未満案件のため親権者同意書の確認完了後に専用チャットが開放されます</div>`
+                        : ''}
+                    </div>
+                    <div class="flex flex-col gap-1.5 shrink-0">
+                      <button onclick="openDrawer('deal','${of.id}')" class="px-4 py-2.5 bg-[#141413] text-white font-medium rounded-sm hover:bg-[#1B4332] transition-colors">
+                        取引専用チャットを開く →
+                      </button>
+                      ${of.status === 'completed' ? `
+                        <button onclick="openDrawer('deal','${of.id}')" class="px-4 py-1.5 border border-[#1B4332] text-[#1B4332] font-medium rounded-sm">
+                          ${alreadyReviewed ? '✓ 評価投稿済' : '★ 取引評価を投稿する'}
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('') : `
+                <div class="bg-white border border-[#E2DFD7] p-6 text-center text-xs text-[#575550]">オファー履歴はまだありません。気になる解体パーツや次世代アイデアからオファーを送ると、ここに専用チャットルームが開設されます。</div>
+              `}
+            </div>
+          ` : st.myTab === 'likes' ? `
+            <div class="space-y-3">
+              ${myLikedCount ? Object.keys(st.myLikes).map(k => {
+                const [tType, tId] = k.split(':');
+                let label = '保存済案件';
+                let sub = '';
+                let action = '';
+                if (tType === 'report') {
+                  const r = st.reports.find(x => String(x.id) === tId);
+                  if (r) { label = r.title; sub = `検死レポート · ${r.cat}`; action = `go('reports',{rId:'${r.id}'})`; }
+                } else if (tType === 'asset') {
+                  const a = st.assets.find(x => String(x.id) === tId);
+                  if (a) { label = a.title; sub = `解体パーツ · ¥${Number(a.price).toLocaleString()}`; action = `openDrawer('part','${a.id}')`; }
+                } else if (tType === 'idea') {
+                  const i = st.ideas.find(x => String(x.id) === tId);
+                  if (i) { label = i.title; sub = `次世代アイデア · ${i.creator}`; action = `openDrawer('idea','${i.id}')`; }
+                }
+                return `
+                  <div class="bg-white border border-[#E2DFD7] p-4 flex items-center justify-between gap-3 text-xs">
+                    <div class="min-w-0">
+                      <span class="f-mono text-[10px] text-[#1B4332] font-semibold block">${escapeHtml(sub)}</span>
+                      <div class="f-serif text-sm font-bold truncate mt-0.5">${escapeHtml(label)}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" onclick="toggleLike(event,'${tType}','${tId}')" class="px-2.5 py-1.5 border border-[#E2DFD7] text-[#575550] rounded-sm">解除</button>
+                      ${action ? `<button type="button" onclick="${action}" class="px-3 py-1.5 bg-[#141413] text-white rounded-sm">開く →</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('') : `
+                <div class="bg-white border border-[#E2DFD7] p-6 text-center text-xs text-[#575550]">まだスキ・保存した案件はありません。各記事やアイデアの「♡ スキ」ボタンを押すとここに保存されます。</div>
+              `}
+            </div>
+          ` : `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div class="lg:col-span-5 bg-white border border-[#E2DFD7] p-5 space-y-3">
-                <h2 class="text-xs sm:text-sm font-bold">出品物別の視聴数（PV）＆ NDA開示数</h2>
-                <div class="divide-y divide-[#E2DFD7] text-xs">
-                  ${st.ideas.slice(0, 4).map(it => `
-                    <div class="py-2.5 flex items-center justify-between gap-2">
-                      <span class="truncate font-medium">${escapeHtml(it.title)}</span>
-                      <span class="f-mono text-[11px] shrink-0 text-[#1B4332]">${Number(it.views || 0)}PV / NDA ${Number(it.corps || 0)}社</span>
-                    </div>
-                  `).join('')}
-                </div>
+                <h2 class="text-xs sm:text-sm font-bold">受け取った取引評価・レビュー（${myReviews.length}件）</h2>
+                ${myReviews.length ? `
+                  <div class="divide-y divide-[#E2DFD7] text-xs">
+                    ${myReviews.map(rv => `
+                      <div class="py-2.5 space-y-1">
+                        <div class="flex justify-between">
+                          <span class="font-semibold">${'★'.repeat(rv.rating)}${'☆'.repeat(5 - rv.rating)} （${escapeHtml(rv.reviewer_name)}）</span>
+                          <span class="f-mono text-[10px] text-[#575550]">${escapeHtml(new Date(rv.created_at).toLocaleDateString('ja-JP'))}</span>
+                        </div>
+                        ${rv.comment ? `<p class="text-[#575550]">${escapeHtml(rv.comment)}</p>` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <p class="text-xs text-[#575550] py-4">まだ評価レビューはありません。取引完了後に相手方と評価し合うとここに表示されます。</p>
+                `}
               </div>
 
               <div class="lg:col-span-7 bg-white border border-[#E2DFD7] p-5">
@@ -1693,28 +2194,13 @@ RELAY運営事務局 御中
                 `}
               </div>
             </div>
-          ` : `
-            <div class="space-y-3">
-              ${st.offers.length ? st.offers.map(of => `
-                <div class="bg-white border border-[#E2DFD7] p-4 text-xs space-y-1.5">
-                  <div class="flex justify-between">
-                    <span class="px-2 py-0.5 bg-[#1B4332] text-white font-medium">${escapeHtml(of.offer_scheme)}</span>
-                    <span class="f-mono text-[#575550]">状態: ${escapeHtml(of.status)}</span>
-                  </div>
-                  <p class="text-[#141413]">${escapeHtml(of.message)}</p>
-                  ${of.requires_parental_consent ? `<div class="text-[11px] text-[#1B4332] font-medium">※18歳未満案件のため親権者同意2段階ゲート適用（交渉開始前に親権者同意書を取得）</div>` : ''}
-                </div>
-              `).join('') : `
-                <div class="bg-white border border-[#E2DFD7] p-6 text-center text-xs text-[#575550]">オファー履歴はまだありません。</div>
-              `}
-            </div>
           `}
         `;
       }
     }
 
     // =========================================================================
-    // 8. SLIDE-OVER DRAWER & ELECTRONIC NDA WORKFLOW
+    // 8. SLIDE-OVER DRAWER (PART / IDEA / DEAL CHAT & REVIEW) & NDA MODAL
     // =========================================================================
     async function openDrawer(type, id) {
       st.drawerType = type;
@@ -1722,9 +2208,13 @@ RELAY運営事務局 御中
       if (type === 'idea') {
         const item = st.ideas.find(x => x.id === id);
         if (item) await bumpViewCount('idea', item);
-      } else {
+        await loadQuestions('idea', id);
+      } else if (type === 'part') {
         const part = st.assets.find(x => x.id === id);
         if (part) await bumpViewCount('asset', part);
+        await loadQuestions('asset', id);
+      } else if (type === 'deal') {
+        await loadDealMessages(id);
       }
       renderDrawer();
       renderMain();
@@ -1798,17 +2288,17 @@ RELAY運営事務局 御中
       renderDrawer();
 
       try {
-        const { error } = await sb.from('offers').insert({
+        const { data: createdOffer, error } = await sb.from('offers').insert({
           target_type: targetType,
           target_id: targetId,
-          seller_id: sellerId,
+          seller_id: sellerId || st.user.id,
           buyer_id: st.user.id,
           offer_scheme: scheme,
           proposed_amount_yen: amountYen || null,
           message: `RELAY経由の${scheme}オファー申込（手数料規定・${isMinor ? '親権者同意2段階ゲート' : '7日間検収エスクロー'}準拠）`,
           requires_parental_consent: Boolean(isMinor),
           status: isMinor ? 'awaiting_parental_consent' : 'pending_admin'
-        });
+        }).select().single();
         if (error) throw error;
 
         st.sentOffersMap[targetId] = scheme;
@@ -1816,7 +2306,12 @@ RELAY運営事務局 御中
         renderChrome();
         notify(isMinor
           ? 'オファーを送信しました。18歳未満案件のため、交渉開始前に事務局が親権者同意書を取得します。'
-          : 'オファーをSupabaseへ送信しました。マイページのオファー一覧から確認できます。');
+          : 'オファーを送信しました！マイページの「取引チャット＆評価」からメッセージやり取りができます。');
+
+        if (createdOffer && createdOffer.id) {
+          await openDrawer('deal', createdOffer.id);
+          return;
+        }
       } catch (err) {
         notify('オファー送信エラー: ' + (err.message || err));
       } finally {
@@ -1829,12 +2324,15 @@ RELAY運営事務局 御中
       const box = document.getElementById('drawer-body');
       const effTier = getEffectiveTier();
 
+      // A. PART DETAIL DRAWER
       if (st.drawerType === 'part') {
         const p = st.assets.find(x => x.id === st.drawerId);
         if (!p) return;
         const fee = calcPartFee(p.price);
         const canBuy = effTier === 'pro' || (effTier === 'standard' && Number(p.price) <= 100000);
         const alreadySent = st.sentOffersMap[p.id];
+        const liked = isLikedByMe('asset', p.id);
+        const lcnt = getLikeCount('asset', p.id, p.isSeed ? 15 : 0);
         const partBtnLabel = st.sendingOffer
           ? 'オファー送信中...'
           : '7日間検収エスクローで購入申込（¥' + Number(p.price).toLocaleString() + '）';
@@ -1843,10 +2341,16 @@ RELAY運営事務局 御中
           <div class="p-5 sm:p-6 space-y-5">
             <div class="flex items-center justify-between pb-3 border-b border-[#E2DFD7]">
               <span class="f-mono text-xs text-[#1B4332] font-semibold">${escapeHtml(p.code)} · 7日間検収エスクロー</span>
-              <button onclick="closeDrawer()" class="px-3 py-1 text-xs border border-[#E2DFD7] hover:border-[#141413]">閉じる ✕</button>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleLike(event,'asset','${p.id}')" class="px-2.5 py-1 border rounded-sm text-xs f-mono ${liked ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-white border-[#E2DFD7] text-[#141413]'}">${liked ? '♥ 保存済' : '♡ スキ'} ${lcnt}</button>
+                <button onclick="closeDrawer()" class="px-3 py-1 text-xs border border-[#E2DFD7] hover:border-[#141413]">閉じる ✕</button>
+              </div>
             </div>
             <div>
-              <span class="text-xs text-[#575550]">${escapeHtml(p.cat)} · 視聴 ${Number(p.views || 0).toLocaleString()} PV · 最低出品 ¥30,000</span>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs text-[#575550]">
+                <span>${escapeHtml(p.cat)} · 視聴 ${Number(p.views || 0).toLocaleString()} PV · 最低出品 ¥30,000</span>
+                ${getSellerRatingBadge(p.authorId)}
+              </div>
               <h2 class="f-serif text-base sm:text-lg font-bold mt-1 leading-snug">${escapeHtml(p.title)}</h2>
             </div>
             <div class="grid grid-cols-2 bg-[#FAF9F6] border border-[#E2DFD7] divide-x divide-[#E2DFD7]">
@@ -1865,11 +2369,13 @@ RELAY運営事務局 御中
               <div class="flex justify-between text-[#575550]"><span>仲介手数料（15%・最低¥15,000）</span><span class="f-mono">-¥${fee.toLocaleString()}</span></div>
               <div class="flex justify-between font-medium"><span>検収完了後の出品者精算額</span><span class="f-mono text-[#1B4332]">¥${(Number(p.price) - fee).toLocaleString()}</span></div>
             </div>
+
+            ${renderQuestionsBlock('asset', p.id, p.authorId)}
           </div>
 
           <div class="p-4 sm:p-5 border-t border-[#E2DFD7] bg-white">
             ${alreadySent ? `
-              <div class="p-3 bg-[#1B4332] text-white text-xs rounded-sm">7日間検収エスクロー購入申込を受付済です。</div>
+              <button onclick="closeDrawer();go('mypage',{myTab:'offers'})" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">✓ 申込済 — マイページの取引専用チャットを開く →</button>
             ` : canBuy ? `
               <button onclick="sendOfferFromDrawer('asset','${p.id}','${p.authorId || ''}','7日間検収エスクロー購入',${Number(p.price)},false)" ${st.sendingOffer ? 'disabled' : ''} class="w-full py-3 bg-[#141413] text-white text-xs font-medium rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">${partBtnLabel}</button>
             ` : `
@@ -1877,12 +2383,17 @@ RELAY運営事務局 御中
             `}
           </div>
         `;
-      } else if (st.drawerType === 'idea') {
+      }
+
+      // B. IDEA DETAIL DRAWER
+      else if (st.drawerType === 'idea') {
         const item = st.ideas.find(x => x.id === st.drawerId);
         if (!item) return;
         const dbSecret = st.unlockedSecrets[item.id];
         const isUnlocked = Boolean(dbSecret || st.localUnlockedNda[item.id]);
         const sentScheme = st.sentOffersMap[item.id];
+        const liked = isLikedByMe('idea', item.id);
+        const lcnt = getLikeCount('idea', item.id, item.isSeed ? 25 : 0);
         const buyFee = Math.max(15000, Math.round(Number(item.price || 200000) * 0.15));
         const codevBtnLabel = st.sendingOffer
           ? 'オファー送信中...'
@@ -1899,11 +2410,15 @@ RELAY運営事務局 御中
           <div class="p-5 sm:p-6 space-y-5">
             <div class="flex items-center justify-between pb-3 border-b border-[#E2DFD7]">
               <span class="f-mono text-xs text-[#1B4332] font-semibold">${escapeHtml(item.code)} · 盗用防止3重ロック保護</span>
-              <button onclick="closeDrawer()" class="px-3 py-1 text-xs border border-[#E2DFD7] hover:border-[#141413]">閉じる ✕</button>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleLike(event,'idea','${item.id}')" class="px-2.5 py-1 border rounded-sm text-xs f-mono ${liked ? 'bg-[#1B4332] text-white border-[#1B4332]' : 'bg-white border-[#E2DFD7] text-[#141413]'}">${liked ? '♥ 保存済' : '♡ スキ'} ${lcnt}</button>
+                <button onclick="closeDrawer()" class="px-3 py-1 text-xs border border-[#E2DFD7] hover:border-[#141413]">閉じる ✕</button>
+              </div>
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-1.5 text-[11px] mb-1.5">
                 <span class="px-2 py-0.5 bg-[#F3F1EC] border border-[#E2DFD7] font-medium">${escapeHtml(item.creator)}</span>
+                ${getSellerRatingBadge(item.authorId)}
                 ${item.isMinor ? `<span class="px-2 py-0.5 bg-[#1B4332]/10 text-[#1B4332] font-medium">18歳未満・親権者同意2段階ゲート対象</span>` : ''}
               </div>
               <h2 class="f-serif text-base sm:text-lg font-bold leading-snug">${escapeHtml(item.title)}</h2>
@@ -1944,16 +2459,124 @@ RELAY運営事務局 御中
                 </div>
               `}
             </div>
+
+            ${renderQuestionsBlock('idea', item.id, item.authorId)}
           </div>
 
           <div class="p-4 sm:p-5 border-t border-[#E2DFD7] bg-white space-y-2">
             ${sentScheme ? `
-              <div class="p-3 bg-[#1B4332] text-white text-xs rounded-sm">オファー送信済（${escapeHtml(sentScheme)}）。</div>
+              <button onclick="closeDrawer();go('mypage',{myTab:'offers'})" class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm">✓ オファー送信済（${escapeHtml(sentScheme)}）— 取引チャットへ →</button>
             ` : isVerifiedProUser() && isUnlocked ? `
               <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','共同開発・スポンサー（成約時¥55,000企業負担）',${Number(item.price || 350000)},${Boolean(item.isMinor)})" ${st.sendingOffer ? 'disabled' : ''} class="w-full py-2.5 bg-[#1B4332] text-white text-xs font-medium rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">${codevBtnLabel}</button>
               <button onclick="sendOfferFromDrawer('idea','${item.id}','${item.authorId || ''}','企画買取（手数料15%企業負担・出品者100%受領）',${Number(item.price || 200000)},${Boolean(item.isMinor)})" ${st.sendingOffer ? 'disabled' : ''} class="w-full py-2.5 bg-white border border-[#141413] text-[#141413] text-xs font-medium rounded-sm disabled:opacity-50 disabled:cursor-not-allowed">${buyoutBtnLabel}</button>
             ` : `
               <div class="text-[11px] text-center text-[#575550] py-1">オファー送信にはPro法人アカウントでの「電磁的NDA同意・核心開示」が必要です</div>
+            `}
+          </div>
+        `;
+      }
+
+      // C. DEAL ROOM CHAT & REVIEW DRAWER
+      else if (st.drawerType === 'deal') {
+        const of = st.offers.find(x => x.id === st.drawerId);
+        if (!of) return;
+        const title = findListingTitleByOffer(of);
+        const msgs = st.dealMessagesMap[of.id] || [];
+        const isLockedMinor = Boolean(of.requires_parental_consent && of.status === 'awaiting_parental_consent' && !isAdminUser());
+        const isBuyer = st.user && of.buyer_id === st.user.id;
+        const partnerId = isBuyer ? of.seller_id : of.buyer_id;
+        const existingRev = st.reviewsByOffer[of.id];
+
+        box.innerHTML = `
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E2DFD7]">
+              <span class="f-mono text-xs text-[#1B4332] font-semibold">DEAL ROOM · 取引専用チャット＆評価</span>
+              <button onclick="closeDrawer()" class="px-3 py-1 text-xs border border-[#E2DFD7] hover:border-[#141413]">閉じる ✕</button>
+            </div>
+
+            <div class="p-3.5 bg-[#FAF9F6] border border-[#E2DFD7] text-xs space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="px-2 py-0.5 bg-[#1B4332] text-white font-medium">${escapeHtml(of.offer_scheme)}</span>
+                <span class="f-mono text-[11px] text-[#575550]">${escapeHtml(formatOfferStatus(of.status))}</span>
+              </div>
+              <div class="f-serif text-sm sm:text-base font-bold pt-1">${escapeHtml(title)}</div>
+              <p class="text-[#575550]">${escapeHtml(of.message)}</p>
+            </div>
+
+            ${isAdminUser() ? `
+              <div class="p-3 bg-[#F3F1EC] border border-[#1B4332] text-xs space-y-2">
+                <div class="f-mono text-[10px] text-[#1B4332] font-semibold">ADMIN OPERATIONS · 運営事務局ステータス操作</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="updateOfferStatus('${of.id}','pending_admin')" class="px-2.5 py-1.5 bg-white border border-[#141413] font-medium rounded-sm">親権者同意確認済・チャット開放</button>
+                  <button type="button" onclick="updateOfferStatus('${of.id}','completed')" class="px-2.5 py-1.5 bg-[#1B4332] text-white font-medium rounded-sm">取引完了にする（評価を有効化）</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold">取引当事者・事務局メッセージ（${msgs.length}件）</h3>
+                <span class="f-mono text-[10px] text-[#575550]">RLS鍵付きルーム</span>
+              </div>
+
+              <div class="border border-[#E2DFD7] bg-[#FAF9F6] p-3 space-y-2.5 max-h-[300px] overflow-y-auto">
+                ${msgs.length ? msgs.map(m => {
+                  const isMine = st.user && m.sender_id === st.user.id;
+                  const isAdm = m.sender_role === 'admin';
+                  return `
+                    <div class="p-2.5 border text-xs space-y-1 ${isAdm ? 'bg-[#F3F1EC] border-[#1B4332]' : (isMine ? 'bg-white border-[#141413]' : 'bg-white border-[#E2DFD7]')}">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold ${isAdm ? 'text-[#1B4332]' : ''}">${escapeHtml(m.sender_name)}</span>
+                        <span class="f-mono text-[10px] text-[#575550]">${escapeHtml(new Date(m.created_at).toLocaleString('ja-JP'))}</span>
+                      </div>
+                      <p class="text-[#141413] leading-relaxed whitespace-pre-line">${escapeHtml(m.body)}</p>
+                    </div>
+                  `;
+                }).join('') : `
+                  <p class="text-xs text-[#575550] py-4 text-center">まだチャットメッセージはありません。条件確認やZoom日程調整、データ引き渡し連絡にご利用ください。</p>
+                `}
+              </div>
+            </div>
+
+            ${of.status === 'completed' ? `
+              <div class="pt-3 border-t border-[#E2DFD7] space-y-2.5 text-xs">
+                <h3 class="font-bold">取引評価・レビュー（相手の信頼スコアに反映）</h3>
+                ${existingRev ? `
+                  <div class="p-3 bg-[#F3F1EC] border border-[#1B4332] space-y-1">
+                    <div class="font-semibold text-[#1B4332]">✓ 評価投稿済：${'★'.repeat(existingRev.rating)}${'☆'.repeat(5 - existingRev.rating)}</div>
+                    ${existingRev.comment ? `<p>${escapeHtml(existingRev.comment)}</p>` : ''}
+                  </div>
+                ` : `
+                  <form onsubmit="submitUserReview(event,'${of.id}','${partnerId || ''}')" class="p-3.5 bg-[#FAF9F6] border border-[#E2DFD7] space-y-2.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[#575550] mr-1">満足度:</span>
+                      ${[1, 2, 3, 4, 5].map(n => `
+                        <button type="button" onclick="st.selectedRating=${n};renderDrawer()" class="px-2.5 py-1 border text-xs f-mono rounded-sm ${st.selectedRating === n ? 'bg-[#141413] text-white border-[#141413]' : 'bg-white border-[#E2DFD7]'}">★${n}</button>
+                      `).join('')}
+                    </div>
+                    <textarea id="review-comment-input" rows="2" maxlength="500" placeholder="取引のスムーズさや引き渡し内容についての感想を入力してください（任意）" class="w-full px-3 py-2 border border-[#E2DFD7] bg-white rounded-sm"></textarea>
+                    <button type="submit" ${st.submittingReview ? 'disabled' : ''} class="w-full py-2 bg-[#1B4332] text-white font-medium rounded-sm disabled:opacity-50">
+                      ${st.submittingReview ? '送信中...' : '取引評価を投稿する'}
+                    </button>
+                  </form>
+                `}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="p-4 sm:p-5 border-t border-[#E2DFD7] bg-white">
+            ${isLockedMinor ? `
+              <div class="p-3 bg-[#F3F1EC] border border-[#9B2C2C] text-xs text-[#9B2C2C] leading-relaxed">
+                <strong>【18歳未満保護ロック中】</strong><br>
+                親権者同意書の確認が完了するまでメッセージ送信はロックされています。事務局にて同意確認後、チャットが開放されます。
+              </div>
+            ` : `
+              <form onsubmit="submitDealMessage(event,'${of.id}')" class="space-y-2 text-xs">
+                <textarea id="deal-chat-input" rows="2" required maxlength="2000" placeholder="メッセージを入力（RELAY外での直接決済・中抜き行為は規約第8条により禁止されています）" class="w-full px-3 py-2 border border-[#E2DFD7] bg-[#FAF9F6] rounded-sm"></textarea>
+                <button type="submit" ${st.sendingChat ? 'disabled' : ''} class="w-full py-2.5 bg-[#141413] text-white font-medium rounded-sm hover:bg-[#1B4332] transition-colors disabled:opacity-50">
+                  ${st.sendingChat ? '送信中...' : 'メッセージを送信する'}
+                </button>
+              </form>
             `}
           </div>
         `;
