@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>運営者情報・セキュリティ・法務情報 | RELAY</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f172a;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .back-btn {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .back-btn:hover { background: #f1f5f9; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    .hero {
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: 1.75rem;
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 32px;
+    }
+    .toc a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .toc a:hover { opacity: 0.85; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      scroll-margin-top: 84px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--text);
+    }
+    h3 {
+      font-size: 1.02rem;
+      margin: 22px 0 8px;
+    }
+    p { margin: 0 0 12px; color: #1e293b; font-size: 0.95rem; }
+    ul { margin: 0 0 12px; padding-left: 20px; font-size: 0.95rem; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      width: 30%;
+      color: var(--muted);
+      font-weight: 600;
+      background: #f8fafc;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .trust-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .trust-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .trust-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .todo {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 24px 20px 48px;
+    }
+    @media (max-width: 640px) {
+      section { padding: 20px; }
+      th, td { display: block; width: 100%; }
+      th { border-bottom: none; padding-bottom: 4px; }
+      td { padding-top: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="/" class="brand">RELAY</a>
+      <a href="/" class="back-btn">← トップページへ戻る</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>運営者情報・セキュリティ・法務情報</h1>
+      <p>RELAY を安心してご利用いただくための運営体制、セキュリティ対策、および各種規約をまとめています。</p>
+    </div>
+
+    <nav class="toc" aria-label="ページ内目次">
+      <a href="#about">1. 運営者情報</a>
+      <a href="#security">2. セキュリティ＆信頼性</a>
+      <a href="#tokushoho">3. 特定商取引法に基づく表記</a>
+      <a href="#privacy">4. プライバシーポリシー</a>
+      <a href="#terms">5. 利用規約</a>
+    </nav>
+
+    <!-- 1. 運営者情報 -->
+    <section id="about">
+      <h2>1. 運営者情報</h2>
+      <p>RELAY は、企業とクリエイター・事業者の価値ある資産やアイデアを安全かつスムーズにつなぐプラットフォームです。</p>
+      <table>
+        <tr>
+          <th>サービス名</th>
+          <td>RELAY（リレイ）</td>
+        </tr>
+        <tr>
+          <th>運営事業者</th>
+          <td><span class="todo">【要記入：屋号または会社名（例：RELAY運営事務局）】</span></td>
+        </tr>
+        <tr>
+          <th>代表責任者</th>
+          <td><span class="todo">【要記入：代表者氏名】</span></td>
+        </tr>
+        <tr>
+          <th>事業内容</th>
+          <td>法人・事業者向けマッチングプラットフォーム「RELAY」の企画・開発・運営</td>
+        </tr>
+        <tr>
+          <th>お問い合わせ窓口</th>
+          <td><span class="todo">【要記入：公開用メールアドレス】</span><br>※原則2営業日以内にご返信いたします。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 2. セキュリティ＆信頼性 -->
+    <section id="security">
+      <h2>2. セキュリティ＆信頼性への取り組み</h2>
+      <p>RELAY では、法人・個人を問わずお預かりする情報と取引データを守るため、システム設計段階から以下のセキュリティ対策を実施しています。</p>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <strong>通信の完全暗号化（HTTPS / TLS）</strong>
+          <p>サイト上のすべての通信は暗号化されており、第三者による盗聴や改ざんを防止しています。</p>
+        </div>
+        <div class="trust-card">
+          <strong>厳格なアクセス制御（RLS）</strong>
+          <p>データベースの全テーブルに行レベルセキュリティ（RLS）を適用し、本人および権限のある運営者以外のデータ閲覧を遮断しています。</p>
+        </div>
+        <div class="trust-card">
+          <strong>クレジットカード情報の非保持</strong>
+          <p>決済処理は国際セキュリティ基準（PCI DSS）準拠の Stripe 社へ完全委託しており、当サービス内にカード番号は一切保存しません。</p>
+        </div>
+        <div class="trust-card">
+          <strong>不正アクセス・スパム遮断</strong>
+          <p>サーバー側での送信制限および認証キー検証により、外部からの不正なリクエストやスパム送信を自動ブロックしています。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 特定商取引法に基づく表記 -->
+    <section id="tokushoho">
+      <h2>3. 特定商取引法に基づく表記</h2>
+      <table>
+        <tr>
+          <th>販売事業者名</th>
+          <td><span class="todo">【要記入：屋号または会社名】</span></td>
+        </tr>
+        <tr>
+          <th>運営統括責任者</th>
+          <td><span class="todo">【要記入：代表者氏名】</span></td>
+        </tr>
+        <tr>
+          <th>所在地</th>
+          <td><span class="todo">【要記入：所在地、または「請求があったら遅滞なく開示します」】</span></td>
+        </tr>
+        <tr>
+          <th>電話番号</th>
+          <td><span class="todo">【要記入：電話番号、または「請求があったら遅滞なく開示します」】</span></td>
+        </tr>
+        <tr>
+          <th>メールアドレス</th>
+          <td><span class="todo">【要記入：公開用メールアドレス】</span></td>
+        </tr>
+        <tr>
+          <th>販売価格</th>
+          <td>各プラン申込ページに記載の金額（税込）<br><span class="todo">【要記入：例 月額〇〇円（税込）】</span></td>
+        </tr>
+        <tr>
+          <th>商品代金以外の必要料金</th>
+          <td>インターネット接続料金、通信料金等はお客様のご負担となります。</td>
+        </tr>
+        <tr>
+          <th>お支払い方法</th>
+          <td>クレジットカード決済（Stripe）</td>
+        </tr>
+        <tr>
+          <th>お支払い時期</th>
+          <td>初回お申し込み時に即時決済され、以降は契約更新日ごとに自動課金されます。</td>
+        </tr>
+        <tr>
+          <th>サービスの提供時期</th>
+          <td>決済完了後、ただちにご利用いただけます。</td>
+        </tr>
+        <tr>
+          <th>解約・キャンセル・返金について</th>
+          <td>
+            管理画面またはお問い合わせ窓口より、いつでも次回更新の停止（解約）が可能です。<br>
+            <span class="todo">【要記入：返金ルール（例：デジタルサービスの性質上、決済完了後の日割り返金・キャンセルは原則お受けしておりません）】</span>
+          </td>
+        </tr>
+        <tr>
+          <th>動作環境</th>
+          <td>Google Chrome、Safari、Microsoft Edge の各最新版</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 4. プライバシーポリシー -->
+    <section id="privacy">
+      <h2>4. プライバシーポリシー</h2>
+      <p>RELAY 運営者（以下「当運営」）は、お客様の個人情報の保護を重要な責務と認識し、個人情報保護法その他の関係法令を遵守のうえ、適切に取り扱います。</p>
+
+      <h3>1. 取得する情報</h3>
+      <ul>
+        <li>会社名、担当者名、メールアドレス、お問い合わせ内容などフォームからご入力いただいた情報</li>
+        <li>アカウント登録・認証に必要な情報、およびサービス利用履歴</li>
+        <li>有料プランご契約時の課金ステータス情報（※クレジットカード番号は決済代行会社 Stripe が直接管理し、当運営では保持しません）</li>
+      </ul>
+
+      <h3>2. 利用目的</h3>
+      <ul>
+        <li>本サービスの提供、運営、本人確認およびお問い合わせ対応のため</li>
+        <li>有料プランの課金管理、契約更新、重要なお知らせの通知のため</li>
+        <li>不正利用・スパムの防止およびセキュリティ維持・サービス改善のため</li>
+      </ul>
+
+      <h3>3. 外部サービスの利用・第三者提供</h3>
+      <p>当運営は、法令に基づく場合を除き、ご本人の同意なく個人情報を第三者へ提供しません。なお、本サービスの安全な運用のため、以下の信頼できる外部インフラサービスを利用しています。</p>
+      <ul>
+        <li>データベース・認証基盤：Supabase</li>
+        <li>ホスティング・配信基盤：Cloudflare</li>
+        <li>決済処理基盤：Stripe</li>
+        <li>通知・メール配信基盤：Resend / Discord（社内通知用）</li>
+      </ul>
+
+      <h3>4. 開示・訂正・削除のご請求</h3>
+      <p>ご自身の個人情報の開示・訂正・利用停止・削除をご希望の場合は、上記「お問い合わせ窓口」までご連絡ください。ご本人確認のうえ、速やかに対応いたします。</p>
+    </section>
+
+    <!-- 5. 利用規約 -->
+    <section id="terms">
+      <h2>5. 利用規約</h2>
+      <p>本規約は、当運営が提供するサービス「RELAY」（以下「本サービス」）の利用条件を定めるものです。ご利用にあたっては本規約に同意いただいたものとみなします。</p>
+
+      <h3>1. 禁止事項</h3>
+      <ul>
+        <li>法令または公序良俗に違反する行為、虚偽の情報を登録・送信する行為</li>
+        <li>本サービスのサーバーやネットワークへ過度な負荷をかける行為、不正アクセス</li>
+        <li>他の利用者または第三者の知的財産権、プライバシー、名誉等を侵害する行為</li>
+        <li>反社会的勢力への利益供与その他これに類する行為</li>
+      </ul>
+
+      <h3>2. アカウントの停止・削除</h3>
+      <p>利用者が本規約に違反した場合、または不正利用のおそれがあると当運営が判断した場合、事前通知なくアカウントの利用停止または削除を行うことがあります。</p>
+
+      <h3>3. 免責事項</h3>
+      <p>当運営は、本サービスに事実上または法律上の瑕疵がないことを保証するものではありません。また、利用者間または第三者との間で生じた取引・紛争について、当運営に故意または重過失がある場合を除き責任を負いません。</p>
+
+      <h3>4. 規約の変更・準拠法</h3>
+      <p>当運営は必要と判断した場合、本規約を変更できるものとします。本規約の解釈には日本法を準拠法とし、本サービスに関して紛争が生じた場合は、当運営の所在地を管轄する裁判所を専属的合意管轄とします。</p>
+
+      <p style="margin-top: 20px; color: var(--muted); font-size: 0.85rem;">制定日：2026年12月15日</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 RELAY. All rights reserved.
+  </footer>
+
+</body>
+</html>
