@@ -1303,117 +1303,179 @@
       const vAssets = visibleList(st.assets);
       const vIdeas = visibleList(st.ideas);
 
-   // 1. HOME（創業の思い・マイスト株式会社・各ページ導線）
+  // 1. HOME（創業の思い・マイスト株式会社・フルワイド構成）
       if (st.sec === 'home') {
         app.innerHTML = `
-          <div class="max-w-3xl mx-auto space-y-12 py-2 sm:py-6">
+          <div class="w-full space-y-16 sm:space-y-24 pb-8">
 
-            <!-- 冒頭 -->
-            <section class="bg-white border border-[#DCE2DE] rounded-[6px] p-6 sm:p-12 space-y-6">
-              <div class="text-xs text-[#55626E] tracking-wide">
-                RELAY 立ち上げのご挨拶 — 高校2年生 / マイスト株式会社 取締役
-              </div>
+            <!-- 1. HERO（フルワイド・淡いグリーンティント） -->
+            <section class="relative overflow-hidden rounded-[10px] bg-gradient-to-br from-[#F4F9F6] via-white to-[#EAF3EE] border border-[#D8E5DF] px-6 py-10 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+                <div class="lg:col-span-8 space-y-6">
+                  <div class="inline-flex items-center gap-2.5 text-xs font-medium text-[#1C8A68]">
+                    <span class="w-6 h-[2px] bg-[#1C8A68]"></span>
+                    <span>高校2年生 / マイスト株式会社 取締役からのメッセージ</span>
+                  </div>
 
-              <h1 class="f-serif text-2xl sm:text-4xl font-bold text-[#1A1A1A] leading-[1.45]">
-                終わった事業に、次の可能性を。<br/>
-                消えていくアイデアを、次の世代へ。
-              </h1>
+                  <h1 class="f-serif text-3xl sm:text-5xl font-bold text-[#111D1A] leading-[1.32] tracking-tight">
+                    終わった事業に、次の可能性を。<br/>
+                    消えていくアイデアを、<span class="text-[#1C8A68]">次の世代</span>へ。
+                  </h1>
 
-              <p class="text-sm sm:text-[15px] text-[#4A525A] leading-[1.95]">
-                父の会社である<strong class="text-[#1A1A1A] font-semibold">マイスト株式会社</strong>を軸に、高校2年生の自分が取締役として立ち上げたプラットフォームが RELAY です。
-              </p>
-
-              <!-- 1ページ内で各所へ飛ぶシンプル導線 -->
-              <div class="pt-5 border-t border-[#E5EAE7] space-y-3">
-                <div class="text-[11px] text-[#55626E]">このページから移動する</div>
-                <div class="flex flex-wrap gap-2 text-xs">
-                  <button type="button" onclick="document.getElementById('my-thought')?.scrollIntoView({behavior:'smooth'})" class="px-3.5 py-2 bg-[#1A1A1A] text-white hover:opacity-90 rounded-[4px]">自分の思いを読む ↓</button>
-                  <button type="button" onclick="document.getElementById('about-myst')?.scrollIntoView({behavior:'smooth'})" class="px-3.5 py-2 bg-[#F6F7F5] border border-[#DCE2DE] hover:border-[#1A1A1A] text-[#1A1A1A] rounded-[4px]">マイスト株式会社について ↓</button>
+                  <p class="text-sm sm:text-base text-[#465550] leading-[1.95] max-w-2xl">
+                    父の会社である<strong class="text-[#111D1A] font-semibold">マイスト株式会社</strong>を軸に、高校2年生の自分が取締役として立ち上げたプラットフォームが RELAY です。
+                  </p>
                 </div>
-                <div class="flex flex-wrap gap-x-4 gap-y-2 pt-2 text-xs text-[#222C35]">
-                  <button type="button" onclick="go('ideas')" class="underline underline-offset-4 decoration-[#1C8A68] hover:text-[#1C8A68]">次世代アイデアを見る →</button>
-                  <button type="button" onclick="go('reports')" class="underline underline-offset-4 decoration-[#DCE2DE] hover:border-[#1A1A1A] hover:text-[#1C8A68]">検死レポートを読む →</button>
-                  <button type="button" onclick="go('market')" class="underline underline-offset-4 decoration-[#DCE2DE] hover:text-[#1C8A68]">解体パーツを見る →</button>
-                  <button type="button" onclick="go('submit')" class="underline underline-offset-4 decoration-[#DCE2DE] hover:text-[#1C8A68]">無料で出品する →</button>
-                  <button type="button" onclick="go('corporate')" class="underline underline-offset-4 decoration-[#DCE2DE] hover:text-[#1C8A68]">企業の皆様へ →</button>
-                  <button type="button" onclick="go('partner')" class="underline underline-offset-4 decoration-[#DCE2DE] hover:text-[#1C8A68]">創設パートナー募集 →</button>
+
+                <div class="lg:col-span-4 flex flex-col gap-3 lg:items-end">
+                  <div class="w-full sm:w-auto lg:w-full flex flex-col gap-2.5">
+                    <button type="button" onclick="document.getElementById('my-thought')?.scrollIntoView({behavior:'smooth'})" class="w-full px-6 py-3.5 bg-[#0E241E] hover:bg-[#17382F] text-white text-sm font-medium rounded-[5px] flex items-center justify-between transition-colors">
+                      <span>自分の思いを読む</span>
+                      <span class="f-mono text-xs opacity-75">↓</span>
+                    </button>
+                    <button type="button" onclick="document.getElementById('about-myst')?.scrollIntoView({behavior:'smooth'})" class="w-full px-6 py-3.5 bg-white hover:bg-[#F4F9F6] text-[#111D1A] border border-[#CFE0D8] text-sm font-medium rounded-[5px] flex items-center justify-between transition-colors">
+                      <span>マイスト株式会社について</span>
+                      <span class="f-mono text-xs text-[#1C8A68]">↓</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ページ内＆各ページへのミニマルなジャンプ帯 -->
+              <div class="mt-10 pt-6 border-t border-[#D8E5DF] flex flex-wrap items-center justify-between gap-4 text-xs">
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[#2C3A35] font-medium">
+                  <button type="button" onclick="go('ideas')" class="hover:text-[#1C8A68] transition-colors">次世代アイデア →</button>
+                  <button type="button" onclick="go('reports')" class="hover:text-[#1C8A68] transition-colors">検死レポート →</button>
+                  <button type="button" onclick="go('market')" class="hover:text-[#1C8A68] transition-colors">解体パーツ →</button>
+                  <button type="button" onclick="go('corporate')" class="hover:text-[#1C8A68] transition-colors">企業の皆様へ →</button>
+                  <button type="button" onclick="go('partner')" class="hover:text-[#1C8A68] transition-colors">創設パートナー（残${st.siteSettings.pro_remaining_slots}社） →</button>
+                </div>
+                <button type="button" onclick="go('submit')" class="px-4 py-2 bg-[#1C8A68] hover:bg-[#156B50] text-white rounded-[4px] font-medium transition-colors">＋ 無料で出品する</button>
+              </div>
+            </section>
+
+            <!-- 2. 自分の思い（枠なし・ワイド2カラム） -->
+            <section id="my-thought" class="scroll-mt-24 px-1 sm:px-4">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+                <!-- 左カラム：見出し＋発起人クレジット -->
+                <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+                  <div class="space-y-2.5">
+                    <div class="f-mono text-xs text-[#1C8A68] font-semibold tracking-widest">01 / MESSAGE</div>
+                    <h2 class="f-serif text-2xl sm:text-3xl font-bold text-[#111D1A] leading-snug">
+                      この場所を作った<br/>自分の思い。
+                    </h2>
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-[#55645F] leading-relaxed">
+                    小さな頃からの「アイデアを形にしたい」という気持ちと、世の中から良いアイデアが消えていくことへの違和感が出発点です。
+                  </p>
+
+                  <div class="pt-5 border-t border-[#DCE2DE] space-y-1">
+                    <div class="text-xs text-[#1C8A68] font-semibold">高校2年生・マイスト株式会社 取締役</div>
+                    <div class="f-serif text-lg font-bold text-[#111D1A]">稲垣 聡太</div>
+                  </div>
+                </div>
+
+                <!-- 右カラム：3つの軸でスッキリ見せる -->
+                <div class="lg:col-span-8 divide-y divide-[#DCE2DE] border-t border-b border-[#DCE2DE]">
+                  <div class="py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6">
+                    <div class="sm:col-span-2 f-mono text-2xl font-semibold text-[#1C8A68]/80">01</div>
+                    <div class="sm:col-span-10 space-y-3">
+                      <h3 class="f-serif text-lg sm:text-xl font-bold text-[#111D1A]">若いときから、ビジネスをもっと身近に感じてほしい</h3>
+                      <p class="text-sm sm:text-[15px] text-[#33403C] leading-[1.95]">
+                        自分は小さい頃から、いろいろなアイデアを考えることが好きでした。けれど、それを実際に形にしようとすると、学生や個人の力だけでは届かない壁があると感じてきました。もっと若いときからビジネスを遠い世界の話にせず、自分の発想が社会とつながる手応えを身近に感じてほしいと思っています。
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6">
+                    <div class="sm:col-span-2 f-mono text-2xl font-semibold text-[#1C8A68]/80">02</div>
+                    <div class="sm:col-span-10 space-y-3">
+                      <h3 class="f-serif text-lg sm:text-xl font-bold text-[#111D1A]">大企業で消えるアイデアは、中小企業の武器になる</h3>
+                      <p class="text-sm sm:text-[15px] text-[#33403C] leading-[1.95]">
+                        大企業にある企業理念や、スポンサー・既存事業との兼ね合いによって、本当は良いはずのアイデアや事業が世の中から消えていってしまう現実があります。でも、そのアイデアは中小企業にとっては十分に大きな価値を生むものになり得ます。<strong class="text-[#111D1A] font-semibold">それをそのまま無くしてしまうのは、あまりにもったいない。</strong>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6">
+                    <div class="sm:col-span-2 f-mono text-2xl font-semibold text-[#1C8A68]/80">03</div>
+                    <div class="sm:col-span-10 space-y-3">
+                      <h3 class="f-serif text-lg sm:text-xl font-bold text-[#111D1A]">次世代へのつながりになる形へ</h3>
+                      <p class="text-sm sm:text-[15px] text-[#33403C] leading-[1.95]">
+                        終わった事業の記録も、使われなくなった資産も、若い世代が温めてきたアイデアも、一度きりで終わらせず次の挑戦者へ渡していく。世代や会社の規模を越えて、次世代へのつながりになるような形になってほしいという思いから、この RELAY を作りました。
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>
 
-            <!-- 自分の思い -->
-            <section id="my-thought" class="scroll-mt-20 bg-white border border-[#DCE2DE] rounded-[6px] p-6 sm:p-12 space-y-7">
-              <div class="pb-4 border-b border-[#E5EAE7]">
-                <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#1A1A1A]">この場所を作った思い</h2>
-              </div>
+            <!-- 3. マイスト株式会社について（ワイド2カラム・色面切り替え） -->
+            <section id="about-myst" class="scroll-mt-24 rounded-[10px] bg-[#EEF5F2] border border-[#D4E3DC] px-6 py-10 sm:px-12 sm:py-14 lg:px-16">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                  <div class="f-mono text-xs text-[#1C8A68] font-semibold tracking-widest">02 / COMPANY</div>
+                  <h2 class="f-serif text-2xl sm:text-3xl font-bold text-[#111D1A] leading-snug">
+                    父の会社「マイスト株式会社」を軸に、<br class="hidden sm:inline"/>責任を持って運営する。
+                  </h2>
+                  <p class="text-sm sm:text-[15px] text-[#33403C] leading-[1.95]">
+                    RELAY は、父が経営してきた<strong class="text-[#111D1A] font-semibold">マイスト株式会社</strong>を土台とし、高校2年生の自分が取締役として立ち上げたプロジェクトです。学生の思いだけで終わらせず、企業の方にも安心して関わっていただける場として、マイスト株式会社へとつながる形を目指しています。
+                  </p>
+                  <div class="pt-2">
+                    <a href="https://mystj.co.jp/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#0E241E] hover:bg-[#1C8A68] text-white text-sm font-medium rounded-[5px] transition-colors">
+                      <span>マイスト株式会社 公式HPを見る</span>
+                      <span class="f-mono text-xs">↗</span>
+                    </a>
+                  </div>
+                </div>
 
-              <div class="space-y-6 text-sm sm:text-[15px] leading-[2.05] text-[#262B30]">
-                <p>
-                  自分は小さい頃から、いろいろなアイデアを考えることが好きでした。<br/>
-                  けれど、それを実際に形にしようとすると、学生や個人の力だけでは届かない壁がたくさんあります。
-                </p>
-                <p>
-                  もっと若いときから、ビジネスを遠い世界の話ではなく、身近なものとして感じてほしい。<br/>
-                  自分の考えたアイデアが誰かの役に立ったり、社会の中で動き出したりする経験が、もっと当たり前にできる場を作りたいと思いました。
-                </p>
-                <p>
-                  一方で社会に目を向けると、大企業の中にある企業理念や、スポンサーとの関係、既存事業との兼ね合いなどによって、本来は価値のある良いアイデアや事業が、世の中からそのまま消えていってしまう現実があると感じています。
-                </p>
-                <p>
-                  たとえ大企業では動かせなかったアイデアでも、見方を変えれば、中小企業や次の挑戦者にとっては大きな武器になるかもしれません。<br/>
-                  <strong class="text-[#1A1A1A] font-semibold">それを何も残さず無くしてしまうのは、本当にもったいない。</strong>
-                </p>
-                <p>
-                  終わった事業の記録も、眠っているアイデアも、そこで止めるのではなく次へ渡していく。<br/>
-                  世代や会社の規模を越えて、次世代へのつながりになるような形になってほしい——その思いから、この RELAY を作りました。
-                </p>
-              </div>
-
-              <div class="pt-5 border-t border-[#E5EAE7] text-right">
-                <div class="text-xs text-[#55626E]">高校2年生・マイスト株式会社 取締役</div>
-                <div class="f-serif text-base font-bold text-[#1A1A1A] mt-0.5">稲垣 聡太</div>
-              </div>
-            </section>
-
-            <!-- マイスト株式会社について -->
-            <section id="about-myst" class="scroll-mt-20 bg-[#FAFBF9] border border-[#DCE2DE] rounded-[6px] p-6 sm:p-12 space-y-5">
-              <div class="pb-4 border-b border-[#DCE2DE]">
-                <div class="text-xs text-[#55626E] mb-1">運営母体について</div>
-                <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#1A1A1A]">マイスト株式会社</h2>
-              </div>
-
-              <div class="space-y-4 text-sm sm:text-[15px] leading-[1.95] text-[#262B30]">
-                <p>
-                  RELAY は、父が経営する<strong class="text-[#1A1A1A] font-semibold">マイスト株式会社</strong>を軸に、高校2年生の自分が取締役として立ち上げた取り組みです。
-                </p>
-                <p>
-                  学生の思いだけで終わらせず、企業の方にも安心して関わっていただける場として育てていくために、マイスト株式会社の基盤のもとで運営しています。会社としての取り組みや詳細については、公式ホームページもあわせてご覧ください。
-                </p>
-              </div>
-
-              <div class="pt-2 flex flex-wrap items-center gap-3">
-                <a href="https://mystj.co.jp/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#1A1A1A] hover:opacity-90 text-white text-xs sm:text-sm font-medium rounded-[4px] transition-opacity">
-                  マイスト株式会社 公式HPを見る ↗
-                </a>
-                <span class="f-mono text-xs text-[#55626E]">https://mystj.co.jp/</span>
+                <!-- 右：会社概要風のクリーンな一覧 -->
+                <div class="lg:col-span-6 bg-white/90 border border-[#D4E3DC] rounded-[8px] p-6 sm:p-8">
+                  <dl class="divide-y divide-[#E4ECE8] text-sm">
+                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt class="text-xs font-semibold text-[#55645F]">運営母体</dt>
+                      <dd class="sm:col-span-2 font-semibold text-[#111D1A]">マイスト株式会社</dd>
+                    </div>
+                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt class="text-xs font-semibold text-[#55645F]">プロジェクト</dt>
+                      <dd class="sm:col-span-2 text-[#111D1A]">RELAY（事業資産継承・次世代アイデア共創）</dd>
+                    </div>
+                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt class="text-xs font-semibold text-[#55645F]">発起人・取締役</dt>
+                      <dd class="sm:col-span-2 text-[#111D1A]">稲垣 聡太（高校2年生）</dd>
+                    </div>
+                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt class="text-xs font-semibold text-[#55645F]">公式HP</dt>
+                      <dd class="sm:col-span-2">
+                        <a href="https://mystj.co.jp/" target="_blank" rel="noopener noreferrer" class="f-mono text-xs sm:text-sm text-[#1C8A68] hover:underline break-all">https://mystj.co.jp/ ↗</a>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
             </section>
 
-            <!-- 下部ページ移動リンク -->
-            <section class="pt-2 pb-4 border-t border-[#DCE2DE] flex flex-wrap justify-between items-center gap-3 text-xs">
-              <span class="text-[#55626E]">RELAY の各コンテンツへ進む</span>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="go('ideas')" class="px-3.5 py-2 bg-white border border-[#DCE2DE] hover:border-[#1A1A1A] rounded-[4px] text-[#1A1A1A]">次世代アイデア</button>
-                <button type="button" onclick="go('reports')" class="px-3.5 py-2 bg-white border border-[#DCE2DE] hover:border-[#1A1A1A] rounded-[4px] text-[#1A1A1A]">検死レポート</button>
-                <button type="button" onclick="go('market')" class="px-3.5 py-2 bg-white border border-[#DCE2DE] hover:border-[#1A1A1A] rounded-[4px] text-[#1A1A1A]">解体パーツ</button>
-                <button type="button" onclick="go('submit')" class="px-3.5 py-2 bg-[#1C8A68] hover:bg-[#156B50] text-white rounded-[4px]">無料で出品する</button>
-                <button type="button" onclick="go('corporate')" class="px-3.5 py-2 bg-white border border-[#DCE2DE] hover:border-[#1A1A1A] rounded-[4px] text-[#1A1A1A]">企業の皆様へ</button>
+            <!-- 4. 下部ナビゲーション帯（RELAYの各ページへ） -->
+            <section class="rounded-[10px] bg-[#0E241E] text-white px-6 py-9 sm:px-12 sm:py-12">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="space-y-2">
+                  <div class="f-mono text-[11px] text-[#6EE0B5] tracking-widest">EXPLORE RELAY</div>
+                  <h2 class="f-serif text-xl sm:text-2xl font-bold">ここから、各ページへ移動できます。</h2>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+                  <button type="button" onclick="go('ideas')" class="px-4 py-3 bg-white/10 hover:bg-white/20 rounded-[5px] text-left transition-colors">次世代アイデア →</button>
+                  <button type="button" onclick="go('reports')" class="px-4 py-3 bg-white/10 hover:bg-white/20 rounded-[5px] text-left transition-colors">検死レポート →</button>
+                  <button type="button" onclick="go('market')" class="px-4 py-3 bg-white/10 hover:bg-white/20 rounded-[5px] text-left transition-colors">解体パーツ →</button>
+                  <button type="button" onclick="go('corporate')" class="px-4 py-3 bg-white/10 hover:bg-white/20 rounded-[5px] text-left transition-colors">企業の皆様へ →</button>
+                  <button type="button" onclick="go('partner')" class="px-4 py-3 bg-white/10 hover:bg-white/20 rounded-[5px] text-left text-[#E5C896] transition-colors">創設パートナー →</button>
+                  <button type="button" onclick="go('submit')" class="px-4 py-3 bg-[#1C8A68] hover:bg-[#156B50] rounded-[5px] text-left font-semibold transition-colors">＋ 無料で出品 →</button>
+                </div>
               </div>
             </section>
 
           </div>`;
       }
-
 
       // 2. CORPORATE PAGE (#corporate)
       else if (st.sec === 'corporate') {
