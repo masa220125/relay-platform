@@ -368,7 +368,7 @@
       sec: 'home', rId: null, mCat: 'すべて', iFilter: 'すべて',
       searchQ: '', sortBy: 'new',
       submitType: 'idea', submitPricePreview: 80000,
-      authMode: 'login', adminTab: 'dashboard', adminSearch: '', crmFilter: 'all',
+     authMode: 'login', authRole: 'individual', adminTab: 'dashboard', adminSearch: '', crmFilter: 'all',
       activeDealId: null, mobileDealView: 'list',
       drawerType: null, drawerId: null, editTarget: null, editAnnouncementTarget: null, pendingNdaId: null, legalKey: 'terms',
       user: null, profile: null, dbConnected: false,
@@ -865,7 +865,7 @@
     // =========================================================================
     // 7. USER, ANNOUNCEMENT & ADMIN CORE ACTIONS
     // =========================================================================
-    async function handleAuth(e) {
+   async function handleAuth(e) {
       e.preventDefault();
       if (st.busy || !sb) return;
       const email = document.getElementById('a-email').value.trim();
@@ -873,17 +873,22 @@
       st.busy = true; renderMain();
       try {
         if (st.authMode === 'signup') {
+          const isCorp = st.authRole === 'corporation';
+          const compName = isCorp ? (document.getElementById('a-comp')?.value.trim() || '') : null;
+          if (isCorp && !compName) throw new Error('法人登録の場合は会社名を入力してください。');
+          const isMinor = !isCorp && Boolean(document.getElementById('a-minor')?.checked);
+
           const { data, error } = await sb.auth.signUp({
             email, password,
             options: { data: {
-              display_name: document.getElementById('a-name').value.trim() || 'RELAY会員',
-              company_name: document.getElementById('a-comp').value.trim() || null,
-              user_category: document.getElementById('a-cat').value,
-              is_minor: document.getElementById('a-minor').checked
+              display_name: document.getElementById('a-name').value.trim() || (isCorp ? '法人担当者' : 'RELAY会員'),
+              company_name: compName,
+              user_category: isCorp ? 'corporation' : 'individual',
+              is_minor: isMinor
             }}
           });
           if (error) throw error;
-          notify(data.session ? '会員登録・ログインが完了しました。' : '確認メールを送信しました。認証後にログインしてください。');
+          notify(data.session ? '会員登録・ログインが完了しました。' : '確認メールを送信しました。メール内のリンクを開いて認証してください。');
         } else {
           const { error } = await sb.auth.signInWithPassword({ email, password });
           if (error) throw error;
@@ -2315,27 +2320,68 @@ function renderSearchSortBar(showPriceSort = false) {
               <h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">マイページ</h1>
               ${st.user ? `<div class="flex gap-2"><button onclick="go('seller')" class="px-3 py-1.5 r-btn-outline text-xs">出品者管理へ</button><button onclick="signOut()" class="px-3 py-1.5 r-btn-outline text-xs">ログアウト</button></div>` : ''}
             </div>
-            ${!st.user ? `
-              <div class="r-card p-6 space-y-4">
+          ${!st.user ? `
+              <div class="r-card p-6 space-y-5">
                 <div class="flex gap-2 border-b border-[#DCE2DE] pb-3 text-xs">
-                  <button onclick="st.authMode='login';renderMain()" class="px-4 py-2 rounded-[4px] ${st.authMode==='login'?'bg-[#101D2B] text-white':'bg-[#F2F4F2]'}">ログイン</button>
-                  <button onclick="st.authMode='signup';renderMain()" class="px-4 py-2 rounded-[4px] ${st.authMode==='signup'?'bg-[#101D2B] text-white':'bg-[#F2F4F2]'}">新規会員登録</button>
+                  <button type="button" onclick="st.authMode='login';renderMain()" class="px-4 py-2 rounded-[4px] font-medium ${st.authMode==='login'?'bg-[#101D2B] text-white':'bg-[#F2F4F2] text-[#55626E]'}">ログイン</button>
+                  <button type="button" onclick="st.authMode='signup';renderMain()" class="px-4 py-2 rounded-[4px] font-medium ${st.authMode==='signup'?'bg-[#101D2B] text-white':'bg-[#F2F4F2] text-[#55626E]'}">新規会員登録（無料）</button>
                 </div>
-                <form onsubmit="handleAuth(event)" class="space-y-3.5 text-sm">
-                  ${st.authMode==='signup'?`
-                    <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">表示名</label><input id="a-name" required class="w-full px-3 py-2.5 r-input"/></div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">区分</label><select id="a-cat" class="w-full px-3 py-2.5 r-input"><option value="individual">個人</option><option value="highschool">高校生</option><option value="college">高専・大学生</option><option value="corporation">法人</option></select></div>
-                      <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">法人名（任意）</label><input id="a-comp" class="w-full px-3 py-2.5 r-input"/></div>
+
+                <form onsubmit="handleAuth(event)" class="space-y-4 text-sm">
+                  ${st.authMode === 'signup' ? `
+                    <div class="space-y-1.5">
+                      <label class="block text-xs font-semibold text-[#101D2B]">登録タイプを選択</label>
+                      <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="st.authRole='individual';renderMain()" class="p-3 border rounded-[5px] text-left transition-colors ${st.authRole!=='corporation'?'border-[#1C8A68] bg-[#EEF5F2]':'border-[#DCE2DE] bg-white hover:bg-[#F6F7F5]'}">
+                          <div class="text-xs font-bold ${st.authRole!=='corporation'?'text-[#1C8A68]':'text-[#101D2B]'}">個人・学生</div>
+                          <div class="text-[11px] text-[#55626E] mt-0.5">アイデア・パーツ出品、記事閲覧</div>
+                        </button>
+                        <button type="button" onclick="st.authRole='corporation';renderMain()" class="p-3 border rounded-[5px] text-left transition-colors ${st.authRole==='corporation'?'border-[#101D2B] bg-[#F2F4F2]':'border-[#DCE2DE] bg-white hover:bg-[#F6F7F5]'}">
+                          <div class="text-xs font-bold text-[#101D2B]">法人・企業</div>
+                          <div class="text-[11px] text-[#55626E] mt-0.5">NDA開示・買収・共同開発オファー</div>
+                        </button>
+                      </div>
                     </div>
-                    <label class="flex items-center gap-2 text-xs"><input id="a-minor" type="checkbox"/><span>18歳未満です</span></label>
-                  `:''}
-                  <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">メールアドレス</label><input id="a-email" type="email" required class="w-full px-3 py-2.5 r-input"/></div>
-                  <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">パスワード（6文字以上）</label><input id="a-pass" type="password" minlength="6" required class="w-full px-3 py-2.5 r-input"/></div>
-                  <button type="submit" ${st.busy?'disabled':''} class="w-full py-3 r-btn-navy text-sm">${st.authMode==='signup'?'登録する':'ログインする'}</button>
+
+                    ${st.authRole === 'corporation' ? `
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[5px]">
+                        <div>
+                          <label class="block text-xs font-semibold text-[#101D2B] mb-1">会社名 <span class="text-[#A63A3A]">*</span></label>
+                          <input id="a-comp" required placeholder="例：株式会社〇〇" class="w-full px-3 py-2.5 r-input bg-white"/>
+                        </div>
+                        <div>
+                          <label class="block text-xs font-semibold text-[#101D2B] mb-1">ご担当者名 <span class="text-[#A63A3A]">*</span></label>
+                          <input id="a-name" required placeholder="例：山田 太郎" class="w-full px-3 py-2.5 r-input bg-white"/>
+                        </div>
+                        <p class="sm:col-span-2 text-[11px] text-[#55626E]">※ご登録後、運営事務局にて法人確認が完了するとアイデアの電磁的NDA開示が可能になります。</p>
+                      </div>
+                    ` : `
+                      <div class="space-y-3 p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[5px]">
+                        <div>
+                          <label class="block text-xs font-semibold text-[#101D2B] mb-1">表示名（ニックネーム可） <span class="text-[#A63A3A]">*</span></label>
+                          <input id="a-name" required placeholder="例：ソウタ / 個人開発者A" class="w-full px-3 py-2.5 r-input bg-white"/>
+                        </div>
+                        <label class="flex items-start gap-2 text-xs cursor-pointer pt-0.5">
+                          <input id="a-minor" type="checkbox" class="mt-0.5"/>
+                          <span><strong>18歳未満です</strong><span class="block text-[11px] text-[#55626E]">※出品時は実名・学校名非公開。企業からオファーが届いた段階で親権者同意を確認します。</span></span>
+                        </label>
+                      </div>
+                    `}
+                  ` : ''}
+
+                  <div>
+                    <label class="block text-xs font-semibold text-[#101D2B] mb-1">${st.authMode==='signup' && st.authRole==='corporation' ? '法人メールアドレス' : 'メールアドレス'}</label>
+                    <input id="a-email" type="email" required placeholder="mail@example.com" class="w-full px-3 py-2.5 r-input"/>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[#101D2B] mb-1">パスワード（6文字以上）</label>
+                    <input id="a-pass" type="password" minlength="6" required placeholder="6文字以上の半角英数字" class="w-full px-3 py-2.5 r-input"/>
+                  </div>
+                  <button type="submit" ${st.busy?'disabled':''} class="w-full py-3 ${st.authMode==='signup'?'r-btn-primary':'r-btn-navy'} text-sm font-semibold disabled:opacity-50">
+                    ${st.busy ? '処理中...' : (st.authMode==='signup' ? (st.authRole==='corporation' ? '法人アカウントを無料登録する →' : '個人・学生アカウントを無料登録する →') : 'ログインする')}
+                  </button>
                 </form>
               </div>
-            ` : `
               <div class="r-card p-5 text-sm space-y-2.5">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                   <span class="font-bold text-base text-[#101D2B]">${esc(st.profile?.display_name || st.user.email)} ${st.profile?.is_founding_member?'<span class="ml-1 px-2 py-0.5 bg-[#1C8A68] text-white f-mono text-[10px] rounded-[2px]">創設パートナー</span>':''}</span>
