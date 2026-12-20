@@ -6,7 +6,7 @@
   <title>RELAY（relay-jp.com）— 終わった事業に、次の可能性を。</title>
   <meta name="description" content="撤退事業の検死レポート・解体パーツの継承と、高校生・大学生・個人の未公開アイデアをPro法人と共創するプラットフォーム RELAY。" />
   <meta property="og:title" content="RELAY — 終わった事業に、次の可能性を。" />
-  <meta property="og:description" content="撤退事業の知見・事業資産の継承と、次世代アイデアの法人共創プラットフォーム（出品無料・電磁的NDA・親権者同意2段階ゲート）。" />
+  <meta property="og:description" content="撤退事業の知見・事業資産の継承と、次世代アイデアの法人共創プラットフォーム（システム開始から半年間は年会費・月額無料／取引手数料は通常適用・電磁的NDA・親権者同意2段階ゲート）。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://relay-jp.com/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -126,11 +126,26 @@
     </div>
   </div>
 
-  <!-- Site Banners -->
+  <!-- Site Policy / Notice Banners -->
+  <div id="free-period-banner" class="hidden bg-[#0E241E] text-white text-xs sm:text-sm border-b border-[#1C8A68]/40">
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-1.5 py-0.5 bg-[#1C8A68] f-mono text-[10px] font-semibold shrink-0 rounded-[2px]">半年無料キャンペーン中</span>
+        <span id="free-period-banner-text" class="leading-snug"></span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0 text-[11px]">
+        <button type="button" onclick="go('news')" class="text-[#6EE0B5] hover:underline">お知らせ詳細 →</button>
+        <button type="button" onclick="go('pricing')" class="text-white/80 hover:text-white hover:underline">料金・手数料ルール →</button>
+      </div>
+    </div>
+  </div>
   <div id="site-banner" class="hidden bg-[#101D2B] text-white text-xs sm:text-sm border-b border-[#101D2B]">
-    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2">
-      <span class="px-1.5 py-0.5 bg-[#1C8A68] f-mono text-[10px] font-semibold shrink-0 rounded-[2px]">NOTICE</span>
-      <span id="site-banner-text" class="leading-snug"></span>
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-1.5 py-0.5 bg-[#1C8A68] f-mono text-[10px] font-semibold shrink-0 rounded-[2px]">NOTICE</span>
+        <span id="site-banner-text" class="leading-snug"></span>
+      </div>
+      <button type="button" onclick="go('news')" class="text-[11px] text-[#E5C896] hover:underline shrink-0">一覧を見る →</button>
     </div>
   </div>
   <div id="maint-banner" class="hidden bg-[#A63A3A] text-white text-xs sm:text-sm">
@@ -159,8 +174,11 @@
         <div class="md:col-span-3 space-y-1.5 text-xs">
           <div class="f-mono text-[10px] text-[#55626E] mb-1.5">SERVICE</div>
           <div class="grid grid-cols-2 md:grid-cols-1 gap-2 text-[#55626E]">
-            <button onclick="go('corporate')" class="text-left font-medium text-[#1C8A68] hover:underline">企業の皆様へ</button>
-            <button onclick="go('partner')" class="text-left font-medium text-[#101D2B] hover:underline">創設パートナー募集</button>
+            <button onclick="go('home')" class="text-left font-medium text-[#101D2B] hover:underline">創業の思い（トップ）</button>
+            <button onclick="go('overview')" class="text-left font-medium text-[#1C8A68] hover:underline">サービス概要・新着</button>
+            <button onclick="go('news')" class="text-left hover:text-[#101D2B]">お知らせ・運営方針</button>
+            <button onclick="go('corporate')" class="text-left hover:text-[#101D2B]">企業の皆様へ</button>
+            <button onclick="go('partner')" class="text-left hover:text-[#101D2B]">創設パートナー募集</button>
             <button onclick="go('reports')" class="text-left hover:text-[#101D2B]">検死レポート</button>
             <button onclick="go('market')" class="text-left hover:text-[#101D2B]">解体パーツ取引所</button>
             <button onclick="go('ideas')" class="text-left hover:text-[#101D2B]">次世代アイデア共創</button>
@@ -180,8 +198,8 @@
         </div>
       </div>
       <div class="pt-4 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-[#55626E] f-mono">
-        <span>© 2026 RELAY Operations Secretariat.</span>
-        <span>解体パーツ最低手数料¥5,000（15%） · 電磁的NDA · 親権者同意2段階ゲート</span>
+        <span>© 2026 RELAY Operations Secretariat · Myst Co., Ltd.</span>
+        <span>システム開始半年間は会費無料（取引手数料は通常適用） · 電磁的NDA · 親権者同意2段階ゲート</span>
       </div>
     </div>
   </footer>
@@ -194,7 +212,7 @@
     <aside id="drawer-body" onclick="event.stopPropagation()" class="w-full sm:w-[540px] h-full bg-white sm:border-l border-[#DCE2DE] flex flex-col justify-between overflow-y-auto"></aside>
   </div>
 
-  <!-- Listing Edit Modal -->
+  <!-- Listing / Announcement Edit Modal -->
   <div id="edit-modal" onclick="closeEditModal()" class="hidden fixed inset-0 z-50 bg-[#101D2B]/55 items-center justify-center p-3.5">
     <div id="edit-modal-body" onclick="event.stopPropagation()" class="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white border border-[#101D2B] rounded-[6px] p-5 sm:p-6"></div>
   </div>
@@ -245,6 +263,8 @@
     const SALES_STATUSES = ['未対応','初回連絡済み','商談中','提案済み','契約成立','失注'];
     const PAGE_TITLES = {
       home: 'RELAY — 終わった事業に、次の可能性を。',
+      overview: 'サービス概要・新着一覧 | RELAY',
+      news: 'お知らせ・運営方針 | RELAY',
       corporate: '企業の皆様へ | RELAY',
       partner: '創設パートナー企業募集（先着100社） | RELAY',
       reports: '検死レポート図書館 | RELAY',
@@ -253,7 +273,7 @@
       deals: '取引専用ルーム | RELAY',
       seller: '出品者ダッシュボード | RELAY',
       submit: '新規出品デスク | RELAY',
-      pricing: '料金プラン・シミュレーター | RELAY',
+      pricing: '料金プラン・半年無料方針 | RELAY',
       mypage: 'マイページ | RELAY',
       admin: '運営管理センター | RELAY'
     };
@@ -263,6 +283,18 @@
     // =========================================================================
     // 2. SAMPLE DATA & LEGAL DOCS
     // =========================================================================
+    const DEFAULT_ANNOUNCEMENTS = [
+      {
+        id: 'default-ann-1',
+        category: '今後の方針',
+        title: '【重要】システム開始から半年間、年会費・月額会費を無料にします（取引手数料は通常適用）',
+        body: 'RELAYではサービス開始から6ヶ月間の固定期間に限り、年会費・月額会費を無料（¥0）といたします。\n\n・無料期間は「ご登録日から半年間」ではなく「本システム開始日から半年間」です。システム開始から半年経過後にご利用を開始される場合は、初月から通常の有料プラン料金が適用されます。\n・無料対象は年会費・月額会費のみです。成約時の取引・仲介手数料（解体パーツ15%・最低¥5,000／アイデア買取15%・最低¥15,000／共同開発¥55,000〜）は無料期間中も通常通り発生いたします。',
+        published_date: '2026-12-20',
+        is_pinned: true,
+        is_published: true
+      }
+    ];
+
     const SEED_REPORTS = [
       { id: 'seed-r1', code: 'AUT-01', cat: '飲食・実店舗', term: '14ヶ月撤退', inv: '¥17,800,000', loss: '-¥16,200,000', views: 3640, partId: 'seed-p2', isSeed: true, isPublished: true,
         title: '自家焙煎カフェ14ヶ月撤退の検死——豆リピート率52%でも資金枯渇した「坪家賃過大と焙煎機稼働率22%」',
@@ -322,10 +354,10 @@
     ];
 
     const LEGAL_DOCS = {
-      terms: { label: '1. 利用規約', html: `<h3 class="f-serif text-base font-bold text-[#101D2B]">RELAY 利用規約（全10条）</h3><p><strong>第1条（目的）</strong> 事業資産継承および次世代アイデア共創のマッチング・仲介の場を提供します。</p><p><strong>第2条（法人審査・未成年保護）</strong> Pro法人登録には実名審査を実施し、18歳未満出品には親権者同意2段階ゲートを適用します。</p><p><strong>第3条（料金プラン・創設枠条件）</strong> Free（¥0）／Standard（月額¥2,980：PL閲覧＋10万円以下パーツ購入）／Pro（定価¥14,800・創設先着100社¥9,800：全パーツ購入＋アイデアNDA開示・オファー）／Enterprise（月額¥49,800〜）。創設枠（¥9,800）は先着100社限定（サーバー側排他制御）で契約継続中ずっと適用され、100社到達後の新規契約および解約後の再契約は通常価格¥14,800となります。正式公開前の先行登録では自動課金されず、本契約同意後に課金が開始されます。</p><p><strong>第4条（15%還元プール）</strong> 月額会費純売上の15%を検死レポート執筆者へ有効精読シェアに応じ按分還元します。</p><p><strong>第5条（解体パーツ売買・7日間検収）</strong> 最低出品価格¥30,000。受領後7暦日以内の重大欠陥のみ返金対象。仲介手数料は成約額の<strong>15%（最低手数料¥5,000・税込）</strong>とし、精算時に控除します。決済・資金分配はStripe Connect等の適法な決済基盤を利用し、法令遵守のもと運用します。</p><p><strong>第6条（アイデア成約手数料・企業負担）</strong> 買取時は買取額の15%（最低¥15,000）を企業負担（出品者は100%受領）。共同開発契約時は¥55,000（予算100万円以上は¥110,000）を企業負担。</p><p><strong>第7条（精算）</strong> 確定残高¥3,000以上で翌月末精算（最長保有6ヶ月未満ルール準拠）。</p><p><strong>第8条（直接取引・中抜き禁止）</strong> 本サービス経由で知り得た当事者間で当事務局の仲介を故意に回避する直接取引を禁じます。悪質な違反が確認された場合、法令の範囲内で本来手数料相当額および損害賠償を請求する場合があります。</p><p><strong>第9〜10条（免責・管轄）</strong> 賠償上限は過去3ヶ月の支払額。準拠法は日本法、管轄は東京地方裁判所。</p>` },
+      terms: { label: '1. 利用規約', html: `<h3 class="f-serif text-base font-bold text-[#101D2B]">RELAY 利用規約（全10条）</h3><p><strong>第1条（目的）</strong> 事業資産継承および次世代アイデア共創のマッチング・仲介の場を提供します。</p><p><strong>第2条（法人審査・未成年保護）</strong> Pro法人登録には実名審査を実施し、18歳未満出品には親権者同意2段階ゲートを適用します。</p><p><strong>第3条（料金プラン・システム開始半年無料ルール・創設枠条件）</strong> 本システム開始日から6ヶ月間の固定期間に限り、年会費・月額会費を無料（¥0）とします。当該固定無料期間は各会員の登録日から起算されるものではなく、システム開始日から半年経過後に登録・利用を開始する場合は初月から通常の有料プラン料金（Free ¥0／Standard 月額¥2,980／Pro 定価¥14,800・創設先着100社¥9,800／Enterprise 月額¥49,800〜）が適用されます。なお、<strong>無料期間中であっても第5条・第6条に定める成約時の取引・仲介手数料は通常通り発生します。</strong>創設枠（¥9,800）は先着100社限定（サーバー側排他制御）で契約継続中ずっと適用され、100社到達後の新規契約および解約後の再契約は通常価格¥14,800となります。</p><p><strong>第4条（15%還元プール）</strong> 有料期間における月額・年会費純売上の15%を検死レポート執筆者へ有効精読シェアに応じ按分還元します。</p><p><strong>第5条（解体パーツ売買・7日間検収）</strong> 最低出品価格¥30,000。受領後7暦日以内の重大欠陥のみ返金対象。仲介手数料は成約額の<strong>15%（最低手数料¥5,000・税込）</strong>とし、会費無料期間中も精算時に控除します。決済・資金分配はStripe Connect等の適法な決済基盤を利用し、法令遵守のもと運用します。</p><p><strong>第6条（アイデア成約手数料・企業負担）</strong> 会費無料期間中を含め、買取時は買取額の15%（最低¥15,000）を企業負担（出品者は100%受領）。共同開発契約時は¥55,000（予算100万円以上は¥110,000）を企業負担。</p><p><strong>第7条（精算）</strong> 確定残高¥3,000以上で翌月末精算（最長保有6ヶ月未満ルール準拠）。</p><p><strong>第8条（直接取引・中抜き禁止）</strong> 本サービス経由で知り得た当事者間で当事務局の仲介を故意に回避する直接取引を禁じます。悪質な違反が確認された場合、法令の範囲内で本来手数料相当額および損害賠償を請求する場合があります。</p><p><strong>第9〜10条（免責・管轄）</strong> 賠償上限は過去3ヶ月の支払額。準拠法は日本法、管轄は東京地方裁判所。</p>` },
       nda: { label: '2. 電磁的NDA', html: `<h3 class="f-serif text-base font-bold text-[#101D2B]">電磁的秘密保持特約（NDA・全4条）</h3><p><strong>第1条（成立・足跡通知）</strong> 同意ボタン押下時点で法的拘束力のあるNDAが成立し、法人名・日時が出品者へ即時通知されます。</p><p><strong>第2条（対象）</strong> NDAゲート通過後に開示される核心設計・コード・収益ロジック全般。</p><p><strong>第3条（禁止事項）</strong> オファー検討以外の目的外使用、自社無断開発、無断出願、第三者開示を固く禁じます。</p><p><strong>第4条（有効期間3年・ログ開示）</strong> 初回開示日から3年間存続。違反時は強制退会および法的措置用の監査ログ一式を開示します。</p>` },
       minor: { label: '3. 18歳未満ルール', html: `<h3 class="f-serif text-base font-bold text-[#101D2B]">18歳未満・親権者同意ルール（2段階ゲート）</h3><p><strong>第1段階（出品時）：</strong> 本人登録のみで無料出品可。本名・学校名・住所は完全非公開。</p><p><strong>第2段階（オファー到着時）：</strong> 交渉・チャット開放前に事務局が所定の「親権者同意書」および親権者本人への意思確認を実施。確認完了まで連絡先は非開示。</p><pre class="p-3 bg-[#F6F7F5] border border-[#DCE2DE] f-mono text-[11px] whitespace-pre-wrap rounded-[4px]">親権者同意書（RELAY運営事務局 御中）\n未成年出品者氏名・生年月日・対象アイデアIDに対し、法人会員との条件交渉・契約締結・報酬受領に同意いたします。\n同意日：2026年 月 日 / 親権者署名・続柄・連絡先：</pre>` },
-      tokushoho: { label: '4. 特商法表記', html: `<h3 class="f-serif text-base font-bold text-[#101D2B]">特定商取引法に基づく表記</h3><table class="w-full border border-[#DCE2DE] text-xs"><tbody class="divide-y divide-[#DCE2DE]"><tr><th class="p-2.5 bg-[#F2F4F2] w-36 text-left">事業者名 / 責任者</th><td class="p-2.5">RELAY運営事務局 / 稲垣聡太</td></tr><tr><th class="p-2.5 bg-[#F2F4F2] text-left">所在地 / 電話番号</th><td class="p-2.5">請求があったら遅滞なく開示します</td></tr><tr><th class="p-2.5 bg-[#F2F4F2] text-left">メール</th><td class="p-2.5 f-mono">sota.inagaki@mystj.co.jp</td></tr><tr><th class="p-2.5 bg-[#F2F4F2] text-left">料金・手数料</th><td class="p-2.5">月額プラン（Free ¥0 / Std ¥2,980 / Pro定価¥14,800・創設¥9,800 / Ent ¥49,800〜）・解体パーツ仲介15%（最低¥5,000）・アイデア成約手数料（企業負担）</td></tr><tr><th class="p-2.5 bg-[#F2F4F2] text-left">返金・検収</th><td class="p-2.5">月額課金の日割返金不可（先行登録段階での自動課金なし）。解体パーツは受領後7暦日以内の重大欠陥のみ返金対象。</td></tr></tbody></table>` },
+      tokushoho: { label: '4. 特商法表記', html: `<h3 class="f-serif text-base font-bold text-[#101D2B]">特定商取引法に基づく表記</h3><table class="w-full border border-[#DCE2DE] text-xs"><tbody class="divide-y divide-[#DCE2DE]"><tr><th class="p-2.5 bg-[#F2F4F2] w-36 text-left">事業者名 / 責任者</th><td class="p-2.5">マイスト株式会社（RELAY運営事務局） / 稲垣聡太</td></tr><tr><th class="p-2.5 bg-[#F2F4F2] text-left">所在地 / 電話番号</th><td class="p-2.5">請求があったら遅滞なく開示します</td></tr><tr><th class="p-2.5 bg-[#F2F4F2] text-left">メール</th><td class="p-2.5 f-mono">sota.inagaki@mystj.co.jp</td></tr><tr><th class="p-2.5 bg-[#F2F4F2] text-left">料金・手数料</th><td class="p-2.5">システム開始から半年間は年会費・月額会費無料（半年経過後は Free ¥0 / Std ¥2,980 / Pro定価¥14,800・創設¥9,800 / Ent ¥49,800〜）。※無料期間中も解体パーツ仲介手数料15%（最低¥5,000）およびアイデア成約手数料（企業負担）は通常適用されます。</td></tr><tr><th class="p-2.5 bg-[#F2F4F2] text-left">返金・検収</th><td class="p-2.5">会費課金開始後の日割返金不可。解体パーツは受領後7暦日以内の重大欠陥のみ返金対象。</td></tr></tbody></table>` },
       privacy: { label: '5. プライバシー', html: `<h3 class="f-serif text-base font-bold text-[#101D2B]">プライバシーポリシー</h3><p>会員情報・法人審査情報・問い合わせ情報・18歳未満の親権者同意書・NDA閲覧足跡ログを適法に管理します。18歳未満の本名・学校名・連絡先は親権者同意完了まで第三者へ一切開示しません。窓口：sota.inagaki@mystj.co.jp</p>` }
     };
 
@@ -336,20 +368,30 @@
       sec: 'home', rId: null, mCat: 'すべて', iFilter: 'すべて',
       searchQ: '', sortBy: 'new',
       submitType: 'idea', submitPricePreview: 80000,
-      authMode: 'login', adminTab: 'dashboard', adminSearch: '', crmFilter: 'all',
+      authMode: 'login', authRole: 'individual', adminTab: 'dashboard', adminSearch: '', crmFilter: 'all',
       activeDealId: null, mobileDealView: 'list',
-      drawerType: null, drawerId: null, editTarget: null, pendingNdaId: null, legalKey: 'terms',
+      drawerType: null, drawerId: null, editTarget: null, editAnnouncementTarget: null, pendingNdaId: null, legalKey: 'terms',
       user: null, profile: null, dbConnected: false,
       reports: [...SEED_REPORTS], assets: [...SEED_PARTS], ideas: [...SEED_IDEAS],
+      announcements: [...DEFAULT_ANNOUNCEMENTS], adminAnnouncements: [],
       offers: [], sentOffersMap: {}, footprints: [],
       unlockedSecrets: {}, localUnlockedNda: {},
       likeCounts: {}, myLikes: {}, questionsMap: {}, dealMessagesMap: {},
       reviewsByUser: {}, reviewsByOffer: {}, selectedRating: 5,
-      siteSettings: { banner_enabled: false, banner_text: '', maintenance_mode: false, pro_remaining_slots: 63, show_samples: true },
+      siteSettings: {
+        banner_enabled: false,
+        banner_text: '',
+        maintenance_mode: false,
+        pro_remaining_slots: 63,
+        show_samples: true,
+        launch_date: '2026-12-20',
+        free_until_date: '2027-06-20'
+      },
       adminProfiles: [], adminInquiries: [], adminQuestions: [], adminReviews: [], adminFootprints: [], adminLogs: [],
       simPrice: 280000, busy: false
     };
-// =========================================================================
+
+    // =========================================================================
     // 4-B. MEDIA & PDF UPLOAD HELPERS (Supabase Storage)
     // =========================================================================
     async function compressImageIfNeeded(file, maxWidth = 1280, quality = 0.82) {
@@ -397,7 +439,6 @@
         const { data } = sb.storage.from(bucket).getPublicUrl(path);
         return data?.publicUrl || null;
       }
-      // relay-private はパスだけ返す
       return path;
     }
 
@@ -446,13 +487,23 @@
           ${pdf ? `<a href="${esc(pdf)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 r-btn-outline text-xs">公開資料PDFを開く ↗</a>` : ''}
         </div>`;
     }
+
     // =========================================================================
-    // 4. HELPERS
+    // 4. HELPERS & SYSTEM LAUNCH 6-MONTH FREE PERIOD LOGIC
     // =========================================================================
     const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const isAdmin = () => Boolean(st.user && String(st.user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    const todayIso = () => new Date().toISOString().slice(0, 10);
+
+    function isSystemFreePeriod() {
+      const until = (st.siteSettings?.free_until_date || '').trim();
+      if (!until) return false;
+      return todayIso() <= until;
+    }
+
     const tier = () => (st.profile?.plan === 'pro' || st.profile?.plan === 'enterprise') ? 'pro' : (st.profile?.plan === 'standard' ? 'standard' : 'free');
-    const isProVerified = () => Boolean((st.profile?.plan === 'pro' || st.profile?.plan === 'enterprise') && st.profile?.is_verified_corp);
+    const isProVerified = () => Boolean(st.profile?.is_verified_corp && (isSystemFreePeriod() || st.profile?.plan === 'pro' || st.profile?.plan === 'enterprise'));
+
     const calcPartFee = p => Math.max(PART_MIN_FEE, Math.round(Number(p || 0) * 0.15));
     const calcIdeaFee = p => Math.max(IDEA_MIN_FEE, Math.round(Number(p || 0) * 0.15));
     const lkKey = (t, id) => `${t}:${id}`;
@@ -460,7 +511,6 @@
     const likeCnt = (t, id, seedOff = 0) => (st.likeCounts[lkKey(t, id)] || 0) + seedOff;
     const hasContactLeak = txt => /(@|line|ライン|0\d0-?\d{4}-?\d{4}|http|gmail|yahoo)/i.test(String(txt || ''));
     const sampleBadge = item => item?.isSeed ? `<span class="px-1.5 py-0.5 r-badge-sample f-mono text-[9px] font-medium">SAMPLE</span>` : '';
-    const todayIso = () => new Date().toISOString().slice(0, 10);
     const normCrmStatus = s => (s === '未接触' ? '未対応' : s === '初回連絡' ? '初回連絡済み' : s === '返信あり' ? '商談中' : s === '契約検討' ? '提案済み' : (s || '未対応'));
     const isOverdueLead = i => Boolean(i.next_followup_date && i.next_followup_date < todayIso() && !['契約成立','失注'].includes(normCrmStatus(i.sales_status)));
 
@@ -533,9 +583,9 @@
     }
 
     // =========================================================================
-    // 5. DATA LOADING & HASH ROUTING (#corporate, #partner, #deals/ID, #reports/ID)
+    // 5. DATA LOADING & HASH ROUTING
     // =========================================================================
-    const VALID_SECS = ['home','corporate','partner','reports','market','ideas','deals','seller','submit','pricing','mypage','admin'];
+    const VALID_SECS = ['home','overview','news','corporate','partner','reports','market','ideas','deals','seller','submit','pricing','mypage','admin'];
 
     function syncFromHash() {
       const raw = (location.hash || '').replace(/^#/, '');
@@ -598,16 +648,23 @@
     async function loadPublicData() {
       if (!sb) return;
       try {
-        const [rRes, aRes, iRes, lRes, revRes, setRes] = await Promise.all([
+        const [rRes, aRes, iRes, lRes, revRes, setRes, annRes] = await Promise.all([
           sb.from('reports').select('*').order('created_at', { ascending: false }),
           sb.from('assets').select('*').order('created_at', { ascending: false }),
           sb.from('ideas').select('*').order('created_at', { ascending: false }),
           sb.from('likes').select('id,target_type,target_id,user_id'),
           sb.from('user_reviews').select('*').order('created_at', { ascending: false }).limit(200),
-          sb.from('site_settings').select('*').eq('id', 'default').maybeSingle()
+          sb.from('site_settings').select('*').eq('id', 'default').maybeSingle(),
+          sb.from('announcements').select('*').eq('is_published', true).order('is_pinned', { ascending: false }).order('published_date', { ascending: false }).order('created_at', { ascending: false }).limit(30)
         ]);
 
         if (setRes?.data) st.siteSettings = { ...st.siteSettings, ...setRes.data };
+        if (!annRes?.error && Array.isArray(annRes?.data) && annRes.data.length) {
+          st.announcements = annRes.data;
+        } else if (!annRes?.error && Array.isArray(annRes?.data) && annRes.data.length === 0) {
+          st.announcements = [];
+        }
+
         st.dbConnected = !(rRes.error || aRes.error || iRes.error);
 
         if (st.dbConnected) {
@@ -656,20 +713,21 @@
           st.reviewsByUser = byU; st.reviewsByOffer = byO;
         }
         document.getElementById('db-status-text').textContent = st.dbConnected
-          ? `SUPABASE LIVE · 検死${(rRes.data||[]).length} / パーツ${(aRes.data||[]).length} / アイデア${(iRes.data||[]).length}`
+          ? `SUPABASE LIVE · 検死${(rRes.data||[]).length} / パーツ${(aRes.data||[]).length} / アイデア${(iRes.data||[]).length} / お知らせ${st.announcements.length}`
           : 'オフライン / サンプル表示中';
       } catch (_) {}
     }
 
     async function loadAdminData() {
       if (!sb || !isAdmin()) return;
-      const [pRes, inqRes, qRes, rvRes, fpRes, lgRes] = await Promise.all([
+      const [pRes, inqRes, qRes, rvRes, fpRes, lgRes, annRes] = await Promise.all([
         sb.from('profiles').select('*').order('created_at', { ascending: false }).limit(200),
         sb.from('corporate_inquiries').select('*').order('created_at', { ascending: false }).limit(200),
         sb.from('listing_questions').select('*').order('created_at', { ascending: false }).limit(100),
         sb.from('user_reviews').select('*').order('created_at', { ascending: false }).limit(100),
         sb.from('nda_footprints').select('*').order('agreed_at', { ascending: false }).limit(100),
-        sb.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(50)
+        sb.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(50),
+        sb.from('announcements').select('*').order('is_pinned', { ascending: false }).order('published_date', { ascending: false }).order('created_at', { ascending: false }).limit(100)
       ]);
       if (!pRes.error) st.adminProfiles = pRes.data || [];
       if (!inqRes.error) st.adminInquiries = inqRes.data || [];
@@ -677,6 +735,7 @@
       if (!rvRes.error) st.adminReviews = rvRes.data || [];
       if (!fpRes.error) st.adminFootprints = fpRes.data || [];
       if (!lgRes.error) st.adminLogs = lgRes.data || [];
+      if (!annRes.error) st.adminAnnouncements = annRes.data || [];
     }
 
     async function loadQuestions(t, id) {
@@ -802,7 +861,7 @@
     }
 
     // =========================================================================
-    // 7. USER & ADMIN CORE ACTIONS
+    // 7. USER, ANNOUNCEMENT & ADMIN CORE ACTIONS
     // =========================================================================
     async function handleAuth(e) {
       e.preventDefault();
@@ -812,17 +871,22 @@
       st.busy = true; renderMain();
       try {
         if (st.authMode === 'signup') {
+          const isCorp = st.authRole === 'corporation';
+          const compName = isCorp ? (document.getElementById('a-comp')?.value.trim() || '') : null;
+          if (isCorp && !compName) throw new Error('法人登録の場合は会社名を入力してください。');
+          const isMinor = !isCorp && Boolean(document.getElementById('a-minor')?.checked);
+
           const { data, error } = await sb.auth.signUp({
             email, password,
             options: { data: {
-              display_name: document.getElementById('a-name').value.trim() || 'RELAY会員',
-              company_name: document.getElementById('a-comp').value.trim() || null,
-              user_category: document.getElementById('a-cat').value,
-              is_minor: document.getElementById('a-minor').checked
+              display_name: document.getElementById('a-name').value.trim() || (isCorp ? '法人担当者' : 'RELAY会員'),
+              company_name: compName,
+              user_category: isCorp ? 'corporation' : 'individual',
+              is_minor: isMinor
             }}
           });
           if (error) throw error;
-          notify(data.session ? '会員登録・ログインが完了しました。' : '確認メールを送信しました。認証後にログインしてください。');
+          notify(data.session ? '会員登録・ログインが完了しました。' : '確認メールを送信しました。メール内のリンクを開いて認証してください。');
         } else {
           const { error } = await sb.auth.signInWithPassword({ email, password });
           if (error) throw error;
@@ -853,7 +917,7 @@
 
     async function postQuestion(e, t, id, sellerId) {
       e.preventDefault();
-      const src = t === 'idea' ? st.ideas : st.assets;
+      const src = t === 'idea' ? st.ideas : (t === 'report' ? st.reports : st.assets);
       const targetItem = src.find(x => String(x.id) === String(id));
       if (targetItem?.isSeed) { notify('サンプル案件には公開質問を投稿できません。'); return; }
       if (st.busy || !st.user || !sb) return;
@@ -878,12 +942,11 @@
       if (!st.user || !sb) { notify('出品にはログインが必要です。'); go('mypage'); return; }
       if (st.profile?.is_suspended) { notify('アカウントが制限されているため出品できません。'); return; }
 
-     st.busy = true;
+      st.busy = true;
       const submitBtn = e.target?.querySelector('button[type="submit"]');
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'アップロード・保存中...'; } 
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'アップロード・保存中...'; }
       try {
         const uid = st.user.id;
-        // 公開画像（最大3枚）と公開PDF、非公開PDFのアップロード
         const imgFiles = Array.from(document.getElementById('s-pub-imgs')?.files || []).slice(0, 3);
         const pubPdfFile = document.getElementById('s-pub-pdf')?.files?.[0] || null;
         const privPdfFile = document.getElementById('s-priv-pdf')?.files?.[0] || null;
@@ -899,7 +962,7 @@
           const isMinor = document.getElementById('s-i-minor').checked;
           const budget = document.getElementById('s-i-budget').value.trim() || '条件協議';
           const { data: c, error } = await sb.from('ideas').insert({
-        media_urls: mediaUrls, public_pdf_url: publicPdfUrl,
+            media_urls: mediaUrls, public_pdf_url: publicPdfUrl,
             author_id: uid, author_attribute: document.getElementById('s-i-attr').value,
             is_minor_project: isMinor, title: document.getElementById('s-i-title').value.trim(),
             category: document.getElementById('s-i-attr').value, public_pitch: document.getElementById('s-i-pitch').value.trim(),
@@ -907,7 +970,7 @@
           }).select().single();
           if (error) throw error;
           await sb.from('idea_secrets').insert({
-        private_pdf_path: privatePdfPath,
+            private_pdf_path: privatePdfPath,
             idea_id: c.id, core_architecture: document.getElementById('s-i-core').value.trim(),
             monetization_logic: budget, prototype_note: isMinor ? '18歳未満・親権者同意ゲート' : '標準'
           });
@@ -951,6 +1014,7 @@
       const item = src.find(x => String(x.id) === String(id));
       if (!item || item.isSeed) { notify('サンプルデータは編集できません。'); return; }
       st.editTarget = { kind, item };
+      st.editAnnouncementTarget = null;
       document.getElementById('edit-modal-body').innerHTML = `
         <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#DCE2DE]"><h3 class="f-serif text-base font-bold text-[#101D2B]">出品内容の編集</h3><button onclick="closeEditModal()" class="w-8 h-8 r-btn-outline text-xs">✕</button></div>
         <form onsubmit="saveEditListing(event)" class="space-y-3 text-sm">
@@ -979,7 +1043,12 @@
         </form>`;
       document.getElementById('edit-modal').classList.replace('hidden', 'flex');
     }
-    function closeEditModal() { st.editTarget = null; document.getElementById('edit-modal').classList.replace('flex', 'hidden'); }
+
+    function closeEditModal() {
+      st.editTarget = null;
+      st.editAnnouncementTarget = null;
+      document.getElementById('edit-modal').classList.replace('flex', 'hidden');
+    }
 
     async function saveEditListing(e) {
       e.preventDefault();
@@ -1011,6 +1080,87 @@
       if (error) { notify('削除エラー: ' + error.message); return; }
       if (isAdmin()) await logAdmin(`出品削除 (${tbl})`, title);
       await loadPublicData(); notify('出品を削除しました。'); renderMain();
+    }
+
+    async function adminCreateAnnouncement(e) {
+      e.preventDefault();
+      if (!sb || !isAdmin()) return;
+      const f = e.target;
+      const row = {
+        category: f.category.value.trim() || 'お知らせ',
+        title: f.title.value.trim(),
+        body: f.body.value.trim(),
+        published_date: f.published_date.value || todayIso(),
+        is_pinned: f.is_pinned.checked,
+        is_published: f.is_published.checked
+      };
+      const { error } = await sb.from('announcements').insert(row);
+      if (error) { notify('お知らせ投稿エラー: ' + error.message); return; }
+      await logAdmin('お知らせ新規配信', row.title);
+      f.reset();
+      await Promise.all([loadPublicData(), loadAdminData()]);
+      notify('お知らせを公開・保存しました！');
+      renderAll();
+    }
+
+    function openEditAnnouncementModal(id) {
+      const a = st.adminAnnouncements.find(x => String(x.id) === String(id));
+      if (!a) return;
+      st.editAnnouncementTarget = a;
+      st.editTarget = null;
+      document.getElementById('edit-modal-body').innerHTML = `
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#DCE2DE]">
+          <h3 class="f-serif text-base font-bold text-[#101D2B]">お知らせの編集</h3>
+          <button onclick="closeEditModal()" class="w-8 h-8 r-btn-outline text-xs">✕</button>
+        </div>
+        <form onsubmit="saveEditAnnouncement(event)" class="space-y-3 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-medium mb-1">カテゴリ</label><input id="ed-ann-cat" required value="${esc(a.category)}" class="w-full px-3 py-2 r-input"/></div>
+            <div><label class="block text-xs font-medium mb-1">公開日</label><input id="ed-ann-date" type="date" required value="${esc(a.published_date)}" class="w-full px-3 py-2 r-input f-mono"/></div>
+          </div>
+          <div><label class="block text-xs font-medium mb-1">タイトル</label><input id="ed-ann-title" required value="${esc(a.title)}" class="w-full px-3 py-2 r-input"/></div>
+          <div><label class="block text-xs font-medium mb-1">本文</label><textarea id="ed-ann-body" rows="5" required class="w-full px-3 py-2 r-input">${esc(a.body)}</textarea></div>
+          <div class="flex flex-wrap gap-4 text-xs pt-1">
+            <label class="flex items-center gap-1.5"><input id="ed-ann-pin" type="checkbox" ${a.is_pinned?'checked':''}/><span>上部にピン留めする</span></label>
+            <label class="flex items-center gap-1.5"><input id="ed-ann-pub" type="checkbox" ${a.is_published?'checked':''}/><span>公開する</span></label>
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-[#DCE2DE]">
+            <button type="button" onclick="closeEditModal()" class="px-4 py-2 r-btn-outline text-xs">キャンセル</button>
+            <button type="submit" class="px-5 py-2 r-btn-primary text-xs">変更を保存する</button>
+          </div>
+        </form>`;
+      document.getElementById('edit-modal').classList.replace('hidden', 'flex');
+    }
+
+    async function saveEditAnnouncement(e) {
+      e.preventDefault();
+      if (!sb || !isAdmin() || !st.editAnnouncementTarget) return;
+      const id = st.editAnnouncementTarget.id;
+      const patch = {
+        category: document.getElementById('ed-ann-cat').value.trim(),
+        published_date: document.getElementById('ed-ann-date').value,
+        title: document.getElementById('ed-ann-title').value.trim(),
+        body: document.getElementById('ed-ann-body').value.trim(),
+        is_pinned: document.getElementById('ed-ann-pin').checked,
+        is_published: document.getElementById('ed-ann-pub').checked
+      };
+      const { error } = await sb.from('announcements').update(patch).eq('id', id);
+      if (error) { notify('更新エラー: ' + error.message); return; }
+      await logAdmin('お知らせ編集', patch.title);
+      closeEditModal();
+      await Promise.all([loadPublicData(), loadAdminData()]);
+      notify('お知らせを更新しました。');
+      renderAll();
+    }
+
+    async function adminToggleAnnouncement(id, field, val) {
+      if (!sb || !isAdmin()) return;
+      const { error } = await sb.from('announcements').update({ [field]: val }).eq('id', id);
+      if (error) { notify('更新エラー: ' + error.message); return; }
+      await logAdmin(`お知らせ状態変更 (${field}=${val})`, id);
+      await Promise.all([loadPublicData(), loadAdminData()]);
+      notify('お知らせの設定を更新しました。');
+      renderAll();
     }
 
     async function sendOffer(tType, tId, sellerId, scheme, amt, isMinor) {
@@ -1103,12 +1253,14 @@
         maintenance_mode: document.getElementById('set-maint').checked,
         show_samples: document.getElementById('set-samples').checked,
         pro_remaining_slots: parseInt(document.getElementById('set-slots').value, 10) || 0,
+        launch_date: document.getElementById('set-launch-date').value || '2026-12-20',
+        free_until_date: document.getElementById('set-free-until').value || '2027-06-20',
         updated_at: new Date().toISOString()
       };
       const { error } = await sb.from('site_settings').update(patch).eq('id', 'default');
       if (error) { notify('設定保存エラー: ' + error.message); return; }
       st.siteSettings = { ...st.siteSettings, ...patch };
-      await logAdmin('サイト設定更新', `残枠:${patch.pro_remaining_slots} / サンプル:${patch.show_samples} / メンテ:${patch.maintenance_mode}`);
+      await logAdmin('サイト設定更新', `開始:${patch.launch_date} / 無料期限:${patch.free_until_date} / 残枠:${patch.pro_remaining_slots}`);
       await loadAdminData(); notify('サイト設定を保存・即時反映しました。'); renderAll();
     }
 
@@ -1149,6 +1301,16 @@
 
     function renderAll() {
       document.title = PAGE_TITLES[st.sec] || PAGE_TITLES.home;
+
+      const fpBanner = document.getElementById('free-period-banner');
+      if (isSystemFreePeriod()) {
+        document.getElementById('free-period-banner-text').textContent =
+          `システム開始（${st.siteSettings.launch_date}）から半年間（${st.siteSettings.free_until_date}まで）は年会費・月額会費が無料です（※取引成立時の手数料は通常通り適用／半年経過後の開始は初月から有料）。`;
+        fpBanner.classList.remove('hidden');
+      } else {
+        fpBanner.classList.add('hidden');
+      }
+
       const sbEl = document.getElementById('site-banner');
       if (st.siteSettings.banner_enabled && st.siteSettings.banner_text) {
         document.getElementById('site-banner-text').textContent = st.siteSettings.banner_text;
@@ -1157,6 +1319,8 @@
       document.getElementById('maint-banner').classList.toggle('hidden', !st.siteSettings.maintenance_mode);
 
       const navItems = [
+        { id: 'overview', label: 'サービス概要' },
+        { id: 'news', label: 'お知らせ', cnt: st.announcements.length },
         { id: 'reports', label: '検死レポート' },
         { id: 'market', label: '解体パーツ' },
         { id: 'ideas', label: '次世代アイデア' },
@@ -1166,13 +1330,15 @@
         { id: 'pricing', label: '料金プラン' }
       ];
       document.getElementById('top-nav').innerHTML = navItems.map(n => `
-        <button onclick="go('${n.id}')" class="px-2.5 py-1.5 rounded-[4px] transition-colors flex items-center gap-1 whitespace-nowrap ${st.sec === n.id ? 'bg-[#E5EAE7] text-[#101D2B] font-semibold' : 'text-[#55626E] hover:text-[#101D2B]'}">
+        <button onclick="go('${n.id}')" class="px-2 py-1.5 rounded-[4px] transition-colors flex items-center gap-1 whitespace-nowrap ${st.sec === n.id ? 'bg-[#E5EAE7] text-[#101D2B] font-semibold' : 'text-[#55626E] hover:text-[#101D2B]'}">
           <span>${n.label}</span>
           ${n.cnt ? `<span class="px-1 bg-[#1C8A68] text-white f-mono text-[9px] rounded-[2px]">${n.cnt}</span>` : ''}
         </button>`).join('');
 
       document.getElementById('mob-drawer-links').innerHTML = [
-        { id: 'home', label: 'ホーム' },
+        { id: 'home', label: '創業の思い・マイスト（1枚目）' },
+        { id: 'overview', label: 'サービス概要・新着（2枚目）', hi: true },
+        { id: 'news', label: `お知らせ・運営方針 (${st.announcements.length})` },
         { id: 'corporate', label: '企業の皆様へ（法人導入）', hi: true },
         { id: 'partner', label: '創設パートナー募集（先着100社）', hi: true },
         { id: 'reports', label: '検死レポート' },
@@ -1181,7 +1347,7 @@
         { id: 'deals', label: `取引専用ルーム (${st.offers.length})` },
         { id: 'seller', label: '出品者ダッシュボード' },
         { id: 'submit', label: '＋ 新しく出品する（無料）' },
-        { id: 'pricing', label: '料金プラン・シミュレーター' },
+        { id: 'pricing', label: '料金プラン・半年無料ルール' },
         { id: 'mypage', label: 'マイページ' },
         ...(isAdmin() ? [{ id: 'admin', label: '運営管理センター（ADMIN）', hi: true }] : [])
       ].map(n => `<button onclick="go('${n.id}')" class="w-full text-left px-3 py-2.5 rounded-[4px] ${st.sec===n.id?'bg-[#101D2B] text-white font-semibold':(n.hi?'bg-[#F2F4F2] text-[#1C8A68] font-semibold':'hover:bg-[#F6F7F5]')}">${n.label}</button>`).join('');
@@ -1193,10 +1359,10 @@
       if (st.user && st.offers.length) { bd.textContent = st.offers.length; bd.classList.remove('hidden'); } else bd.classList.add('hidden');
 
       const mTabs = [
-        { id: 'home', label: 'ホーム', d: 'M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z' },
+        { id: 'home', label: '思い', d: 'M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z' },
+        { id: 'overview', label: '概要', d: 'M4 6h16M4 12h16M4 18h16' },
         { id: 'ideas', label: '探す', d: 'M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z' },
         { id: 'deals', label: '取引', d: 'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z', cnt: st.offers.length },
-        { id: 'submit', label: '出品', d: 'M12 5v14M5 12h14' },
         { id: 'mypage', label: 'マイページ', d: 'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 7a4 4 0 100-8 4 4 0 000 8' }
       ];
       document.getElementById('mob-nav').innerHTML = mTabs.map(t => `
@@ -1212,6 +1378,52 @@
     // =========================================================================
     // 9. SHARED UI BLOCKS
     // =========================================================================
+    function renderAnnouncementsDigest(maxCount = 3) {
+      const list = st.announcements.slice(0, maxCount);
+      const freeNow = isSystemFreePeriod();
+      return `
+        <section class="r-card p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE2DE] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 bg-[#0E241E] text-white f-mono text-[10px] font-semibold rounded-[2px]">NEWS &amp; POLICY</span>
+              <h2 class="f-serif text-base sm:text-lg font-bold text-[#101D2B]">お知らせ・今後の方針</h2>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              ${isAdmin() ? `<button type="button" onclick="go('admin',{adminTab:'news'})" class="px-2.5 py-1 border border-[#1C8A68] text-[#1C8A68] rounded-[4px] font-semibold">＋ 管理画面から配信</button>` : ''}
+              <button type="button" onclick="go('news')" class="text-[#1C8A68] font-medium hover:underline">すべて見る →</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-[6px] ${freeNow ? 'bg-[#EEF5F2] border border-[#CFE0D8]' : 'bg-[#F6F7F5] border border-[#DCE2DE]'} space-y-1.5 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 ${freeNow ? 'bg-[#1C8A68] text-white' : 'bg-[#55626E] text-white'} f-mono text-[10px] font-semibold rounded-[2px]">
+                ${freeNow ? `会費無料期間中（${esc(st.siteSettings.launch_date)} 〜 ${esc(st.siteSettings.free_until_date)}）` : `会費無料期間終了（${esc(st.siteSettings.free_until_date)} 終了・通常有料期間）`}
+              </span>
+              <strong class="text-[#101D2B]">${freeNow ? 'システム開始から半年間、年会費・月額会費は ¥0 です' : '現在は通常の有料プラン料金が適用されます'}</strong>
+            </div>
+            <p class="text-xs text-[#33403C] leading-relaxed">
+              ※無料期間は「登録から半年」ではなく<strong>「本システム開始日から半年間（${esc(st.siteSettings.free_until_date)}まで）」の固定期間</strong>です。期間経過後に利用を開始される場合は最初から有料プランとなります。また、無料対象は年会費・月額会費のみであり、<strong>成約時の取引手数料（パーツ15%・最低¥5,000／アイデア成約手数料）は期間中も通常通り適用されます。</strong>
+            </p>
+          </div>
+
+          ${list.length ? `
+            <div class="divide-y divide-[#E5EAE7]">
+              ${list.map(a => `
+                <article onclick="go('news')" class="py-3.5 first:pt-1 last:pb-0 cursor-pointer group space-y-1">
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="f-mono text-[#55626E]">${esc(a.published_date)}</span>
+                    <span class="px-2 py-0.5 bg-[#F2F4F2] border border-[#DCE2DE] text-[#101D2B] text-[11px] font-medium rounded-[2px]">${esc(a.category)}</span>
+                    ${a.is_pinned ? `<span class="px-1.5 py-0.5 r-badge-gold f-mono text-[10px] font-semibold">固定</span>` : ''}
+                  </div>
+                  <h3 class="font-bold text-sm text-[#101D2B] group-hover:text-[#1C8A68] transition-colors">${esc(a.title)}</h3>
+                  <p class="text-xs text-[#55626E] line-clamp-2 leading-relaxed">${esc(a.body)}</p>
+                </article>
+              `).join('')}
+            </div>
+          ` : `<p class="text-xs text-[#55626E]">現在公開中のお知らせはありません。</p>`}
+        </section>`;
+    }
+
     function renderQABlock(t, id, sellerId, isSampleItem = false) {
       if (isSampleItem) {
         return `
@@ -1256,7 +1468,7 @@
           <div>
             <label class="block text-xs font-semibold text-[#101D2B] mb-1">ご希望プラン・ご興味のある内容</label>
             <select name="interest" class="w-full px-3 py-2.5 r-input">
-              <option value="Pro創設パートナー先行登録（月額¥9,800・先着100社）">Pro創設パートナー先行登録（月額¥9,800・先着100社）</option>
+              <option value="Pro創設パートナー登録（システム開始半年間は会費¥0・以降月額¥9,800）">Pro創設パートナー登録（システム開始半年間は会費¥0・以降月額¥9,800）</option>
               <option value="法人向けオンライン説明会・資料請求">法人向けオンライン説明会・資料請求</option>
               <option value="次世代アイデアの発掘・共同開発相談">次世代アイデアの発掘・共同開発相談</option>
               <option value="解体パーツ取得・事業資産の再活用">解体パーツ取得・事業資産の再活用</option>
@@ -1264,11 +1476,10 @@
             </select>
           </div>
           <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">お問い合わせ・ご要望</label><textarea name="message" rows="3" placeholder="関心のある分野やオンライン説明会のご希望日時などをご記入ください。" class="w-full px-3 py-2.5 r-input"></textarea></div>
-          <p class="text-xs text-[#55626E] leading-relaxed">※公開前の先行登録・お問い合わせは無料です（自動課金なし）。本契約に同意いただくまで料金は発生しません。</p>
+          <p class="text-xs text-[#55626E] leading-relaxed">※システム開始日から半年間（${esc(st.siteSettings.free_until_date)}まで）は年会費・月額会費無料（取引手数料のみ適用）。半年経過後のご契約は初月から有料プランとなります。</p>
           <button type="submit" ${st.busy?'disabled':''} class="w-full py-3 r-btn-primary text-sm font-semibold disabled:opacity-50">${st.busy?'送信中...':btnLabel}</button>
         </form>`;
     }
-
     function renderSearchSortBar(showPriceSort = false) {
       return `
         <div class="flex flex-col sm:flex-row gap-2 mt-4">
@@ -1302,98 +1513,311 @@
       const vReports = visibleList(st.reports).filter(r => r.isPublished !== false);
       const vAssets = visibleList(st.assets);
       const vIdeas = visibleList(st.ideas);
+      const freeNow = isSystemFreePeriod();
 
-      // 1. HOME
+      // 1. HOME（1枚目：創業の思い・マイスト株式会社・最新のお知らせ）
       if (st.sec === 'home') {
         app.innerHTML = `
-          <section class="r-card p-5 sm:p-10 mb-8">
-            <div class="max-w-3xl">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="f-mono text-[11px] text-[#1C8A68] font-semibold tracking-wider">RELAY · relay-jp.com</span>
-                <span class="px-2 py-0.5 r-badge-gold f-mono text-[10px] font-semibold">創設パートナー先着100社募集中（残${st.siteSettings.pro_remaining_slots}社）</span>
+          <div class="w-full space-y-16 sm:space-y-24 pb-8">
+
+            <!-- 1. HERO -->
+            <section class="rounded-[10px] bg-gradient-to-br from-[#F4F9F6] via-white to-[#EAF3EE] border border-[#D8E5DF] px-6 py-12 sm:px-14 sm:py-20 lg:px-16">
+              <div class="max-w-4xl space-y-7">
+                <div class="inline-flex items-center gap-2.5 text-xs font-medium text-[#1C8A68]">
+                  <span class="w-6 h-[2px] bg-[#1C8A68]"></span>
+                  <span>高校2年生 / マイスト株式会社 取締役からのメッセージ</span>
+                </div>
+
+                <h1 class="f-serif text-3xl sm:text-5xl font-bold text-[#111D1A] leading-[1.35] tracking-tight">
+                  終わった事業に、次の可能性を。<br/>
+                  消えていくアイデアを、<span class="text-[#1C8A68]">次の世代</span>へ。
+                </h1>
+
+                <p class="text-sm sm:text-base text-[#465550] leading-[2]">
+                  父の会社である<strong class="text-[#111D1A] font-semibold">マイスト株式会社</strong>を軸に、高校2年生の自分が取締役として立ち上げた<span class="inline-block">プラットフォームが RELAY です。</span>
+                </p>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button type="button" onclick="document.getElementById('my-thought')?.scrollIntoView({behavior:'smooth'})" class="px-6 py-3.5 bg-[#0E241E] hover:bg-[#17382F] text-white text-sm font-medium rounded-[5px] inline-flex items-center gap-4 transition-colors">
+                    <span>自分の思いを読む</span>
+                    <span class="f-mono text-xs opacity-75">↓</span>
+                  </button>
+                  <button type="button" onclick="document.getElementById('about-myst')?.scrollIntoView({behavior:'smooth'})" class="px-6 py-3.5 bg-white hover:bg-[#F4F9F6] text-[#111D1A] border border-[#CFE0D8] text-sm font-medium rounded-[5px] inline-flex items-center gap-4 transition-colors">
+                    <span>マイスト株式会社について</span>
+                    <span class="f-mono text-xs text-[#1C8A68]">↓</span>
+                  </button>
+                  <button type="button" onclick="go('overview')" class="px-6 py-3.5 bg-[#1C8A68] hover:bg-[#156B50] text-white text-sm font-medium rounded-[5px] inline-flex items-center gap-3 transition-colors">
+                    <span>サービス概要・案件一覧へ</span>
+                    <span class="f-mono text-xs">→</span>
+                  </button>
+                </div>
               </div>
-              <h1 class="f-serif text-2xl sm:text-4xl font-bold text-[#101D2B] mt-3 leading-snug">終わった事業に、次の可能性を。</h1>
-              <p class="text-sm sm:text-base text-[#55626E] mt-3 leading-relaxed">撤退事業の知見、使われなくなった事業資産、まだ世に出ていない学生・個人のアイデア。それらを次の挑戦者へつなぐ、事業資産継承と次世代アイデア共創のプラットフォームです。</p>
-              <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 mt-6">
-                <button onclick="go('corporate')" class="px-5 py-3 r-btn-primary text-sm text-center">企業の皆様へ（導入・創設枠） →</button>
-                <button onclick="go('ideas')" class="px-5 py-3 r-btn-navy text-sm text-center">次世代アイデアを見る</button>
-                <button onclick="go('submit')" class="px-5 py-3 r-btn-outline text-sm text-center">無料で出品する</button>
+            </section>
+
+            <!-- お知らせ・半年無料方針ダイジェスト -->
+            ${renderAnnouncementsDigest(3)}
+
+            <!-- 2. 自分の思い -->
+            <section id="my-thought" class="scroll-mt-24 px-1 sm:px-4">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+                  <div class="space-y-2.5">
+                    <div class="f-mono text-xs text-[#1C8A68] font-semibold tracking-widest">FOUNDER'S MESSAGE</div>
+                    <h2 class="f-serif text-2xl sm:text-3xl font-bold text-[#111D1A] leading-snug">
+                      この場所を作った<br/>自分の思い。
+                    </h2>
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-[#55645F] leading-[1.9]">
+                    小さな頃からの「アイデアを形にしたい」という気持ちと、世の中から良いアイデアが消えていくことへの違和感が出発点です。
+                  </p>
+
+                  <div class="pt-5 border-t border-[#DCE2DE] space-y-1">
+                    <div class="text-xs text-[#1C8A68] font-semibold">高校2年生・マイスト株式会社 取締役</div>
+                    <div class="f-serif text-lg font-bold text-[#111D1A]">稲垣 聡太</div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-8 relative space-y-12">
+                  <span aria-hidden="true" class="absolute left-[5px] top-2 bottom-2 w-[2px] bg-[#CFE0D8]"></span>
+
+                  <div class="relative pl-8 sm:pl-10 space-y-3">
+                    <span class="absolute left-0 top-[5px] w-[12px] h-[12px] rounded-full bg-[#1C8A68] ring-4 ring-[#F6F7F5]"></span>
+                    <div class="text-xs font-semibold text-[#1C8A68]">若いうちから、ビジネスを身近に</div>
+                    <h3 class="f-serif text-lg sm:text-xl font-bold text-[#111D1A]">アイデアを形にする体験を、もっと若い世代へ</h3>
+                    <p class="text-sm sm:text-[15px] text-[#33403C] leading-[2]">
+                      自分は小さい頃から、いろいろなアイデアを考えることが好きでした。けれど、それを実際に形にしようとすると、学生や個人の力だけでは届かない壁があると感じてきました。もっと若いときからビジネスを遠い世界の話にせず、自分の発想が社会とつながる手応えを身近に感じてほしいと思っています。
+                    </p>
+                  </div>
+
+                  <div class="relative pl-8 sm:pl-10 space-y-3">
+                    <span class="absolute left-0 top-[5px] w-[12px] h-[12px] rounded-full bg-[#1C8A68] ring-4 ring-[#F6F7F5]"></span>
+                    <div class="text-xs font-semibold text-[#1C8A68]">無くしてしまうのは、もったいない</div>
+                    <h3 class="f-serif text-lg sm:text-xl font-bold text-[#111D1A]">大企業で消えるアイデアは、中小企業の武器になる</h3>
+                    <p class="text-sm sm:text-[15px] text-[#33403C] leading-[2]">
+                      大企業にある企業理念や、スポンサー・既存事業との兼ね合いによって、本当は良いはずのアイデアや事業が世の中から消えていってしまう現実があります。でも、そのアイデアは中小企業にとっては十分に大きな価値を生むものになり得ます。<strong class="text-[#111D1A] font-semibold">それをそのまま無くしてしまうのは、あまりにもったいない。</strong>
+                    </p>
+                  </div>
+
+                  <div class="relative pl-8 sm:pl-10 space-y-3">
+                    <span class="absolute left-0 top-[5px] w-[12px] h-[12px] rounded-full bg-[#1C8A68] ring-4 ring-[#F6F7F5]"></span>
+                    <div class="text-xs font-semibold text-[#1C8A68]">次へ渡していく仕組み</div>
+                    <h3 class="f-serif text-lg sm:text-xl font-bold text-[#111D1A]">次世代へのつながりになる形へ</h3>
+                    <p class="text-sm sm:text-[15px] text-[#33403C] leading-[2]">
+                      終わった事業の記録も、使われなくなった資産も、若い世代が温めてきたアイデアも、一度きりで終わらせず次の挑戦者へ渡していく。世代や会社の規模を越えて、次世代へのつながりになるような形になってほしいという思いから、この RELAY を作りました。
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 pt-6 border-t border-[#DCE2DE]">
-              <button onclick="go('reports')" class="p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] hover:border-[#101D2B] rounded-[4px] text-left transition-colors"><span class="text-xs text-[#55626E] block">検死レポート</span><span class="f-mono text-lg font-semibold text-[#101D2B]">${vReports.length} 件</span></button>
-              <button onclick="go('market')" class="p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] hover:border-[#101D2B] rounded-[4px] text-left transition-colors"><span class="text-xs text-[#55626E] block">解体パーツ</span><span class="f-mono text-lg font-semibold text-[#101D2B]">${vAssets.length} 件</span></button>
-              <button onclick="go('ideas')" class="p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] hover:border-[#1C8A68] rounded-[4px] text-left transition-colors"><span class="text-xs text-[#55626E] block">次世代アイデア</span><span class="f-mono text-lg font-semibold text-[#1C8A68]">${vIdeas.length} 企画</span></button>
-              <button onclick="go('partner')" class="p-3.5 bg-[#F2F4F2] border border-[#DCE2DE] hover:border-[#101D2B] rounded-[4px] text-left transition-colors"><span class="text-xs text-[#101D2B] font-medium block">創設枠 ¥9,800/月</span><span class="f-mono text-lg font-semibold text-[#1C8A68]">残 ${st.siteSettings.pro_remaining_slots} 社</span></button>
-            </div>
-          </section>
+            </section>
 
-          <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-            <div class="r-card p-6 space-y-3">
-              <span class="f-mono text-[11px] text-[#1C8A68] font-semibold">FOR ENTERPRISE &amp; SMB</span>
-              <h2 class="f-serif text-lg font-bold text-[#101D2B]">企業がRELAYを使うメリット</h2>
-              <ul class="space-y-2 text-sm text-[#55626E]">
-                <li>・<strong class="text-[#101D2B]">新規事業の失敗回避：</strong>撤退事業の月次PLと敗因構造を事前研究</li>
-                <li>・<strong class="text-[#101D2B]">開発コスト圧縮：</strong>検証済みのコード・レシピ・調査DBを3万円〜取得</li>
-                <li>・<strong class="text-[#101D2B]">次世代の原石発掘：</strong>高校生・大学生の未公開企画にNDA保護下で直接アプローチ</li>
-              </ul>
-              <button onclick="go('corporate')" class="pt-1 text-xs font-semibold text-[#1C8A68] hover:underline">法人向け詳細・問い合わせへ →</button>
-            </div>
-            <div class="r-card p-6 space-y-3">
-              <span class="f-mono text-[11px] text-[#55626E] font-semibold">FOR CREATORS &amp; OWNERS</span>
-              <h2 class="f-serif text-lg font-bold text-[#101D2B]">出品者（学生・個人・オーナー）のメリット</h2>
-              <ul class="space-y-2 text-sm text-[#55626E]">
-                <li>・<strong class="text-[#101D2B]">出品は永久無料：</strong>アイデア買取時は企業側が手数料負担（手取り100%）</li>
-                <li>・<strong class="text-[#101D2B]">盗用防止＆未成年保護：</strong>法人審査×電磁的NDA×足跡通知×親権者同意ゲート</li>
-                <li>・<strong class="text-[#101D2B]">失敗も資産に：</strong>検死記事の15%還元プール＆解体パーツ売却（最低手数料¥5,000）</li>
-              </ul>
-              <button onclick="go('submit')" class="pt-1 text-xs font-semibold text-[#101D2B] hover:underline">無料出品デスクを開く →</button>
-            </div>
-          </section>
-
-          <section class="r-card-sub p-5 sm:p-6 mb-8">
-            <h2 class="f-serif text-base font-bold text-[#101D2B] mb-3">安心の取引フロー（公開質問 → NDA → 鍵付き取引ルーム）</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-              <div class="bg-white border border-[#DCE2DE] rounded-[4px] p-3.5"><span class="f-mono text-[#1C8A68] font-bold">STEP 01</span><div class="font-bold text-[#101D2B] mt-1">探す・公開質問</div><p class="text-[#55626E] mt-1">気になる案件に公開Q&amp;Aで疑問点を確認。</p></div>
-              <div class="bg-white border border-[#DCE2DE] rounded-[4px] p-3.5"><span class="f-mono text-[#1C8A68] font-bold">STEP 02</span><div class="font-bold text-[#101D2B] mt-1">NDA開示・オファー</div><p class="text-[#55626E] mt-1">Pro法人は電磁的NDA同意のうえ核心設計を閲覧・打診。</p></div>
-              <div class="bg-white border border-[#DCE2DE] rounded-[4px] p-3.5"><span class="f-mono text-[#1C8A68] font-bold">STEP 03</span><div class="font-bold text-[#101D2B] mt-1">取引専用ルーム</div><p class="text-[#55626E] mt-1">買主・出品者・運営の3者チャットで条件調整（18歳未満は親権者同意後開放）。</p></div>
-              <div class="bg-white border border-[#DCE2DE] rounded-[4px] p-3.5"><span class="f-mono text-[#1C8A68] font-bold">STEP 04</span><div class="font-bold text-[#101D2B] mt-1">検収・完了・評価</div><p class="text-[#55626E] mt-1">引き渡し・検収完了後に相互評価し信頼スコアへ反映。</p></div>
-            </div>
-          </section>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            <div class="space-y-3">
-              <div class="flex justify-between items-center pb-2 border-b border-[#DCE2DE]"><h2 class="f-serif text-base font-bold text-[#101D2B]">注目の次世代アイデア</h2><button onclick="go('ideas')" class="text-xs text-[#1C8A68] font-medium">すべて見る →</button></div>
-              ${vIdeas.slice(0,3).map((x,i) => `
-                <article onclick="openDrawer('idea','${x.id}')" class="r-card p-4 hover:border-[#1C8A68] cursor-pointer space-y-2 transition-colors">
-                  <div class="flex flex-wrap justify-between items-center gap-1 text-xs">
-                    <span class="f-mono text-[#1C8A68] font-semibold flex items-center gap-1.5">${sampleBadge(x)} ${esc(x.code)} · ${esc(x.creator)} ${ratingBadge(x.authorId)}</span>
-                    <button type="button" onclick="toggleLike(event,'idea','${x.id}')" class="f-mono px-2 py-0.5 border rounded-[4px] ${isLiked('idea',x.id)?'bg-[#1C8A68] text-white border-[#1C8A68]':'bg-[#F6F7F5] border-[#DCE2DE]'}">${isLiked('idea',x.id)?'♥':'♡'} ${likeCnt('idea',x.id,x.isSeed?28-i*5:0)}</button>
+            <!-- 3. マイスト株式会社について -->
+            <section id="about-myst" class="scroll-mt-24 rounded-[10px] bg-[#EEF5F2] border border-[#D4E3DC] px-6 py-10 sm:px-12 sm:py-14 lg:px-16">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                  <div class="f-mono text-xs text-[#1C8A68] font-semibold tracking-widest">MYST CO., LTD.</div>
+                  <h2 class="f-serif text-2xl sm:text-3xl font-bold text-[#111D1A] leading-snug">
+                    父の会社「マイスト株式会社」を軸に、<br class="hidden sm:inline"/>責任を持って運営する。
+                  </h2>
+                  <p class="text-sm sm:text-[15px] text-[#33403C] leading-[2]">
+                    RELAY は、父が経営してきた<strong class="text-[#111D1A] font-semibold">マイスト株式会社</strong>を土台とし、高校2年生の自分が取締役として立ち上げたプロジェクトです。学生の思いだけで終わらせず、企業の方にも安心して関わっていただける場として、マイスト株式会社へとつながる形を目指しています。
+                  </p>
+                  <div class="pt-2">
+                    <a href="https://mystj.co.jp/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#0E241E] hover:bg-[#1C8A68] text-white text-sm font-medium rounded-[5px] transition-colors">
+                      <span>マイスト株式会社 公式HPを見る</span>
+                      <span class="f-mono text-xs">↗</span>
+                    </a>
                   </div>
-                  <h3 class="f-serif text-sm sm:text-base font-bold text-[#101D2B] leading-snug">${esc(x.title)}</h3>
-                  <div class="text-xs text-[#55626E] f-mono">${esc(x.terms)}</div>
-                </article>`).join('') || '<p class="text-xs text-[#55626E]">現在表示中のアイデアはありません。</p>'}
-            </div>
+                </div>
 
-            <div class="space-y-3">
-              <div class="flex justify-between items-center pb-2 border-b border-[#DCE2DE]"><h2 class="f-serif text-base font-bold text-[#101D2B]">最新の検死レポート</h2><button onclick="go('reports')" class="text-xs text-[#55626E] hover:text-[#101D2B]">すべて見る →</button></div>
-              ${vReports.slice(0,3).map((r,i) => `
-                <article onclick="go('reports',{rId:'${r.id}'})" class="r-card p-4 hover:border-[#101D2B] cursor-pointer space-y-2 transition-colors">
-                  <div class="flex flex-wrap justify-between items-center gap-1 text-xs">
-                    <span class="text-[#55626E] flex items-center gap-1.5">${sampleBadge(r)} <strong class="f-mono text-[#101D2B]">${esc(r.code)}</strong> · ${esc(r.cat)}</span>
-                    <span class="f-mono text-[#A63A3A] font-semibold">${esc(r.loss)}</span>
-                  </div>
-                  <h3 class="f-serif text-sm sm:text-base font-bold text-[#101D2B] leading-snug">${esc(r.title)}</h3>
-                  <div class="flex justify-between items-center text-xs text-[#55626E]">
-                    <span class="f-mono">${Number(r.views||0).toLocaleString()} PV</span>
-                    <button type="button" onclick="toggleLike(event,'report','${r.id}')" class="f-mono px-2 py-0.5 border rounded-[4px] ${isLiked('report',r.id)?'bg-[#1C8A68] text-white border-[#1C8A68]':'bg-[#F6F7F5] border-[#DCE2DE]'}">${isLiked('report',r.id)?'♥':'♡'} ${likeCnt('report',r.id,r.isSeed?22-i*4:0)}</button>
-                  </div>
-                </article>`).join('') || '<p class="text-xs text-[#55626E]">現在表示中のレポートはありません。</p>'}
+                <div class="lg:col-span-6 bg-white/95 border border-[#D4E3DC] rounded-[8px] p-6 sm:p-8">
+                  <dl class="divide-y divide-[#E4ECE8] text-sm">
+                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt class="text-xs font-semibold text-[#55645F]">運営母体</dt>
+                      <dd class="sm:col-span-2 font-semibold text-[#111D1A]">マイスト株式会社</dd>
+                    </div>
+                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt class="text-xs font-semibold text-[#55645F]">プロジェクト</dt>
+                      <dd class="sm:col-span-2 text-[#111D1A]">RELAY（事業資産継承・次世代アイデア共創）</dd>
+                    </div>
+                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt class="text-xs font-semibold text-[#55645F]">発起人・取締役</dt>
+                      <dd class="sm:col-span-2 text-[#111D1A]">稲垣 聡太（高校2年生）</dd>
+                    </div>
+                    <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                      <dt class="text-xs font-semibold text-[#55645F]">公式HP</dt>
+                      <dd class="sm:col-span-2">
+                        <a href="https://mystj.co.jp/" target="_blank" rel="noopener noreferrer" class="f-mono text-xs sm:text-sm text-[#1C8A68] hover:underline break-all">https://mystj.co.jp/ ↗</a>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. 最下部・各ページへの案内帯 -->
+            <section class="rounded-[10px] bg-[#0E241E] text-white px-6 py-9 sm:px-12 sm:py-12">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="space-y-2">
+                  <div class="f-mono text-[11px] text-[#6EE0B5] tracking-widest">EXPLORE RELAY</div>
+                  <h2 class="f-serif text-xl sm:text-2xl font-bold">ここから、各ページへ移動できます。</h2>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+                  <button type="button" onclick="go('overview')" class="px-4 py-3 bg-white text-[#0E241E] hover:bg-[#EEF5F2] rounded-[5px] text-left font-semibold transition-colors">サービス概要 →</button>
+                  <button type="button" onclick="go('ideas')" class="px-4 py-3 bg-white/10 hover:bg-white/20 rounded-[5px] text-left transition-colors">次世代アイデア →</button>
+                  <button type="button" onclick="go('reports')" class="px-4 py-3 bg-white/10 hover:bg-white/20 rounded-[5px] text-left transition-colors">検死レポート →</button>
+                  <button type="button" onclick="go('market')" class="px-4 py-3 bg-white/10 hover:bg-white/20 rounded-[5px] text-left transition-colors">解体パーツ →</button>
+                  <button type="button" onclick="go('corporate')" class="px-4 py-3 bg-white/10 hover:bg-white/20 rounded-[5px] text-left transition-colors">企業の皆様へ →</button>
+                  <button type="button" onclick="go('submit')" class="px-4 py-3 bg-[#1C8A68] hover:bg-[#156B50] rounded-[5px] text-left font-semibold transition-colors">＋ 無料で出品 →</button>
+                </div>
+              </div>
+            </section>
+
+          </div>`;
+      }
+
+      // 2. OVERVIEW（2枚目：サービス概要・メリット・取引フロー・新着一覧）
+      else if (st.sec === 'overview') {
+        app.innerHTML = `
+          <div class="space-y-8">
+            <section class="r-card p-5 sm:p-10">
+              <div class="max-w-3xl">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="f-mono text-[11px] text-[#1C8A68] font-semibold tracking-wider">RELAY · SERVICE OVERVIEW</span>
+                  ${freeNow
+                    ? `<span class="px-2 py-0.5 bg-[#EEF5F2] border border-[#1C8A68] text-[#1C8A68] f-mono text-[10px] font-semibold rounded-[2px]">システム開始半年間 会費¥0（〜${esc(st.siteSettings.free_until_date)}）</span>`
+                    : `<span class="px-2 py-0.5 r-badge-gold f-mono text-[10px] font-semibold">創設パートナー先着100社募集中（残${st.siteSettings.pro_remaining_slots}社）</span>`}
+                </div>
+                <h1 class="f-serif text-2xl sm:text-4xl font-bold text-[#101D2B] mt-3 leading-snug">終わった事業に、次の可能性を。</h1>
+                <p class="text-sm sm:text-base text-[#55626E] mt-3 leading-relaxed">撤退事業の知見、使われなくなった事業資産、まだ世に出ていない学生・個人のアイデア。それらを次の挑戦者へつなぐ、事業資産継承と次世代アイデア共創のプラットフォームです。</p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 mt-6">
+                  <button onclick="go('corporate')" class="px-5 py-3 r-btn-primary text-sm text-center">企業の皆様へ（導入・創設枠） →</button>
+                  <button onclick="go('ideas')" class="px-5 py-3 r-btn-navy text-sm text-center">次世代アイデアを見る</button>
+                  <button onclick="go('submit')" class="px-5 py-3 r-btn-outline text-sm text-center">無料で出品する</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 pt-6 border-t border-[#DCE2DE]">
+                <button onclick="go('reports')" class="p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] hover:border-[#101D2B] rounded-[4px] text-left transition-colors"><span class="text-xs text-[#55626E] block">検死レポート</span><span class="f-mono text-lg font-semibold text-[#101D2B]">${vReports.length} 件</span></button>
+                <button onclick="go('market')" class="p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] hover:border-[#101D2B] rounded-[4px] text-left transition-colors"><span class="text-xs text-[#55626E] block">解体パーツ</span><span class="f-mono text-lg font-semibold text-[#101D2B]">${vAssets.length} 件</span></button>
+                <button onclick="go('ideas')" class="p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] hover:border-[#1C8A68] rounded-[4px] text-left transition-colors"><span class="text-xs text-[#55626E] block">次世代アイデア</span><span class="f-mono text-lg font-semibold text-[#1C8A68]">${vIdeas.length} 企画</span></button>
+                <button onclick="go('pricing')" class="p-3.5 bg-[#F2F4F2] border border-[#DCE2DE] hover:border-[#101D2B] rounded-[4px] text-left transition-colors"><span class="text-xs text-[#101D2B] font-medium block">${freeNow ? '半年無料期間中' : '創設枠 ¥9,800/月'}</span><span class="f-mono text-lg font-semibold text-[#1C8A68]">${freeNow ? '会費 ¥0' : `残 ${st.siteSettings.pro_remaining_slots} 社`}</span></button>
+              </div>
+            </section>
+
+            ${renderAnnouncementsDigest(2)}
+
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="r-card p-6 space-y-3">
+                <span class="f-mono text-[11px] text-[#1C8A68] font-semibold">FOR ENTERPRISE &amp; SMB</span>
+                <h2 class="f-serif text-lg font-bold text-[#101D2B]">企業がRELAYを使うメリット</h2>
+                <ul class="space-y-2 text-sm text-[#55626E]">
+                  <li>・<strong class="text-[#101D2B]">新規事業の失敗回避：</strong>撤退事業の月次PLと敗因構造を事前研究</li>
+                  <li>・<strong class="text-[#101D2B]">開発コスト圧縮：</strong>検証済みのコード・レシピ・調査DBを3万円〜取得</li>
+                  <li>・<strong class="text-[#101D2B]">次世代の原石発掘：</strong>高校生・大学生の未公開企画にNDA保護下で直接アプローチ</li>
+                </ul>
+                <button onclick="go('corporate')" class="pt-1 text-xs font-semibold text-[#1C8A68] hover:underline">法人向け詳細・問い合わせへ →</button>
+              </div>
+              <div class="r-card p-6 space-y-3">
+                <span class="f-mono text-[11px] text-[#55626E] font-semibold">FOR CREATORS &amp; OWNERS</span>
+                <h2 class="f-serif text-lg font-bold text-[#101D2B]">出品者（学生・個人・オーナー）のメリット</h2>
+                <ul class="space-y-2 text-sm text-[#55626E]">
+                  <li>・<strong class="text-[#101D2B]">出品は無料：</strong>アイデア買取時は企業側が手数料負担（手取り全額受領）</li>
+                  <li>・<strong class="text-[#101D2B]">盗用防止＆未成年保護：</strong>法人審査×電磁的NDA×足跡通知×親権者同意ゲート</li>
+                  <li>・<strong class="text-[#101D2B]">失敗も資産に：</strong>検死記事の15%還元プール＆解体パーツ売却（最低手数料¥5,000）</li>
+                </ul>
+                <button onclick="go('submit')" class="pt-1 text-xs font-semibold text-[#101D2B] hover:underline">無料出品デスクを開く →</button>
+              </div>
+            </section>
+
+            <section class="r-card-sub p-5 sm:p-6">
+              <h2 class="f-serif text-base font-bold text-[#101D2B] mb-3">安心の取引フロー（公開質問 → NDA → 鍵付き取引ルーム）</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+                <div class="bg-white border border-[#DCE2DE] rounded-[4px] p-3.5"><span class="f-mono text-[#1C8A68] font-bold">STEP 01</span><div class="font-bold text-[#101D2B] mt-1">探す・公開質問</div><p class="text-[#55626E] mt-1">気になる案件に公開Q&amp;Aで疑問点を確認。</p></div>
+                <div class="bg-white border border-[#DCE2DE] rounded-[4px] p-3.5"><span class="f-mono text-[#1C8A68] font-bold">STEP 02</span><div class="font-bold text-[#101D2B] mt-1">NDA開示・オファー</div><p class="text-[#55626E] mt-1">審査済法人は電磁的NDA同意のうえ核心設計を閲覧・打診。</p></div>
+                <div class="bg-white border border-[#DCE2DE] rounded-[4px] p-3.5"><span class="f-mono text-[#1C8A68] font-bold">STEP 03</span><div class="font-bold text-[#101D2B] mt-1">取引専用ルーム</div><p class="text-[#55626E] mt-1">買主・出品者・運営の3者チャットで条件調整（18歳未満は親権者同意後開放）。</p></div>
+                <div class="bg-white border border-[#DCE2DE] rounded-[4px] p-3.5"><span class="f-mono text-[#1C8A68] font-bold">STEP 04</span><div class="font-bold text-[#101D2B] mt-1">検収・完了・評価</div><p class="text-[#55626E] mt-1">引き渡し・検収完了後に相互評価し信頼スコアへ反映。</p></div>
+              </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+              <div class="space-y-3">
+                <div class="flex justify-between items-center pb-2 border-b border-[#DCE2DE]"><h2 class="f-serif text-base font-bold text-[#101D2B]">注目の次世代アイデア</h2><button onclick="go('ideas')" class="text-xs text-[#1C8A68] font-medium">すべて見る →</button></div>
+                ${vIdeas.slice(0,3).map((x,i) => `
+                  <article onclick="openDrawer('idea','${x.id}')" class="r-card p-4 hover:border-[#1C8A68] cursor-pointer space-y-2 transition-colors">
+                    <div class="flex flex-wrap justify-between items-center gap-1 text-xs">
+                      <span class="f-mono text-[#1C8A68] font-semibold flex items-center gap-1.5">${sampleBadge(x)} ${esc(x.code)} · ${esc(x.creator)} ${ratingBadge(x.authorId)}</span>
+                      <button type="button" onclick="toggleLike(event,'idea','${x.id}')" class="f-mono px-2 py-0.5 border rounded-[4px] ${isLiked('idea',x.id)?'bg-[#1C8A68] text-white border-[#1C8A68]':'bg-[#F6F7F5] border-[#DCE2DE]'}">${isLiked('idea',x.id)?'♥':'♡'} ${likeCnt('idea',x.id,x.isSeed?28-i*5:0)}</button>
+                    </div>
+                    <h3 class="f-serif text-sm sm:text-base font-bold text-[#101D2B] leading-snug">${esc(x.title)}</h3>
+                    <div class="text-xs text-[#55626E] f-mono">${esc(x.terms)}</div>
+                  </article>`).join('') || '<p class="text-xs text-[#55626E]">現在表示中のアイデアはありません。</p>'}
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex justify-between items-center pb-2 border-b border-[#DCE2DE]"><h2 class="f-serif text-base font-bold text-[#101D2B]">最新の検死レポート</h2><button onclick="go('reports')" class="text-xs text-[#55626E] hover:text-[#101D2B]">すべて見る →</button></div>
+                ${vReports.slice(0,3).map((r,i) => `
+                  <article onclick="go('reports',{rId:'${r.id}'})" class="r-card p-4 hover:border-[#101D2B] cursor-pointer space-y-2 transition-colors">
+                    <div class="flex flex-wrap justify-between items-center gap-1 text-xs">
+                      <span class="text-[#55626E] flex items-center gap-1.5">${sampleBadge(r)} <strong class="f-mono text-[#101D2B]">${esc(r.code)}</strong> · ${esc(r.cat)}</span>
+                      <span class="f-mono text-[#A63A3A] font-semibold">${esc(r.loss)}</span>
+                    </div>
+                    <h3 class="f-serif text-sm sm:text-base font-bold text-[#101D2B] leading-snug">${esc(r.title)}</h3>
+                    <div class="flex justify-between items-center text-xs text-[#55626E]">
+                      <span class="f-mono">${Number(r.views||0).toLocaleString()} PV</span>
+                      <button type="button" onclick="toggleLike(event,'report','${r.id}')" class="f-mono px-2 py-0.5 border rounded-[4px] ${isLiked('report',r.id)?'bg-[#1C8A68] text-white border-[#1C8A68]':'bg-[#F6F7F5] border-[#DCE2DE]'}">${isLiked('report',r.id)?'♥':'♡'} ${likeCnt('report',r.id,r.isSeed?22-i*4:0)}</button>
+                    </div>
+                  </article>`).join('') || '<p class="text-xs text-[#55626E]">現在表示中のレポートはありません。</p>'}
+              </div>
             </div>
           </div>`;
       }
 
-      // 2. CORPORATE PAGE (#corporate)
+      // 3. NEWS PAGE (#news — お知らせ・今後の方針一覧)
+      else if (st.sec === 'news') {
+        app.innerHTML = `
+          <div class="max-w-4xl mx-auto space-y-6">
+            <div class="flex flex-wrap justify-between items-end gap-3 border-b border-[#DCE2DE] pb-4">
+              <div>
+                <span class="f-mono text-xs text-[#1C8A68] font-semibold">ANNOUNCEMENTS &amp; POLICY</span>
+                <h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B] mt-1">お知らせ・今後の方針</h1>
+              </div>
+              <div class="flex gap-2">
+                ${isAdmin() ? `<button onclick="go('admin',{adminTab:'news'})" class="px-3.5 py-2 r-btn-primary text-xs">＋ お知らせを配信・編集</button>` : ''}
+                <button onclick="copyShareUrl('news')" class="px-3 py-2 r-btn-outline text-xs">URLコピー</button>
+              </div>
+            </div>
+
+            <div class="r-card p-5 sm:p-6 ${freeNow ? 'border-[#1C8A68] bg-[#EEF5F2]/60' : 'bg-[#F6F7F5]'} space-y-2 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 ${freeNow ? 'bg-[#1C8A68]' : 'bg-[#55626E]'} text-white f-mono text-[10px] font-semibold rounded-[2px]">
+                  ${freeNow ? 'システム開始半年無料期間中' : '通常有料プラン期間'}
+                </span>
+                <span class="f-mono text-xs text-[#55626E]">システム開始日：${esc(st.siteSettings.launch_date)} ／ 会費無料終了日：${esc(st.siteSettings.free_until_date)}</span>
+              </div>
+              <p class="text-[#222C35] leading-relaxed">
+                RELAYの会費無料期間は「各ユーザーの登録日から半年間」ではなく、<strong>システム開始日（${esc(st.siteSettings.launch_date)}）から6ヶ月間（${esc(st.siteSettings.free_until_date)}まで）の固定期間</strong>です。期間終了後に登録・利用を開始される場合は初月から通常の月額・年会費が適用されます。なお、<strong>成約時の取引手数料は無料期間中も通常通り適用されます。</strong>
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              ${st.announcements.length ? st.announcements.map(a => `
+                <article class="r-card p-5 sm:p-7 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5EAE7] pb-2.5 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="f-mono text-[#55626E]">${esc(a.published_date)}</span>
+                      <span class="px-2 py-0.5 bg-[#F2F4F2] border border-[#DCE2DE] text-[#101D2B] font-medium rounded-[2px]">${esc(a.category)}</span>
+                      ${a.is_pinned ? `<span class="px-1.5 py-0.5 r-badge-gold f-mono text-[10px] font-semibold">固定</span>` : ''}
+                    </div>
+                  </div>
+                  <h2 class="f-serif text-base sm:text-xl font-bold text-[#101D2B] leading-snug">${esc(a.title)}</h2>
+                  <p class="text-sm text-[#222C35] leading-[1.9] whitespace-pre-line">${esc(a.body)}</p>
+                </article>
+              `).join('') : `<div class="r-card p-8 text-center text-sm text-[#55626E]">公開中のお知らせはまだありません。</div>`}
+            </div>
+          </div>`;
+      }
+
+      // 4. CORPORATE PAGE (#corporate)
       else if (st.sec === 'corporate') {
         app.innerHTML = `
           <div class="max-w-5xl mx-auto space-y-8">
@@ -1411,32 +1835,22 @@
             </section>
 
             <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="r-card p-5 space-y-2"><span class="f-mono text-xs text-[#1C8A68] font-bold">01 · 事業研究</span><h2 class="f-serif text-base font-bold text-[#101D2B]">撤退事業の検死レポート</h2><p class="text-sm text-[#55626E]">他社が数百万〜数千万円を投じて得た月次PLと敗因構造を事前に把握し、新規事業の検証コストと撤退リスクを大幅に削減できます。</p></div>
-              <div class="r-card p-5 space-y-2"><span class="f-mono text-xs text-[#1C8A68] font-bold">02 · 資産取得</span><h2 class="f-serif text-base font-bold text-[#101D2B]">解体パーツの再活用</h2><p class="text-sm text-[#55626E]">稼働実績のあるソースコード・LP・レシピ・調査DBを¥30,000〜取得可能。ゼロ開発の期間を数ヶ月単位で短縮できます。</p></div>
-              <div class="r-card p-5 space-y-2"><span class="f-mono text-xs text-[#1C8A68] font-bold">03 · 共創・発掘</span><h2 class="f-serif text-base font-bold text-[#101D2B]">学生・個人の未公開企画</h2><p class="text-sm text-[#55626E]">法人審査済のPro会員限定で、電磁的NDA同意のうえ核心設計を開示。企画買取または共同開発スポンサーとして参画できます。</p></div>
+              <div class="r-card p-5 space-y-2"><span class="f-mono text-xs text-[#1C8A68] font-bold">01 · 事業研究</span><h2 class="f-serif text-base font-bold text-[#101D2B]">撤退事業の検死レポート</h2><p class="text-sm text-[#55626E]">他社が数百万〜数千万円を投じて得た月次PLと敗因構造を事前に把握し、新規事業の検証コストと撤退リスクを抑えられます。</p></div>
+              <div class="r-card p-5 space-y-2"><span class="f-mono text-xs text-[#1C8A68] font-bold">02 · 資産取得</span><h2 class="f-serif text-base font-bold text-[#101D2B]">解体パーツの再活用</h2><p class="text-sm text-[#55626E]">稼働実績のあるソースコード・LP・レシピ・調査DBを¥30,000〜取得可能。ゼロ開発の期間短縮につながります。</p></div>
+              <div class="r-card p-5 space-y-2"><span class="f-mono text-xs text-[#1C8A68] font-bold">03 · 共創・発掘</span><h2 class="f-serif text-base font-bold text-[#101D2B]">学生・個人の未公開企画</h2><p class="text-sm text-[#55626E]">法人審査済の法人会員限定で、電磁的NDA同意のうえ核心設計を開示。企画買取または共同開発スポンサーとして参画できます。</p></div>
             </section>
 
             <section class="r-card p-6 space-y-4">
-              <h2 class="f-serif text-lg font-bold text-[#101D2B]">法人向けプラン比較（Pro vs Enterprise）</h2>
+              <h2 class="f-serif text-lg font-bold text-[#101D2B]">法人向けプラン比較（システム開始半年間は会費無料・手数料のみ）</h2>
               <div class="tbl-wrap border border-[#DCE2DE] rounded-[4px]">
                 <table class="w-full min-w-[540px] text-xs sm:text-sm text-left">
                   <thead class="bg-[#F2F4F2] border-b border-[#DCE2DE] text-[#101D2B]"><tr><th class="p-3">項目</th><th class="p-3">Pro（法人プラン）</th><th class="p-3">Enterprise（大企業向け）</th></tr></thead>
                   <tbody class="divide-y divide-[#DCE2DE]">
-                    <tr><th class="p-3 bg-[#F6F7F5]">月額料金（税込）</th><td class="p-3 f-mono">定価 ¥14,800<br><strong class="text-[#1C8A68]">創設先着100社：¥9,800 / 月</strong></td><td class="p-3 f-mono font-bold text-[#101D2B]">¥49,800〜 / 月</td></tr>
-                    <tr><th class="p-3 bg-[#F6F7F5]">閲覧・購入権限</th><td class="p-3">全検死レポートPL・全価格帯パーツ・アイデアNDA開示</td><td class="p-3">Pro全権限 ＋ 複数担当者アカウント発行</td></tr>
-                    <tr><th class="p-3 bg-[#F6F7F5]">アイデア公募</th><td class="p-3">公開中アイデアへのオファー</td><td class="p-3">自社課題テーマでの独自アイデア公募ページ設置</td></tr>
-                    <tr><th class="p-3 bg-[#F6F7F5]">安全性・法務</th><td class="p-3" colspan="2">法人実名審査・3年間有効の電磁的NDA・18歳未満案件の親権者同意書確認を事務局が徹底</td></tr>
+                    <tr><th class="p-3 bg-[#F6F7F5]">会費（税込）</th><td class="p-3 f-mono">${freeNow ? `<strong class="text-[#1C8A68]">${esc(st.siteSettings.free_until_date)}まで ¥0</strong><br>` : ''}通常 ¥14,800 / 創設先着100社 ¥9,800（月額）</td><td class="p-3 f-mono font-bold text-[#101D2B]">${freeNow ? `<span class="text-[#1C8A68] block">${esc(st.siteSettings.free_until_date)}まで ¥0</span>` : ''}¥49,800〜 / 月</td></tr>
+                    <tr><th class="p-3 bg-[#F6F7F5]">取引手数料</th><td class="p-3" colspan="2">会費無料期間中も通常適用（アイデア買取15%・最低¥15,000／共同開発¥55,000〜）</td></tr>
+                    <tr><th class="p-3 bg-[#F6F7F5]">閲覧・購入権限</th><td class="p-3">全検死レポートPL・全価格帯パーツ・アイデアNDA開示（要法人審査）</td><td class="p-3">Pro全権限 ＋ 複数担当者アカウント・独自公募設置</td></tr>
                   </tbody>
                 </table>
-              </div>
-            </section>
-
-            <section class="r-card-sub p-6 space-y-3 text-sm">
-              <h2 class="f-serif text-lg font-bold text-[#101D2B]">よくあるご質問（法人向け）</h2>
-              <div class="space-y-2.5">
-                <div class="bg-white p-4 border border-[#DCE2DE] rounded-[4px]"><strong class="text-[#101D2B]">Q. 正式公開前に先行登録すると、すぐ課金されますか？</strong><p class="text-[#55626E] mt-1">いいえ。公開前の先行登録は無料であり、自動課金は一切行われません。本契約に同意いただくまで料金は発生しません。</p></div>
-                <div class="bg-white p-4 border border-[#DCE2DE] rounded-[4px]"><strong class="text-[#101D2B]">Q. 創設価格（月額¥9,800）はいつまで適用されますか？</strong><p class="text-[#55626E] mt-1">先着100社枠でご契約いただいた場合、ご契約継続中はずっと月額¥9,800が適用されます。100社到達後の新規契約、および解約後の再契約は通常価格（月額¥14,800）となります。</p></div>
-                <div class="bg-white p-4 border border-[#DCE2DE] rounded-[4px]"><strong class="text-[#101D2B]">Q. 高校生（18歳未満）との契約リスクは大丈夫ですか？</strong><p class="text-[#55626E] mt-1">オファー到着後、チャット開放および交渉開始の前に、事務局が親権者同意書の取得とご本人確認を行う2段階ゲートを必須としています。</p></div>
               </div>
             </section>
 
@@ -1447,7 +1861,7 @@
           </div>`;
       }
 
-      // 3. FOUNDING PARTNER PAGE (#partner) — シンプル・白基調・法人トーン
+      // 5. FOUNDING PARTNER PAGE (#partner)
       else if (st.sec === 'partner') {
         app.innerHTML = `
           <div class="max-w-4xl mx-auto space-y-6">
@@ -1460,41 +1874,37 @@
                 <button onclick="copyShareUrl('partner')" class="px-3 py-1.5 r-btn-outline text-xs">募集URLをコピー</button>
               </div>
               <h1 class="f-serif text-2xl sm:text-3xl font-bold text-[#101D2B] leading-snug">RELAY 創設パートナー企業募集</h1>
-              <p class="text-sm sm:text-base text-[#55626E] leading-relaxed">正式公開前の先行参加企業様限定で、Pro法人プラン（通常月額¥14,800）を<strong class="text-[#101D2B]">ご契約継続中ずっと月額¥9,800（税込）</strong>でご案内いたします。</p>
+              <p class="text-sm sm:text-base text-[#55626E] leading-relaxed">システム開始から半年間（${esc(st.siteSettings.free_until_date)}まで）は会費¥0でご利用いただけ、半年経過後の有料移行後もPro法人プラン（通常月額¥14,800）を<strong class="text-[#101D2B]">ご契約継続中ずっと月額¥9,800（税込）</strong>でご案内いたします。</p>
             </section>
 
             <section class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div class="r-card p-6 space-y-2.5">
-                <h2 class="f-serif text-base font-bold text-[#101D2B]">創設パートナー6大特典</h2>
+                <h2 class="f-serif text-base font-bold text-[#101D2B]">創設パートナー特典</h2>
                 <ul class="space-y-1.5 text-[#222C35]">
-                  <li>・Proプランを<strong class="text-[#1C8A68]">月額¥9,800（税込）</strong>で利用可能</li>
-                  <li>・<strong class="text-[#101D2B]">契約継続中は創設価格を永続適用</strong></li>
-                  <li>・<strong class="text-[#101D2B]">RELAY創設パートナーとして掲載</strong>（ご希望制）</li>
-                  <li>・<strong class="text-[#101D2B]">新機能・新サービスの先行利用</strong></li>
-                  <li>・<strong class="text-[#101D2B]">運営への優先要望・相談窓口</strong></li>
-                  <li>・創設パートナー限定の先行情報提供</li>
+                  <li>・システム開始半年間（${esc(st.siteSettings.free_until_date)}まで）は会費 ¥0</li>
+                  <li>・有料移行後もProプランを<strong class="text-[#1C8A68]">月額¥9,800（税込）</strong>で継続適用</li>
+                  <li>・RELAY創設パートナー掲載（ご希望制）＆優先相談窓口</li>
                 </ul>
               </div>
               <div class="r-card-sub p-6 space-y-2.5">
-                <h2 class="f-serif text-base font-bold text-[#101D2B]">価格適用・枠管理のルール</h2>
+                <h2 class="f-serif text-base font-bold text-[#101D2B]">半年無料＆手数料の適用ルール</h2>
                 <ul class="space-y-1.5 text-xs sm:text-sm text-[#55626E]">
-                  <li>・<strong class="text-[#101D2B]">先行登録は無料：</strong>登録時点では自動課金されず、本契約同意後にのみ課金が開始されます。</li>
-                  <li>・<strong class="text-[#101D2B]">先着100社限定：</strong>契約成立順に先着100社で枠を締め切ります。</li>
-                  <li>・<strong class="text-[#101D2B]">再契約時の扱い：</strong>100社到達後の新規契約、および解約後の再契約は通常価格（月額¥14,800）となります。</li>
+                  <li>・<strong class="text-[#101D2B]">固定6ヶ月ルール：</strong>無料期間はシステム開始日から半年間のみです。半年経過後の参画は初月から有料となります。</li>
+                  <li>・<strong class="text-[#101D2B]">取引手数料は継続：</strong>無料期間中も成約時の仲介手数料は通常通り適用されます。</li>
                 </ul>
               </div>
             </section>
 
             <section class="r-card p-6 sm:p-8 space-y-4">
-              <h2 class="f-serif text-lg font-bold text-[#101D2B]">創設パートナー先行登録フォーム（無料・自動課金なし）</h2>
-              ${renderCorporateForm('founding_partner', '創設パートナー先行登録を送信する →')}
+              <h2 class="f-serif text-lg font-bold text-[#101D2B]">創設パートナー登録・お問い合わせフォーム</h2>
+              ${renderCorporateForm('founding_partner', '創設パートナー登録を送信する →')}
             </section>
           </div>`;
       }
 
-      // 4. REPORTS (実案件 → サンプル案件の順で分離表示)
+      // 6. REPORTS
       else if (st.sec === 'reports') {
-        const canFull = tier() !== 'free';
+        const canFull = tier() !== 'free' || (freeNow && Boolean(st.user));
         if (!st.rId) {
           let list = vReports.filter(r => !st.searchQ || `${r.title} ${r.cat} ${r.lead}`.toLowerCase().includes(st.searchQ.toLowerCase()));
           if (st.sortBy === 'likes') list = [...list].sort((a,b) => likeCnt('report',b.id,b.isSeed?20:0) - likeCnt('report',a.id,a.isSeed?20:0));
@@ -1514,7 +1924,7 @@
           app.innerHTML = `
             <div class="mb-6 border-b border-[#DCE2DE] pb-4">
               <div class="flex flex-wrap justify-between items-end gap-2">
-                <div><h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">検死レポート図書館</h1><p class="text-xs sm:text-sm text-[#55626E] mt-1">月次PL実数と敗因構造を解剖。会費純売上の15%を執筆者へ還元。</p></div>
+                <div><h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">検死レポート図書館</h1><p class="text-xs sm:text-sm text-[#55626E] mt-1">月次PL実数と敗因構造を解剖。有料期間の会費純売上の15%を執筆者へ還元。</p></div>
                 <button onclick="go('submit',{submitType:'report'})" class="px-4 py-2 r-btn-navy text-xs">レポートを投稿</button>
               </div>
               ${renderSearchSortBar(false)}
@@ -1541,20 +1951,20 @@
                 <h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B] leading-snug">${esc(r.title)}</h1>
                 <p class="text-sm sm:text-base leading-[1.85] whitespace-pre-line">${esc(r.freeBody)}</p>
                 ${renderPublicMediaBlock(r)}
-                ${(canFull || isAuth || isAdmin()) && (r.proAnalysis || r.pl?.length || r.privatePdfPath)? `
+                ${(canFull || isAuth || isAdmin()) && (r.proAnalysis || r.pl?.length || r.privatePdfPath) ? `
                   <div class="pt-5 border-t border-[#DCE2DE] space-y-5">
                     ${r.pl?.length ? `<div class="tbl-wrap border border-[#DCE2DE] rounded-[4px]"><table class="w-full min-w-[460px] text-xs f-mono"><thead class="bg-[#F2F4F2] border-b border-[#DCE2DE] text-[#101D2B]"><tr><th class="p-2.5 text-left">月</th><th class="p-2.5 text-right">売上</th><th class="p-2.5 text-right">原価</th><th class="p-2.5 text-right">固定費</th><th class="p-2.5 text-right">損益</th></tr></thead><tbody class="divide-y divide-[#DCE2DE]">${r.pl.map(row=>`<tr><td class="p-2.5">${esc(row[0])}</td><td class="p-2.5 text-right">${esc(row[1])}</td><td class="p-2.5 text-right">${esc(row[2])}</td><td class="p-2.5 text-right">${esc(row[3])}</td><td class="p-2.5 text-right font-semibold">${esc(row[4])}</td></tr>`).join('')}</tbody></table></div>` : ''}
                     ${r.proAnalysis ? `<div class="p-4 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[4px] text-sm leading-relaxed whitespace-pre-line">${esc(r.proAnalysis)}</div>` : ''}
-                    ${r.privatePdfPath ? `<button type="button" onclick="openPrivatePdf('${esc(r.privatePdfPath)}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 r-btn-navy text-xs">有料会員限定 PDF資料を開く ↗</button>` : ''}
+                    ${r.privatePdfPath ? `<button type="button" onclick="openPrivatePdf('${esc(r.privatePdfPath)}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 r-btn-navy text-xs">会員限定 PDF資料を開く ↗</button>` : ''}
                   </div>
-                ` : `<div class="p-5 r-card-sub border-[#101D2B] text-sm space-y-2.5"><div class="font-bold text-[#101D2B]">月次PL実数・敗因分析はStandard（月額¥2,980）以上限定です</div><button onclick="go('pricing')" class="px-4 py-2 r-btn-navy text-xs">料金プランを見る →</button></div>`}
+                ` : `<div class="p-5 r-card-sub border-[#101D2B] text-sm space-y-2.5"><div class="font-bold text-[#101D2B]">${freeNow ? 'システム開始半年間の無料キャンペーン中：ログインすると月次PL実数・敗因分析を閲覧できます' : '月次PL実数・敗因分析はStandard（月額¥2,980）以上限定です'}</div><button onclick="go('${freeNow ? 'mypage' : 'pricing'}')" class="px-4 py-2 r-btn-navy text-xs">${freeNow ? '無料ログインして読む →' : '料金プランを見る →'}</button></div>`}
                 ${renderQABlock('report', r.id, r.authorId, Boolean(r.isSeed))}
               </article>
             </div>`;
         }
       }
 
-      // 5. MARKET (ASSETS — 実案件 → サンプル案件の順で分離表示)
+      // 7. MARKET (ASSETS)
       else if (st.sec === 'market') {
         const cats = ['すべて','ソースコード','レシピ・仕入先','調査DB・検証録','LP・デザイン'];
         let list = (st.mCat === 'すべて' ? vAssets : vAssets.filter(p => p.cat === st.mCat))
@@ -1567,7 +1977,7 @@
         const renderPartCard = (p, i) => `
           <div onclick="openDrawer('part','${p.id}')" class="r-card p-5 hover:border-[#101D2B] cursor-pointer flex flex-col justify-between gap-4 transition-colors">
             <div class="space-y-2">
-              <div class="flex flex-wrap justify-between gap-1 text-xs"><span class="f-mono font-semibold text-[#101D2B] flex items-center gap-1.5">${sampleBadge(p)} ${esc(p.code)} · ${esc(p.cat)} ${ratingBadge(p.authorId)}</span><span class="f-mono px-2 py-0.5 bg-[#F2F4F2] rounded-[2px]">${p.price<=100000?'Standard〜可':'Pro法人限定'}</span></div>
+              <div class="flex flex-wrap justify-between gap-1 text-xs"><span class="f-mono font-semibold text-[#101D2B] flex items-center gap-1.5">${sampleBadge(p)} ${esc(p.code)} · ${esc(p.cat)} ${ratingBadge(p.authorId)}</span><span class="f-mono px-2 py-0.5 bg-[#F2F4F2] rounded-[2px]">${p.price<=100000?'Standard〜（半年無料中）':'法人審査済限定'}</span></div>
               <h2 class="f-serif text-base sm:text-lg font-bold text-[#101D2B] leading-snug">${esc(p.title)}</h2>
               <p class="text-xs sm:text-sm text-[#55626E]">${esc(p.summary)}</p>
             </div>
@@ -1583,7 +1993,7 @@
         app.innerHTML = `
           <div class="mb-6 border-b border-[#DCE2DE] pb-4">
             <div class="flex flex-wrap justify-between items-end gap-2">
-              <div><h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">解体パーツ取引所</h1><p class="text-xs sm:text-sm text-[#55626E] mt-1">最低出品¥30,000〜・手数料15%（最低¥5,000）。¥100,000以下はStandard会員から購入申込可。</p></div>
+              <div><h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">解体パーツ取引所</h1><p class="text-xs sm:text-sm text-[#55626E] mt-1">最低出品¥30,000〜・成約手数料15%（最低¥5,000・会費無料期間中も適用）。</p></div>
               <button onclick="go('submit',{submitType:'part'})" class="px-4 py-2 r-btn-navy text-xs">パーツを出品</button>
             </div>
             <div class="flex gap-2 overflow-x-auto no-sb mt-4">${cats.map(c=>`<button onclick="go('market',{mCat:'${c}',keepSearch:true})" class="px-3 py-1.5 text-xs border rounded-[4px] shrink-0 ${st.mCat===c?'bg-[#101D2B] text-white border-[#101D2B]':'bg-white border-[#DCE2DE] text-[#55626E]'}">${c}</button>`).join('')}</div>
@@ -1593,7 +2003,7 @@
           ${samples.length ? `${renderSampleNoticeBanner()}<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${samples.map((p,i)=>renderPartCard(p,i)).join('')}</div>` : ''}`;
       }
 
-      // 6. IDEAS (実案件 → サンプル案件の順で分離表示)
+      // 8. IDEAS
       else if (st.sec === 'ideas') {
         const filters = ['すべて','高校生（18歳未満）','高専生','大学生'];
         let list = (st.iFilter === 'すべて' ? vIdeas : vIdeas.filter(i => String(i.seg||'').includes(st.iFilter.replace('（18歳未満）',''))))
@@ -1623,7 +2033,7 @@
         app.innerHTML = `
           <div class="mb-6 border-b border-[#DCE2DE] pb-4">
             <div class="flex flex-wrap justify-between items-end gap-2">
-              <div><h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">次世代アイデア共創市場</h1><p class="text-xs sm:text-sm text-[#55626E] mt-1">出品無料・実名非公開。Pro法人のみ電磁的NDA同意のうえ核心設計の閲覧・オファーが可能。</p></div>
+              <div><h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">次世代アイデア共創市場</h1><p class="text-xs sm:text-sm text-[#55626E] mt-1">出品無料・実名非公開。実名審査済法人のみ電磁的NDA同意のうえ核心設計の閲覧・オファーが可能。</p></div>
               <button onclick="go('submit',{submitType:'idea'})" class="px-4 py-2 r-btn-primary text-xs">アイデアを出品</button>
             </div>
             <div class="flex gap-2 overflow-x-auto no-sb mt-4">${filters.map(f=>`<button onclick="go('ideas',{iFilter:'${f}',keepSearch:true})" class="px-3 py-1.5 text-xs border rounded-[4px] shrink-0 ${st.iFilter===f?'bg-[#1C8A68] text-white border-[#1C8A68]':'bg-white border-[#DCE2DE] text-[#55626E]'}">${f}</button>`).join('')}</div>
@@ -1633,7 +2043,7 @@
           ${samples.length ? `${renderSampleNoticeBanner()}<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${samples.map((x,i)=>renderIdeaCard(x,i)).join('')}</div>` : ''}`;
       }
 
-      // 7. DEDICATED DEAL ROOM
+      // 9. DEDICATED DEAL ROOM
       else if (st.sec === 'deals') {
         if (!st.user) {
           app.innerHTML = `<div class="max-w-lg mx-auto r-card p-8 text-center space-y-3"><h1 class="f-serif text-lg font-bold text-[#101D2B]">取引専用ルーム</h1><p class="text-sm text-[#55626E]">取引チャット・進行管理・評価を行うにはログインが必要です。</p><button onclick="go('mypage')" class="px-5 py-2.5 r-btn-navy text-xs">ログインする</button></div>`;
@@ -1731,7 +2141,7 @@
             </div>`}`;
       }
 
-      // 8. SELLER DASHBOARD
+      // 10. SELLER DASHBOARD
       else if (st.sec === 'seller') {
         if (!st.user) {
           app.innerHTML = `<div class="max-w-lg mx-auto r-card p-8 text-center space-y-3"><h1 class="f-serif text-lg font-bold text-[#101D2B]">出品者ダッシュボード</h1><p class="text-sm text-[#55626E]">出品の編集・削除・NDA閲覧足跡を確認するにはログインが必要です。</p><button onclick="go('mypage')" class="px-5 py-2.5 r-btn-navy text-xs">ログインする</button></div>`;
@@ -1745,7 +2155,7 @@
 
         app.innerHTML = `
           <div class="mb-6 flex flex-wrap justify-between items-end gap-3">
-            <div><h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">出品者ダッシュボード</h1><p class="text-xs sm:text-sm text-[#55626E] mt-1">出品中の案件の編集・削除、閲覧数、Pro法人からのNDA閲覧足跡を管理できます。</p></div>
+            <div><h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">出品者ダッシュボード</h1><p class="text-xs sm:text-sm text-[#55626E] mt-1">出品中の案件の編集・削除、閲覧数、法人からのNDA閲覧足跡を管理できます。</p></div>
             <button onclick="go('submit')" class="px-4 py-2.5 r-btn-primary text-xs">＋ 新しく出品する</button>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-7">
@@ -1776,12 +2186,12 @@
             <div class="lg:col-span-4 r-card p-5 space-y-3">
               <h2 class="text-sm font-bold text-[#101D2B] border-b border-[#DCE2DE] pb-2">電磁的NDA 閲覧足跡ログ</h2>
               ${st.footprints.length ? `<div class="divide-y divide-[#DCE2DE] text-xs">${st.footprints.map(f=>`<div class="py-2.5"><div class="font-semibold text-[#101D2B]">${esc(f.viewer_company_name)}</div><div class="f-mono text-[10px] text-[#55626E]">${new Date(f.agreed_at).toLocaleString('ja-JP')}</div></div>`).join('')}</div>`
-              : `<p class="text-xs text-[#55626E] py-4">Pro法人があなたのアイデアを開示すると、ここに法人名と日時が即時記録されます。</p>`}
+              : `<p class="text-xs text-[#55626E] py-4">審査済法人があなたのアイデアを開示すると、ここに法人名と日時が即時記録されます。</p>`}
             </div>
           </div>`;
       }
 
-      // 9. SUBMIT PAGE
+      // 11. SUBMIT PAGE
       else if (st.sec === 'submit') {
         const previewFee = calcPartFee(st.submitPricePreview);
         const previewNet = Math.max(0, st.submitPricePreview - previewFee);
@@ -1803,7 +2213,7 @@
                   </div>
                   <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">希望条件・予算目安</label><input id="s-i-budget" placeholder="例：企画買取 ¥200,000 または 共同開発＋ロイヤリティ5%" class="w-full px-3 py-2.5 r-input"/></div>
                   <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">公開概要（課題・着眼点）</label><textarea id="s-i-pitch" rows="3" required class="w-full px-3 py-2.5 r-input"></textarea></div>
-                  <div><label class="block text-xs font-semibold text-[#1C8A68] mb-1">核心設計・収益ロジック（NDA同意済Pro法人のみ閲覧可）</label><textarea id="s-i-core" rows="3" required class="w-full px-3 py-2.5 r-input"></textarea></div>
+                  <div><label class="block text-xs font-semibold text-[#1C8A68] mb-1">核心設計・収益ロジック（NDA同意済法人のみ閲覧可）</label><textarea id="s-i-core" rows="3" required class="w-full px-3 py-2.5 r-input"></textarea></div>
                   <label class="flex items-center gap-2 text-xs"><input id="s-i-minor" type="checkbox"/><span>18歳未満です（親権者同意2段階ゲートを適用）</span></label>
                 ` : st.submitType === 'part' ? `
                   <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">パーツ名</label><input id="s-p-title" required class="w-full px-3 py-2.5 r-input"/></div>
@@ -1812,7 +2222,7 @@
                     <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">譲渡価格（最低¥30,000）</label><input id="s-p-price" type="number" min="30000" step="1000" value="${st.submitPricePreview}" oninput="st.submitPricePreview=Number(this.value)||0;document.getElementById('live-part-fee').textContent='¥'+calcPartFee(st.submitPricePreview).toLocaleString();document.getElementById('live-part-net').textContent='¥'+Math.max(0,st.submitPricePreview-calcPartFee(st.submitPricePreview)).toLocaleString();" required class="w-full px-3 py-2.5 r-input f-mono"/></div>
                   </div>
                   <div class="p-3.5 r-card-sub text-xs space-y-1">
-                    <div class="flex justify-between"><span>仲介手数料（15%・最低¥5,000）</span><span id="live-part-fee" class="f-mono">¥${previewFee.toLocaleString()}</span></div>
+                    <div class="flex justify-between"><span>仲介手数料（15%・最低¥5,000 ※会費無料期間中も適用）</span><span id="live-part-fee" class="f-mono">¥${previewFee.toLocaleString()}</span></div>
                     <div class="flex justify-between font-bold text-[#1C8A68]"><span>成約時の最終手取り（見込）</span><span id="live-part-net" class="f-mono text-sm">¥${previewNet.toLocaleString()}</span></div>
                   </div>
                   <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">概要（個人情報は含めないでください）</label><textarea id="s-p-sum" rows="2" required class="w-full px-3 py-2.5 r-input"></textarea></div>
@@ -1825,7 +2235,7 @@
                     <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">純損失</label><input id="s-r-loss" value="-¥3,000,000" class="w-full px-3 py-2.5 r-input f-mono"/></div>
                   </div>
                   <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">無料公開パート</label><textarea id="s-r-free" rows="3" required class="w-full px-3 py-2.5 r-input"></textarea></div>
-                  <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">致命傷の敗因分析（有料限定）</label><textarea id="s-r-cause" rows="2" required class="w-full px-3 py-2.5 r-input"></textarea></div>
+                  <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">致命傷の敗因分析（会員限定）</label><textarea id="s-r-cause" rows="2" required class="w-full px-3 py-2.5 r-input"></textarea></div>
                   <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">再利用可能な知見</label><input id="s-r-lesson" required class="w-full px-3 py-2.5 r-input"/></div>
                 `}
                 ${renderUploadNoticeBox(st.submitType)}
@@ -1841,7 +2251,7 @@
                 </div>
                 ${st.submitType !== 'part' ? `
                   <div class="p-3 bg-[#FDF7EC] border border-[#E5C896] rounded-[4px] space-y-1.5 text-xs">
-                    <label class="block font-semibold text-[#8A5A14]">${st.submitType==='idea'?'NDA限定 PDF（核心設計・10MB以下）':'有料会員限定 PDF（月次PL詳細・10MB以下）'}</label>
+                    <label class="block font-semibold text-[#8A5A14]">${st.submitType==='idea'?'NDA限定 PDF（核心設計・10MB以下）':'会員限定 PDF（月次PL詳細・10MB以下）'}</label>
                     <input id="s-priv-pdf" type="file" accept="application/pdf" class="w-full text-xs"/>
                   </div>
                 ` : ''}
@@ -1851,30 +2261,50 @@
           </div>`;
       }
 
-      // 10. PRICING
+      // 12. PRICING
       else if (st.sec === 'pricing') {
         const pf = calcPartFee(st.simPrice), ifee = calcIdeaFee(st.simPrice);
         app.innerHTML = `
-          <div class="mb-6"><h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">会員プラン ＆ 手数料シミュレーター</h1><p class="text-xs sm:text-sm text-[#55626E] mt-1">出品・質問・取引チャットは無料会員から利用可能。創設メンバー100社はPro定価¥14,800が継続中ずっと¥9,800になります。</p></div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 text-xs sm:text-sm">
-            <div class="r-card p-5 flex flex-col justify-between"><div><div class="f-mono text-xs text-[#55626E]">FREE</div><div class="f-mono text-2xl font-bold text-[#101D2B] mt-1">¥0</div><ul class="mt-4 space-y-1.5 text-xs text-[#55626E]"><li>・全出品永久無料</li><li>・公開質問・スキ・取引チャット</li></ul></div><button onclick="go('mypage')" class="mt-5 py-2.5 r-btn-outline text-xs">無料登録</button></div>
-            <div class="r-card p-5 flex flex-col justify-between"><div><div class="f-mono text-xs text-[#55626E]">STANDARD（個人）</div><div class="f-mono text-2xl font-bold text-[#101D2B] mt-1">¥2,980<span class="text-xs font-normal">/月</span></div><ul class="mt-4 space-y-1.5 text-xs text-[#55626E]"><li>・検死レポート月次PL全文</li><li>・¥100,000以下パーツ購入可</li></ul></div><button onclick="notify('Standardプランは正式公開時にStripe決済から開始できます。')" class="mt-5 py-2.5 r-btn-navy text-xs">Standard申込</button></div>
-            <div class="r-card border-2 border-[#1C8A68] p-5 flex flex-col justify-between"><div><div class="flex justify-between items-center"><span class="f-mono text-xs text-[#1C8A68] font-semibold">PRO（法人審査）</span><span class="px-1.5 py-0.5 r-badge-gold f-mono text-[10px] font-semibold">残${st.siteSettings.pro_remaining_slots}枠</span></div><div class="mt-1"><span class="f-mono text-xs text-[#55626E] line-through block">定価 ¥14,800/月</span><span class="f-mono text-2xl font-bold text-[#1C8A68]">¥9,800</span><span class="text-xs">/月</span></div><ul class="mt-3 space-y-1.5 text-xs text-[#55626E]"><li>・全価格帯パーツ購入可</li><li>・アイデア電磁的NDA開示＆オファー</li><li>・創設バッジ＆先行案件アクセス</li></ul></div><button onclick="go('partner')" class="mt-5 py-2.5 r-btn-primary text-xs">創設パートナー先行登録 →</button></div>
-            <div class="r-card-sub p-5 flex flex-col justify-between"><div><div class="f-mono text-xs text-[#55626E]">ENTERPRISE</div><div class="f-mono text-2xl font-bold text-[#101D2B] mt-1">¥49,800〜<span class="text-xs font-normal">/月</span></div><ul class="mt-4 space-y-1.5 text-xs text-[#55626E]"><li>・複数担当者アカウント</li><li>・自社課題テーマの独自公募</li></ul></div><button onclick="go('corporate')" class="mt-5 py-2.5 r-btn-outline text-xs">法人問い合わせ</button></div>
-          </div>
-          <div class="max-w-xl r-card p-6 space-y-4 text-xs sm:text-sm">
-            <h2 class="f-serif text-base font-bold text-[#101D2B]">手数料・手取りシミュレーター（解体パーツ最低手数料 ¥5,000）</h2>
-            <div class="flex justify-between"><span>取引金額</span><span class="f-mono font-bold text-base text-[#101D2B]">¥${st.simPrice.toLocaleString()}</span></div>
-            <input type="range" min="30000" max="1000000" step="10000" value="${st.simPrice}" oninput="st.simPrice=+this.value;renderMain()" class="w-full"/>
-            <div class="p-4 r-card-sub space-y-2 text-xs">
-              <div class="flex justify-between"><span>解体パーツ売却時の出品者手取り</span><span class="f-mono font-bold text-[#1C8A68]">¥${(st.simPrice-pf).toLocaleString()}（手数料 ¥${pf.toLocaleString()}）</span></div>
-              <div class="flex justify-between"><span>アイデア買取時の出品者受取</span><span class="f-mono font-bold text-[#101D2B]">¥${st.simPrice.toLocaleString()}（100%受領 / 企業側 ¥${ifee.toLocaleString()}）</span></div>
-              <div class="flex justify-between"><span>共同開発成約時の企業負担手数料</span><span class="f-mono">${st.simPrice>=1000000?'¥110,000':'¥55,000'}</span></div>
+          <div class="space-y-7">
+            <div>
+              <h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">料金プラン・システム開始半年無料ルール ＆ 手数料シミュレーター</h1>
+              <p class="text-xs sm:text-sm text-[#55626E] mt-1">システム開始日（${esc(st.siteSettings.launch_date)}）から半年間（${esc(st.siteSettings.free_until_date)}まで）は年会費・月額会費が無料、その後は下記有料プランへ移行します。</p>
+            </div>
+
+            <div class="r-card border-l-4 border-l-[#1C8A68] p-5 sm:p-6 space-y-2.5 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 ${freeNow ? 'bg-[#1C8A68]' : 'bg-[#55626E]'} text-white f-mono text-[10px] font-semibold rounded-[2px]">
+                  ${freeNow ? `現在：会費無料期間中（〜${esc(st.siteSettings.free_until_date)}）` : `現在：通常有料プラン期間（${esc(st.siteSettings.free_until_date)} 無料期間終了）`}
+                </span>
+                <strong class="text-[#101D2B]">半年無料ルールの2つの重要事項</strong>
+              </div>
+              <ul class="space-y-1.5 text-[#33403C]">
+                <li>1. <strong>「システム開始日から半年間」の固定期間のみ無料：</strong>登録時期にかかわらず無料期間は ${esc(st.siteSettings.free_until_date)} で終了します。システム開始から半年経過後に登録・利用を開始される場合は、初月から有料プラン料金となります。</li>
+                <li>2. <strong>無料になるのは年会費・月額会費のみ：</strong>成約時の取引手数料（解体パーツ15%・最低¥5,000／アイデア買取15%・最低¥15,000／共同開発¥55,000〜）は無料期間中も通常通り申し受けます。</li>
+              </ul>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+              <div class="r-card p-5 flex flex-col justify-between"><div><div class="f-mono text-xs text-[#55626E]">FREE</div><div class="f-mono text-2xl font-bold text-[#101D2B] mt-1">¥0</div><ul class="mt-4 space-y-1.5 text-xs text-[#55626E]"><li>・全出品無料</li><li>・公開質問・スキ・取引チャット</li></ul></div><button onclick="go('mypage')" class="mt-5 py-2.5 r-btn-outline text-xs">無料登録</button></div>
+              <div class="r-card p-5 flex flex-col justify-between"><div><div class="f-mono text-xs text-[#55626E]">STANDARD（個人）</div><div class="mt-1">${freeNow ? `<span class="f-mono text-xs text-[#55626E] line-through block">半年後 ¥2,980/月</span><span class="f-mono text-2xl font-bold text-[#1C8A68]">現在 ¥0</span>` : `<span class="f-mono text-2xl font-bold text-[#101D2B]">¥2,980</span><span class="text-xs">/月</span>`}</div><ul class="mt-4 space-y-1.5 text-xs text-[#55626E]"><li>・検死レポート月次PL全文</li><li>・¥100,000以下パーツ購入可</li></ul></div><button onclick="go('mypage')" class="mt-5 py-2.5 r-btn-navy text-xs">${freeNow ? '無料期間で始める' : 'Standard申込'}</button></div>
+              <div class="r-card border-2 border-[#1C8A68] p-5 flex flex-col justify-between"><div><div class="flex justify-between items-center"><span class="f-mono text-xs text-[#1C8A68] font-semibold">PRO（法人審査）</span><span class="px-1.5 py-0.5 r-badge-gold f-mono text-[10px] font-semibold">残${st.siteSettings.pro_remaining_slots}枠</span></div><div class="mt-1">${freeNow ? `<span class="f-mono text-xs text-[#55626E] block">半年後 創設¥9,800/月（定価¥14,800）</span><span class="f-mono text-2xl font-bold text-[#1C8A68]">現在 ¥0</span>` : `<span class="f-mono text-xs text-[#55626E] line-through block">定価 ¥14,800/月</span><span class="f-mono text-2xl font-bold text-[#1C8A68]">¥9,800</span><span class="text-xs">/月</span>`}</div><ul class="mt-3 space-y-1.5 text-xs text-[#55626E]"><li>・全価格帯パーツ購入可</li><li>・アイデア電磁的NDA開示＆オファー（要法人審査）</li><li>・創設バッジ＆先行案件アクセス</li></ul></div><button onclick="go('partner')" class="mt-5 py-2.5 r-btn-primary text-xs">創設パートナー登録 →</button></div>
+              <div class="r-card-sub p-5 flex flex-col justify-between"><div><div class="f-mono text-xs text-[#55626E]">ENTERPRISE</div><div class="mt-1">${freeNow ? `<span class="f-mono text-xs text-[#55626E] block">半年後 ¥49,800〜/月</span><span class="f-mono text-2xl font-bold text-[#1C8A68]">現在 ¥0</span>` : `<span class="f-mono text-2xl font-bold text-[#101D2B]">¥49,800〜</span><span class="text-xs">/月</span>`}</div><ul class="mt-4 space-y-1.5 text-xs text-[#55626E]"><li>・複数担当者アカウント</li><li>・自社課題テーマの独自公募</li></ul></div><button onclick="go('corporate')" class="mt-5 py-2.5 r-btn-outline text-xs">法人問い合わせ</button></div>
+            </div>
+
+            <div class="max-w-xl r-card p-6 space-y-4 text-xs sm:text-sm">
+              <h2 class="f-serif text-base font-bold text-[#101D2B]">取引手数料・手取りシミュレーター（※会費無料期間中も適用）</h2>
+              <div class="flex justify-between"><span>取引金額</span><span class="f-mono font-bold text-base text-[#101D2B]">¥${st.simPrice.toLocaleString()}</span></div>
+              <input type="range" min="30000" max="1000000" step="10000" value="${st.simPrice}" oninput="st.simPrice=+this.value;renderMain()" class="w-full"/>
+              <div class="p-4 r-card-sub space-y-2 text-xs">
+                <div class="flex justify-between"><span>解体パーツ売却時の出品者手取り</span><span class="f-mono font-bold text-[#1C8A68]">¥${(st.simPrice-pf).toLocaleString()}（手数料 ¥${pf.toLocaleString()}）</span></div>
+                <div class="flex justify-between"><span>アイデア買取時の出品者受取</span><span class="f-mono font-bold text-[#101D2B]">¥${st.simPrice.toLocaleString()}（全額受領 / 企業側手数料 ¥${ifee.toLocaleString()}）</span></div>
+                <div class="flex justify-between"><span>共同開発成約時の企業負担手数料</span><span class="f-mono">${st.simPrice>=1000000?'¥110,000':'¥55,000'}</span></div>
+              </div>
             </div>
           </div>`;
       }
 
-      // 11. MYPAGE
+      // 13. MYPAGE（個人・学生／法人・企業の2択登録UI）
       else if (st.sec === 'mypage') {
         const likedKeys = Object.keys(st.myLikes);
         const myRevs = st.user ? (st.reviewsByUser[st.user.id] || []) : [];
@@ -1885,30 +2315,72 @@
               ${st.user ? `<div class="flex gap-2"><button onclick="go('seller')" class="px-3 py-1.5 r-btn-outline text-xs">出品者管理へ</button><button onclick="signOut()" class="px-3 py-1.5 r-btn-outline text-xs">ログアウト</button></div>` : ''}
             </div>
             ${!st.user ? `
-              <div class="r-card p-6 space-y-4">
+              <div class="r-card p-6 space-y-5">
                 <div class="flex gap-2 border-b border-[#DCE2DE] pb-3 text-xs">
-                  <button onclick="st.authMode='login';renderMain()" class="px-4 py-2 rounded-[4px] ${st.authMode==='login'?'bg-[#101D2B] text-white':'bg-[#F2F4F2]'}">ログイン</button>
-                  <button onclick="st.authMode='signup';renderMain()" class="px-4 py-2 rounded-[4px] ${st.authMode==='signup'?'bg-[#101D2B] text-white':'bg-[#F2F4F2]'}">新規会員登録</button>
+                  <button type="button" onclick="st.authMode='login';renderMain()" class="px-4 py-2 rounded-[4px] font-medium ${st.authMode==='login'?'bg-[#101D2B] text-white':'bg-[#F2F4F2] text-[#55626E]'}">ログイン</button>
+                  <button type="button" onclick="st.authMode='signup';renderMain()" class="px-4 py-2 rounded-[4px] font-medium ${st.authMode==='signup'?'bg-[#101D2B] text-white':'bg-[#F2F4F2] text-[#55626E]'}">新規会員登録（無料）</button>
                 </div>
-                <form onsubmit="handleAuth(event)" class="space-y-3.5 text-sm">
-                  ${st.authMode==='signup'?`
-                    <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">表示名</label><input id="a-name" required class="w-full px-3 py-2.5 r-input"/></div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">区分</label><select id="a-cat" class="w-full px-3 py-2.5 r-input"><option value="individual">個人</option><option value="highschool">高校生</option><option value="college">高専・大学生</option><option value="corporation">法人</option></select></div>
-                      <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">法人名（任意）</label><input id="a-comp" class="w-full px-3 py-2.5 r-input"/></div>
+
+                <form onsubmit="handleAuth(event)" class="space-y-4 text-sm">
+                  ${st.authMode === 'signup' ? `
+                    <div class="space-y-1.5">
+                      <label class="block text-xs font-semibold text-[#101D2B]">登録タイプを選択</label>
+                      <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="st.authRole='individual';renderMain()" class="p-3 border rounded-[5px] text-left transition-colors ${st.authRole!=='corporation'?'border-[#1C8A68] bg-[#EEF5F2]':'border-[#DCE2DE] bg-white hover:bg-[#F6F7F5]'}">
+                          <div class="text-xs font-bold ${st.authRole!=='corporation'?'text-[#1C8A68]':'text-[#101D2B]'}">個人・学生</div>
+                          <div class="text-[11px] text-[#55626E] mt-0.5">アイデア・パーツ出品、記事閲覧</div>
+                        </button>
+                        <button type="button" onclick="st.authRole='corporation';renderMain()" class="p-3 border rounded-[5px] text-left transition-colors ${st.authRole==='corporation'?'border-[#101D2B] bg-[#F2F4F2]':'border-[#DCE2DE] bg-white hover:bg-[#F6F7F5]'}">
+                          <div class="text-xs font-bold text-[#101D2B]">法人・企業</div>
+                          <div class="text-[11px] text-[#55626E] mt-0.5">NDA開示・買収・共同開発オファー</div>
+                        </button>
+                      </div>
                     </div>
-                    <label class="flex items-center gap-2 text-xs"><input id="a-minor" type="checkbox"/><span>18歳未満です</span></label>
-                  `:''}
-                  <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">メールアドレス</label><input id="a-email" type="email" required class="w-full px-3 py-2.5 r-input"/></div>
-                  <div><label class="block text-xs font-semibold text-[#101D2B] mb-1">パスワード（6文字以上）</label><input id="a-pass" type="password" minlength="6" required class="w-full px-3 py-2.5 r-input"/></div>
-                  <button type="submit" ${st.busy?'disabled':''} class="w-full py-3 r-btn-navy text-sm">${st.authMode==='signup'?'登録する':'ログインする'}</button>
+
+                    ${st.authRole === 'corporation' ? `
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[5px]">
+                        <div>
+                          <label class="block text-xs font-semibold text-[#101D2B] mb-1">会社名 <span class="text-[#A63A3A]">*</span></label>
+                          <input id="a-comp" required placeholder="例：株式会社〇〇" class="w-full px-3 py-2.5 r-input bg-white"/>
+                        </div>
+                        <div>
+                          <label class="block text-xs font-semibold text-[#101D2B] mb-1">ご担当者名 <span class="text-[#A63A3A]">*</span></label>
+                          <input id="a-name" required placeholder="例：山田 太郎" class="w-full px-3 py-2.5 r-input bg-white"/>
+                        </div>
+                        <p class="sm:col-span-2 text-[11px] text-[#55626E]">※ご登録後、運営事務局にて法人確認が完了するとアイデアの電磁的NDA開示が可能になります。</p>
+                      </div>
+                    ` : `
+                      <div class="space-y-3 p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[5px]">
+                        <div>
+                          <label class="block text-xs font-semibold text-[#101D2B] mb-1">表示名（ニックネーム可） <span class="text-[#A63A3A]">*</span></label>
+                          <input id="a-name" required placeholder="例：ソウタ / 個人開発者A" class="w-full px-3 py-2.5 r-input bg-white"/>
+                        </div>
+                        <label class="flex items-start gap-2 text-xs cursor-pointer pt-0.5">
+                          <input id="a-minor" type="checkbox" class="mt-0.5"/>
+                          <span><strong>18歳未満です</strong><span class="block text-[11px] text-[#55626E]">※出品時は実名・学校名非公開。企業からオファーが届いた段階で親権者同意を確認します。</span></span>
+                        </label>
+                      </div>
+                    `}
+                  ` : ''}
+
+                  <div>
+                    <label class="block text-xs font-semibold text-[#101D2B] mb-1">${st.authMode==='signup' && st.authRole==='corporation' ? '法人メールアドレス' : 'メールアドレス'}</label>
+                    <input id="a-email" type="email" required placeholder="mail@example.com" class="w-full px-3 py-2.5 r-input"/>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[#101D2B] mb-1">パスワード（6文字以上）</label>
+                    <input id="a-pass" type="password" minlength="6" required placeholder="6文字以上の半角英数字" class="w-full px-3 py-2.5 r-input"/>
+                  </div>
+                  <button type="submit" ${st.busy?'disabled':''} class="w-full py-3 ${st.authMode==='signup'?'r-btn-primary':'r-btn-navy'} text-sm font-semibold disabled:opacity-50">
+                    ${st.busy ? '処理中...' : (st.authMode==='signup' ? (st.authRole==='corporation' ? '法人アカウントを無料登録する →' : '個人・学生アカウントを無料登録する →') : 'ログインする')}
+                  </button>
                 </form>
               </div>
             ` : `
               <div class="r-card p-5 text-sm space-y-2.5">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                   <span class="font-bold text-base text-[#101D2B]">${esc(st.profile?.display_name || st.user.email)} ${st.profile?.is_founding_member?'<span class="ml-1 px-2 py-0.5 bg-[#1C8A68] text-white f-mono text-[10px] rounded-[2px]">創設パートナー</span>':''}</span>
-                  <span class="f-mono text-xs px-2 py-0.5 bg-[#F2F4F2] border border-[#DCE2DE] rounded-[2px]">${tier().toUpperCase()} / ${st.profile?.is_verified_corp?'法人認証済':'一般'}</span>
+                  <span class="f-mono text-xs px-2 py-0.5 bg-[#F2F4F2] border border-[#DCE2DE] rounded-[2px]">${tier().toUpperCase()} / ${st.profile?.is_verified_corp?'法人認証済':'一般'} ${freeNow?'(半年無料期間中)':''}</span>
                 </div>
                 <div class="f-mono text-xs text-[#55626E]">${esc(st.user.email)}</div>
                 <div class="flex flex-wrap gap-2 pt-2 text-xs">
@@ -1935,7 +2407,7 @@
           </div>`;
       }
 
-      // 12. 7-TAB ADMIN CONSOLE
+      // 14. 8-TAB ADMIN CONSOLE（7番目に「お知らせ配信」タブ）
       else if (st.sec === 'admin') {
         if (!isAdmin()) {
           app.innerHTML = `<div class="max-w-md mx-auto r-card p-8 text-center text-sm text-[#A63A3A]">運営アカウント（${ADMIN_EMAIL}）でのみアクセスできます。</div>`;
@@ -1944,8 +2416,8 @@
         const stdCnt = st.adminProfiles.filter(u => u.plan === 'standard').length;
         const proCnt = st.adminProfiles.filter(u => u.plan === 'pro' || u.plan === 'enterprise').length;
         const foundingCnt = st.adminProfiles.filter(u => u.is_founding_member).length;
-        const estMrr = stdCnt * 2980 + proCnt * 9800;
-        const pool15 = Math.round(estMrr * 0.15);
+        const estMrr = freeNow ? 0 : (stdCnt * 2980 + proCnt * 9800);
+        const postFreeMrr = stdCnt * 2980 + proCnt * 9800;
         const pendingCorp = st.adminProfiles.filter(u => u.user_category === 'corporation' && !u.is_verified_corp);
 
         const inqs = st.adminInquiries;
@@ -1978,7 +2450,8 @@
           ['offers',`4. 全取引(${st.offers.length})`],
           ['listings','5. 出品管理'],
           ['mod','6. 質問・評価'],
-          ['settings','7. 監査・サイト設定']
+          ['news',`7. お知らせ配信(${st.adminAnnouncements.length})`],
+          ['settings','8. 監査・半年無料設定']
         ];
 
         app.innerHTML = `
@@ -1994,9 +2467,19 @@
             <div class="space-y-6">
               <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div class="r-card p-4"><span class="text-xs text-[#55626E] block">総会員数 / 創設確定</span><span class="f-mono text-xl font-bold text-[#101D2B]">${st.adminProfiles.length} 名</span><span class="text-[11px] text-[#1C8A68] block">創設枠: ${foundingCnt}/100社</span></div>
-                <div class="r-card p-4"><span class="text-xs text-[#55626E] block">概算MRR</span><span class="f-mono text-xl font-bold text-[#1C8A68]">¥${estMrr.toLocaleString()}</span><span class="text-[11px] text-[#55626E] block">還元15%枠: ¥${pool15.toLocaleString()}</span></div>
+                <div class="r-card p-4"><span class="text-xs text-[#55626E] block">現在MRR / 無料終了後見込</span><span class="f-mono text-xl font-bold text-[#1C8A68]">¥${estMrr.toLocaleString()}</span><span class="text-[11px] text-[#55626E] block">半年後見込: ¥${postFreeMrr.toLocaleString()}/月</span></div>
                 <div class="r-card p-4"><span class="text-xs text-[#55626E] block">未対応 / 期限超過CRM</span><span class="f-mono text-xl font-bold ${(pendingInq.length+overdueInq.length)?'text-[#A63A3A]':'text-[#101D2B]'}">${pendingInq.length} / ${overdueInq.length}</span></div>
                 <div class="r-card p-4"><span class="text-xs text-[#55626E] block">法人審査待ち</span><span class="f-mono text-xl font-bold ${pendingCorp.length?'text-[#A63A3A]':'text-[#101D2B]'}">${pendingCorp.length} 社</span></div>
+              </div>
+              <div class="r-card p-5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div>
+                  <div class="font-bold text-sm text-[#101D2B]">システム開始半年間無料ステータス：${freeNow ? '<span class="text-[#1C8A68]">適用中（会費¥0・手数料通常）</span>' : '<span class="text-[#55626E]">期間終了（通常有料期間）</span>'}</div>
+                  <div class="text-[#55626E] mt-0.5 f-mono">開始日 ${esc(st.siteSettings.launch_date)} 〜 無料期限 ${esc(st.siteSettings.free_until_date)}</div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="go('admin',{adminTab:'news'})" class="px-3.5 py-2 r-btn-primary">お知らせを投稿する</button>
+                  <button onclick="go('admin',{adminTab:'settings'})" class="px-3.5 py-2 r-btn-outline">無料期間の日付を変更</button>
+                </div>
               </div>
               <div class="r-card p-5 space-y-3 text-xs">
                 <h2 class="font-bold text-sm text-[#101D2B]">全データCSVエクスポート</h2>
@@ -2127,14 +2610,85 @@
               <div class="r-card p-5 space-y-3"><h2 class="font-bold text-sm text-[#101D2B]">取引評価レビュー監視</h2>${st.adminReviews.map(rv => `<div class="p-3 border border-[#DCE2DE] bg-[#F6F7F5] rounded-[4px] space-y-1"><div class="flex justify-between"><span class="font-semibold">${'★'.repeat(rv.rating)} (${esc(rv.reviewer_name)})</span><button onclick="adminDeleteItem('user_reviews','${rv.id}','評価')" class="text-[#A63A3A] underline">削除</button></div><p>${esc(rv.comment||'コメントなし')}</p></div>`).join('') || '<p class="text-[#55626E]">評価なし</p>'}</div>
             </div>
 
+          ` : st.adminTab === 'news' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+              <form onsubmit="adminCreateAnnouncement(event)" class="lg:col-span-5 r-card p-5 space-y-3.5">
+                <h2 class="font-bold text-sm text-[#101D2B] border-b border-[#DCE2DE] pb-2">新規お知らせを配信する</h2>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block font-medium mb-1">カテゴリ</label>
+                    <select name="category" class="w-full px-3 py-2 r-input">
+                      <option value="今後の方針">今後の方針</option>
+                      <option value="お知らせ">お知らせ</option>
+                      <option value="料金・キャンペーン">料金・キャンペーン</option>
+                      <option value="メンテナンス">メンテナンス</option>
+                      <option value="新機能">新機能</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-medium mb-1">公開日</label>
+                    <input name="published_date" type="date" value="${todayIso()}" required class="w-full px-3 py-2 r-input f-mono"/>
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-medium mb-1">タイトル <span class="text-[#A63A3A]">*</span></label>
+                  <input name="title" required placeholder="例：【重要】システム開始から半年間の会費無料について" class="w-full px-3 py-2 r-input"/>
+                </div>
+                <div>
+                  <label class="block font-medium mb-1">本文 <span class="text-[#A63A3A]">*</span></label>
+                  <textarea name="body" rows="5" required placeholder="お知らせの詳細を入力..." class="w-full px-3 py-2 r-input"></textarea>
+                </div>
+                <div class="flex flex-wrap gap-4 pt-1">
+                  <label class="flex items-center gap-1.5 font-medium"><input name="is_pinned" type="checkbox"/><span>上部にピン留め（固定）</span></label>
+                  <label class="flex items-center gap-1.5 font-medium text-[#1C8A68]"><input name="is_published" type="checkbox" checked/><span>すぐに公開する</span></label>
+                </div>
+                <button type="submit" class="w-full py-2.5 r-btn-primary text-xs font-semibold">お知らせを保存・配信する</button>
+              </form>
+
+              <div class="lg:col-span-7 space-y-3">
+                <div class="flex justify-between items-center">
+                  <h2 class="font-bold text-sm text-[#101D2B]">配信済み・下書きお知らせ一覧（${st.adminAnnouncements.length}件）</h2>
+                  <button onclick="go('news')" class="text-[#1C8A68] hover:underline">公開ページを確認 →</button>
+                </div>
+                ${st.adminAnnouncements.map(a => `
+                  <div class="r-card p-4 space-y-2 ${!a.is_published ? 'opacity-65 bg-[#F6F7F5]' : ''}">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="f-mono text-[#55626E]">${esc(a.published_date)}</span>
+                        <span class="px-2 py-0.5 bg-[#F2F4F2] border border-[#DCE2DE] rounded-[2px] font-medium">${esc(a.category)}</span>
+                        ${a.is_pinned ? '<span class="px-1.5 py-0.5 r-badge-gold f-mono text-[10px] font-semibold">固定</span>' : ''}
+                        <span class="px-1.5 py-0.5 rounded-[2px] f-mono text-[10px] ${a.is_published?'bg-[#1C8A68] text-white':'bg-[#55626E] text-white'}">${a.is_published?'公開中':'非公開'}</span>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        <button onclick="adminToggleAnnouncement('${a.id}','is_pinned',${!a.is_pinned})" class="px-2 py-1 r-btn-outline">${a.is_pinned?'固定解除':'固定'}</button>
+                        <button onclick="adminToggleAnnouncement('${a.id}','is_published',${!a.is_published})" class="px-2 py-1 r-btn-outline">${a.is_published?'非公開にする':'公開する'}</button>
+                        <button onclick="openEditAnnouncementModal('${a.id}')" class="px-2.5 py-1 r-btn-navy">編集</button>
+                        <button onclick="adminDeleteItem('announcements','${a.id}','お知らせ')" class="px-2 py-1 border border-[#A63A3A] text-[#A63A3A] rounded-[4px]">削除</button>
+                      </div>
+                    </div>
+                    <div class="font-bold text-sm text-[#101D2B]">${esc(a.title)}</div>
+                    <p class="text-[#55626E] whitespace-pre-line line-clamp-3">${esc(a.body)}</p>
+                  </div>
+                `).join('') || '<div class="r-card p-6 text-center text-[#55626E]">まだお知らせがありません。左のフォームから配信できます。</div>'}
+              </div>
+            </div>
+
           ` : `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
               <form onsubmit="adminSaveSettings(event)" class="lg:col-span-5 r-card p-5 space-y-4">
-                <h2 class="font-bold text-sm text-[#101D2B] border-b border-[#DCE2DE] pb-2">サイト全体設定（即時反映）</h2>
+                <h2 class="font-bold text-sm text-[#101D2B] border-b border-[#DCE2DE] pb-2">サイト全体・システム開始半年無料設定（即時反映）</h2>
+                <div class="p-3 bg-[#EEF5F2] border border-[#CFE0D8] rounded-[4px] space-y-2.5">
+                  <div class="font-bold text-[#0E241E]">システム開始半年間・会費無料ルール設定</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div><label class="block font-medium mb-1">システム開始日</label><input id="set-launch-date" type="date" value="${esc(st.siteSettings.launch_date||'2026-12-20')}" class="w-full px-2.5 py-1.5 r-input bg-white f-mono"/></div>
+                    <div><label class="block font-medium mb-1">会費無料終了日</label><input id="set-free-until" type="date" value="${esc(st.siteSettings.free_until_date||'2027-06-20')}" class="w-full px-2.5 py-1.5 r-input bg-white f-mono"/></div>
+                  </div>
+                  <p class="text-[11px] text-[#33403C]">※今日の日付が「会費無料終了日」を過ぎると、自動的に全ページが通常有料プラン表示・判定へ切り替わります。</p>
+                </div>
                 <div><label class="block font-medium mb-1">Pro法人創設枠・残り社数（排他制御RPCと自動連動）</label><input id="set-slots" type="number" value="${st.siteSettings.pro_remaining_slots}" class="w-full px-3 py-2 r-input f-mono"/></div>
                 <label class="flex items-center gap-2 font-medium"><input id="set-samples" type="checkbox" ${st.siteSettings.show_samples!==false?'checked':''}/><span>デモ用サンプル案件（SAMPLEラベル付）を表示する</span></label>
-                <label class="flex items-center gap-2"><input id="set-b-en" type="checkbox" ${st.siteSettings.banner_enabled?'checked':''}/><span>サイト上部にお知らせバナーを表示する</span></label>
-                <div><label class="block font-medium mb-1">お知らせバナー文言</label><input id="set-b-txt" value="${esc(st.siteSettings.banner_text)}" placeholder="例：創設パートナー企業 先着100社募集中" class="w-full px-3 py-2 r-input"/></div>
+                <label class="flex items-center gap-2"><input id="set-b-en" type="checkbox" ${st.siteSettings.banner_enabled?'checked':''}/><span>追加の緊急お知らせバナーを表示する</span></label>
+                <div><label class="block font-medium mb-1">追加お知らせバナー文言</label><input id="set-b-txt" value="${esc(st.siteSettings.banner_text)}" placeholder="例：創設パートナー企業 先着100社募集中" class="w-full px-3 py-2 r-input"/></div>
                 <label class="flex items-center gap-2 text-[#A63A3A] font-semibold"><input id="set-maint" type="checkbox" ${st.siteSettings.maintenance_mode?'checked':''}/><span>緊急メンテナンスモード（新規出品・オファー停止）</span></label>
                 <button type="submit" class="w-full py-2.5 r-btn-primary">設定を保存してサイトへ即時反映</button>
               </form>
@@ -2170,9 +2724,14 @@
 
     function renderDrawer() {
       const box = document.getElementById('drawer-body');
+      const freeNow = isSystemFreePeriod();
       if (st.drawerType === 'part') {
         const p = st.assets.find(x => x.id === st.drawerId); if (!p) return;
-        const canBuy = !p.isSeed && (tier() === 'pro' || (tier() === 'standard' && p.price <= 100000));
+        const canBuy = !p.isSeed && (
+          tier() === 'pro' ||
+          isProVerified() ||
+          ((tier() === 'standard' || (freeNow && Boolean(st.user))) && p.price <= 100000)
+        );
         const sent = st.sentOffersMap[p.id];
         box.innerHTML = `
           <div class="p-5 sm:p-6 space-y-4">
@@ -2182,7 +2741,7 @@
             </div>
             ${p.isSeed ? `<div class="r-card-sub px-3.5 py-2.5 text-xs text-[#55626E]"><strong>参考用サンプル案件：</strong> 掲載イメージ用の見本データのため、実際の購入申込・質問はできません。</div>` : ''}
             <h2 class="f-serif text-lg font-bold text-[#101D2B] leading-snug">${esc(p.title)}</h2>
-            <div class="f-mono text-xl font-bold text-[#101D2B]">¥${Number(p.price).toLocaleString()} <span class="text-xs font-normal text-[#55626E] block sm:inline">（手数料15%・最低¥5,000 / 手取り ¥${(p.price-calcPartFee(p.price)).toLocaleString()}）</span></div>
+            <div class="f-mono text-xl font-bold text-[#101D2B]">¥${Number(p.price).toLocaleString()} <span class="text-xs font-normal text-[#55626E] block sm:inline">（成約手数料15%・最低¥5,000 / 手取り ¥${(p.price-calcPartFee(p.price)).toLocaleString()}）</span></div>
             ${renderPublicMediaBlock(p)}
             <ul class="border-t border-[#DCE2DE] divide-y divide-[#DCE2DE] text-sm">${(p.items||[]).map(i=>`<li class="py-2.5">・${esc(i)}</li>`).join('')}</ul>
             ${renderQABlock('asset', p.id, p.authorId, Boolean(p.isSeed))}
@@ -2191,7 +2750,7 @@
             ${p.isSeed ? `<button type="button" disabled class="w-full py-3 bg-[#E5EAE7] text-[#55626E] text-xs font-medium rounded-[4px] cursor-not-allowed">サンプル案件のため購入申込不可</button>`
             : sent ? `<button onclick="closeDrawer();go('deals')" class="w-full py-3 r-btn-primary text-xs">✓ 申込済 — 取引専用ルームを開く →</button>`
             : canBuy ? `<button onclick="sendOffer('asset','${p.id}','${p.authorId||''}','7日間検収エスクロー購入',${p.price},false)" class="w-full py-3 r-btn-navy text-xs">購入申込して取引ルームを開く</button>`
-            : `<button onclick="closeDrawer();go('pricing')" class="w-full py-3 r-btn-primary text-xs">購入に必要な会員プランを確認する</button>`}
+            : `<button onclick="closeDrawer();go('${freeNow && !st.user ? 'mypage' : 'pricing'}')" class="w-full py-3 r-btn-primary text-xs">${freeNow && !st.user ? 'ログインして購入申込へ進む（半年会費無料中）' : '購入に必要な会員プラン・法人審査を確認する'}</button>`}
           </div>`;
       } else if (st.drawerType === 'idea') {
         const x = st.ideas.find(i => i.id === st.drawerId); if (!x) return;
@@ -2210,9 +2769,9 @@
             <p class="text-sm leading-relaxed">${esc(x.problem)}</p>
             ${renderPublicMediaBlock(x)}
             <div class="pt-3 border-t border-[#DCE2DE]">
-              <h3 class="text-xs font-bold text-[#101D2B] mb-2">核心設計・収益ロジック（Pro法人NDA限定）</h3>
-              ${!isProVerified() && !isAdmin() ? `<div class="p-4 r-card-sub border-[#101D2B] text-xs sm:text-sm space-y-2.5"><p>法人実名審査を通過したPro法人会員のみNDA同意後に閲覧可能です。</p><button onclick="closeDrawer();go('partner')" class="w-full py-2.5 r-btn-primary text-xs">Pro創設パートナー（¥9,800/月）を見る</button></div>`
-           : !unlocked ? `<button onclick="st.pendingNdaId='${x.id}';document.getElementById('nda-modal').classList.replace('hidden','flex')" class="w-full py-3 r-btn-primary text-xs">電磁的NDAに同意して核心設計を開示する</button>`
+              <h3 class="text-xs font-bold text-[#101D2B] mb-2">核心設計・収益ロジック（実名審査済法人・NDA限定）</h3>
+              ${!isProVerified() && !isAdmin() ? `<div class="p-4 r-card-sub border-[#101D2B] text-xs sm:text-sm space-y-2.5"><p>法人実名審査を通過した法人会員のみNDA同意後に閲覧可能です（${freeNow ? `システム開始半年間の ${esc(st.siteSettings.free_until_date)} までは会費¥0` : 'Proプラン以上'}）。</p><button onclick="closeDrawer();go('partner')" class="w-full py-2.5 r-btn-primary text-xs">法人審査・創設パートナー登録へ →</button></div>`
+              : !unlocked ? `<button onclick="st.pendingNdaId='${x.id}';document.getElementById('nda-modal').classList.replace('hidden','flex')" class="w-full py-3 r-btn-primary text-xs">電磁的NDAに同意して核心設計を開示する</button>`
               : `<div class="p-4 bg-[#F6F7F5] border border-[#1C8A68] rounded-[4px] text-sm whitespace-pre-line leading-relaxed">${esc(core || '核心設計開示済')}${sec?.private_pdf_path ? `<div class="mt-3"><button type="button" onclick="openPrivatePdf('${esc(sec.private_pdf_path)}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 r-btn-primary text-xs">NDA限定 PDF資料を開く ↗</button></div>` : ''}</div>`}
             </div>
             ${renderQABlock('idea', x.id, x.authorId, Boolean(x.isSeed))}
@@ -2223,7 +2782,7 @@
             : (isProVerified() || isAdmin()) && unlocked ? `
               <button onclick="sendOffer('idea','${x.id}','${x.authorId||''}','共同開発・スポンサー',${x.price||350000},${x.isMinor})" class="w-full py-3 r-btn-primary text-xs">共同開発オファーを送る</button>
               <button onclick="sendOffer('idea','${x.id}','${x.authorId||''}','企画買取',${x.price||200000},${x.isMinor})" class="w-full py-3 r-btn-outline text-xs">企画買取オファーを送る</button>`
-            : `<p class="text-xs text-center text-[#55626E]">オファーにはPro法人でのNDA開示が必要です</p>`}
+            : `<p class="text-xs text-center text-[#55626E]">オファーには実名審査済法人でのNDA開示が必要です</p>`}
           </div>`;
       }
     }
@@ -2256,5 +2815,3 @@
   </script>
 </body>
 </html>
-
-ここにも何もないの？
