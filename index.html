@@ -670,32 +670,167 @@
       }, 40);
     }
 
+   // =========================================================================
+    // 4-C. GEMINI AI LISTING COACH & EXAMINER (3-Step Interview + Examiner Review)
     // =========================================================================
-    // 4-C. GEMINI AI LISTING ASSISTANT (Edge Function + Offline Fallback)
-    // =========================================================================
+    const AI_INTERVIEW_CONFIG = {
+      idea: [
+        {
+          q: 'Q1. 誰のどんな「不便・もったいない」を見つけましたか？',
+          hint: '実体験や現場で見聞きした具体的な困りごとを書くほど法人に刺さります（※具体的な学校名や本名は書かないでください）。',
+          ph: '例：地方高校の部活遠征では15人規模でも大型バス1台（日額15万円ほど）を借り切るしかなく、部費の負担が重くなっている。',
+          chips: ['自分の実体験から発見', '現場への聞き取りで確認', '既存サービスが高額・不便', '地方ならではの課題']
+        },
+        {
+          q: 'Q2. どうやって解決しますか？調べた数字や試作はありますか？',
+          hint: '具体的な仕組みや試作コード、アンケート結果などは自動的に「電磁的NDA限定欄」へ安全に振り分けられます。',
+          ph: '例：大会日程PDFから同日・同方面の近隣校を抽出して空席を相乗りする配車スクリプトをPythonで試作。14校調査で遠征の38%が重複していた。',
+          chips: ['試作コード・モックあり', 'アンケート・聞き取り調査あり', '原価・収益の試算あり', 'これから試作予定（構想段階）']
+        },
+        {
+          q: 'Q3. 企業に何を求めますか？（希望する組み方・予算目安）',
+          hint: '企画ごとの買取希望か、開発費・販路を出してもらう共同開発希望かを書きます（迷ったら「どちらも可」でOK）。',
+          ph: '例：旅行会社やバス手配システム会社と共同開発（開発支援30万円＋ロイヤリティ5%）、または企画・試作一式20万円での買取も可。',
+          chips: ['買取・共同開発どちらも可', '共同開発スポンサー＋ロイヤリティ希望', '企画買取（15〜30万円目安）', '既存事業への組み込み提案']
+        }
+      ],
+      part: [
+        {
+          q: 'Q1. どんな事業で作った、何のパーツ（事業資産）ですか？',
+          hint: '機能概要、使用技術（React/Supabase等）、デザインツール、レシピや調査データの種類を書きます。',
+          ph: '例：個人サロン向けに開発したLINE予約＆写真カルテSaaSの本番ソースコード一式（TypeScript / React / Supabase / Stripe連携）。',
+          chips: ['本番稼働ソースコード一式', '薬機法・法務チェック済LP', '独自レシピ・仕入先リスト', '広告ABテスト・顧客調査DB']
+        },
+        {
+          q: 'Q2. どのくらい稼働・検証した実績がありますか？どんな企業に向いていますか？',
+          hint: '導入数、CVR、検証期間などの事実と、個人情報・顧客データが消去済みである旨を書くと安心されます。',
+          ph: '例：62店舗で18ヶ月実稼働し月次継続率98%だった基盤。顧客データは完全消去済。美容ディーラー等が既存顧客に配れば開発費ゼロで即展開可能。',
+          chips: ['本番環境での稼働実績あり', '個人情報・顧客データ完全消去済', '既存販路を持つ企業なら即転用可']
+        },
+        {
+          q: 'Q3. 渡せるファイル一式と、引き継ぎサポート・希望譲渡価格は？',
+          hint: '最低出品価格は¥30,000です。著作権譲渡の有無やオンライン引き継ぎ面談（60分など）をつけると成約しやすくなります。',
+          ph: '例：全ソースコード（著作権譲渡）、DBスキーマ定義書、環境構築手順書、Zoom引き継ぎ面談90分つきで28万円希望。',
+          chips: ['著作権譲渡込み', '環境構築・設定手順書つき', 'オンライン引き継ぎ面談60分つき']
+        }
+      ],
+      report: [
+        {
+          q: 'Q1. どんな事業を運営し、どのくらいの期間・累積赤字で撤退しましたか？',
+          hint: '業種、初期投資額、運営期間、最終的な純損失額の目安を書きます。',
+          ph: '例：駅徒歩6分・16坪の自家焙煎カフェを初期投資1,780万円で開業し、14ヶ月で撤退。累積純損失は-1,620万円。',
+          chips: ['飲食・実店舗ビジネス', 'D2C・ECサブスク', 'SaaS・アプリ開発', '初期投資・撤退期間の実数あり']
+        },
+        {
+          q: 'Q2. 逆に「うまくいっていた数字・評価されていた資産」は何でしたか？',
+          hint: '全面的な失敗ではなく「ここは勝てていた」というデータがあると、読み手やパーツ購入者にとって価値が高まります。',
+          ph: '例：直輸入生豆の原価率は24%と優秀で、豆購入者のリピート率は52%に達していた。焙煎プロファイル自体は高く評価されていた。',
+          chips: ['リピート率・継続率は高かった', '原価率・商品力は優秀だった', '切り出してパーツ出品も可能']
+        },
+        {
+          q: 'Q3. 損益分岐に届かなかった「一番の致命傷（構造的な敗因）」は何ですか？',
+          hint: 'この回答は「会員限定パート」に入ります。客席上限、CPA高騰、単価設計ミスなど具体的な構造を書きます。',
+          ph: '例：奥4坪を焙煎機区画にしたため客席が14席に減り、満席でも月商上限190万円で損益分岐月商228万円に構造上届かなかった。',
+          chips: ['固定費・家賃と売上上限のミスマッチ', '広告CPA高騰で運転資金枯渇', '低単価すぎて直販CACを回収不能']
+        }
+      ]
+    };
+
+    function getAiUi() {
+      if (!st.aiUi) {
+        st.aiUi = {
+          tab: 'interview',
+          stepByType: { idea: 0, part: 0, report: 0 },
+          answersByType: { idea: ['', '', ''], part: ['', '', ''], report: ['', '', ''] },
+          coachByType: { idea: null, part: null, report: null },
+          followupInputByType: { idea: '', part: '', report: '' },
+          safetyHtml: ''
+        };
+      }
+      return st.aiUi;
+    }
+
+    function aiSafeText(val) {
+      if (val == null) return '';
+      if (Array.isArray(val)) return val.map(aiSafeText).filter(Boolean).join('\n');
+      if (typeof val === 'object') {
+        return Object.entries(val).map(([k, v]) => `【${k}】\n${aiSafeText(v)}`).join('\n\n');
+      }
+      return String(val).trim();
+    }
+
+    function refreshAiHelperUI() {
+      const mount = document.getElementById('ai-helper-mount');
+      if (mount) mount.outerHTML = renderSubmitAIHelper();
+    }
+
+    function setAiHelperTab(tab) {
+      getAiUi().tab = tab;
+      refreshAiHelperUI();
+    }
+
+    function setAiInterviewStep(step) {
+      const ui = getAiUi();
+      const t = st.submitType;
+      ui.stepByType[t] = Math.max(0, Math.min(2, step));
+      refreshAiHelperUI();
+    }
+
+    function onAiInterviewInput(step, val) {
+      getAiUi().answersByType[st.submitType][step] = val;
+    }
+
+    function appendAiInterviewChip(step, chipIdx) {
+      const ui = getAiUi();
+      const t = st.submitType;
+      const chip = AI_INTERVIEW_CONFIG[t]?.[step]?.chips?.[chipIdx];
+      if (!chip) return;
+      const cur = (ui.answersByType[t][step] || '').trim();
+      ui.answersByType[t][step] = cur ? `${cur}\n・${chip}：` : `・${chip}：`;
+      refreshAiHelperUI();
+      const ta = document.getElementById(`ai-ans-${step}`);
+      if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    }
+
     function fillAiSampleMemo() {
-      const samples = {
-        idea: '地方の部活遠征で大型バスを15人で借り切るしかなく部費が高い。県内14校に聞いたら同じ日に同じ方面へ行く遠征が4割重なっていた。近隣校と空席・荷物枠を相乗りする配車ルート自動抽出スクリプトを試作済み。買取20万円か共同開発希望。',
-        part: '個人サロン向けに開発したLINE予約＆カルテSaaSのReact/Supabase本番コード一式。62店舗で稼働実績あり、顧客データは完全消去済み。著作権譲渡と60分の引き継ぎ面談つきで18万円で譲りたい。',
-        report: '駅徒歩6分16坪で自家焙煎カフェを開業したが14ヶ月で撤退、累積赤字1620万円。豆のリピート率は52%と高かったが、焙煎機に4坪使って14席しか取れず月商上限が損益分岐228万円に届かなかった。'
-      };
-      const el = document.getElementById('ai-memo-input');
-      if (!el) return;
-      st.aiMemo = samples[st.submitType] || samples.idea;
-      el.value = st.aiMemo;
-      notify('例文メモを入力しました。「AIで下書きを自動入力」を押して動作を試せます。');
+      const ui = getAiUi();
+      const t = st.submitType;
+      if (ui.tab === 'interview') {
+        if (t === 'idea') {
+          ui.answersByType.idea = [
+            '地方高校の部活遠征では15人規模でも大型バス1台（日額15〜18万円）を借り切るしかなく部費が高騰している。',
+            '県内14校を調べたところ同日・同方面の遠征が年間38%重なっていた。公開大会日程PDFから相乗り候補校を自動抽出するPythonスクリプトを試作済み。',
+            '旅行業システム会社との共同開発（開発支援30万円＋ロイヤリティ5%）、または企画・試作コード一式20万円での買取も相談可。'
+          ];
+        } else if (t === 'part') {
+          ui.answersByType.part = [
+            '個人サロン向けに開発したLINE予約＆写真カルテSaaSの本番コード一式（TypeScript / React / Supabase / Stripe定期課金）。',
+            '62店舗で18ヶ月実稼働し月次解約率1.9%だった基盤。個人情報・旧顧客データは完全消去済み。美容ディーラーのバンドル商材に最適。',
+            '全ソースコード（著作権譲渡）、DB定義書、構築手順書、オンライン引き継ぎ面談90分つきで28万円希望。'
+          ];
+        } else {
+          ui.answersByType.report = [
+            '駅徒歩6分・16坪の自家焙煎カフェを初期投資1,780万円で開業し、14ヶ月で撤退。累積純損失は-1,620万円。',
+            '直輸入生豆の原価率は24%と優秀で、豆購入者のリピート率は52%に達していた。12種の焙煎プロファイルは高評価だった。',
+            '奥4坪を焙煎機区画に割いた結果、客席が14席に減少。満席回転でも月商190万円が上限となり、損益分岐月商228万円に構造上届かなかった。'
+          ];
+        }
+        ui.stepByType[t] = 2;
+        refreshAiHelperUI();
+        notify('3問すべてに例文を入力しました！「3問の回答から下書き＆法人審査を生成」を押して試せます。');
+      } else {
+        const samples = {
+          idea: '地方の部活遠征で大型バスを15人で借り切るしかなく部費が高い。県内14校に聞いたら同じ日に同じ方面へ行く遠征が4割重なっていた。近隣校と空席・荷物枠を相乗りする配車ルート自動抽出スクリプトを試作済み。買取20万円か共同開発希望。',
+          part: '個人サロン向けに開発したLINE予約＆カルテSaaSのReact/Supabase本番コード一式。62店舗で稼働実績あり、顧客データは完全消去済み。著作権譲渡と60分の引き継ぎ面談つきで18万円で譲りたい。',
+          report: '駅徒歩6分16坪で自家焙煎カフェを開業したが14ヶ月で撤退、累積赤字1620万円。豆のリピート率は52%と高かったが、焙煎機に4坪使って14席しか取れず月商上限が損益分岐228万円に届かなかった。'
+        };
+        st.aiMemo = samples[t] || samples.idea;
+        refreshAiHelperUI();
+        notify('例文メモを入力しました。「AIで下書き＆法人審査を生成」を押して試せます。');
+      }
     }
 
-    function appendAiPromptChip(label) {
-      const el = document.getElementById('ai-memo-input');
-      if (!el) return;
-      const prefix = el.value.trim() ? `${el.value.trim()}\n` : '';
-      el.value = `${prefix}${label}：`;
-      st.aiMemo = el.value;
-      el.focus();
-    }
-
-    function scanListingSafety() {
+    function scanListingSafety(silent = false) {
       const pub = st.submitType === 'idea'
         ? `${document.getElementById('s-i-title')?.value || ''}\n${document.getElementById('s-i-pitch')?.value || ''}`
         : st.submitType === 'part'
@@ -709,120 +844,187 @@
       if (specificSchoolRe.test(pub) || /(本名|自宅住所|制服)/.test(pub)) {
         warns.push('具体的な学校名や個人特定につながる語が含まれている可能性があります（実名・学校名は非公開ルールです）。');
       }
-      const box = document.getElementById('ai-safety-box');
-      if (!box) return;
+      const ui = getAiUi();
       if (!pub.trim()) {
-        box.innerHTML = '<div class="p-2.5 bg-white border border-[#DCE2DE] rounded-[4px] text-xs text-[#55626E]">フォーム入力後に押すと、公開欄に連絡先・学校名などが混ざっていないか自動点検します。</div>';
-        return;
+        ui.safetyHtml = '<div class="p-2.5 bg-white border border-[#DCE2DE] rounded-[4px] text-xs text-[#55626E]">フォーム入力後に押すと、公開欄に連絡先・学校名などが混ざっていないか自動点検します。</div>';
+      } else if (warns.length) {
+        ui.safetyHtml = `<div class="p-3 bg-[#FDF7EC] border border-[#E5C896] rounded-[4px] text-xs text-[#8A5A14] space-y-1">${warns.map(w => `<div>⚠ ${esc(w)}</div>`).join('')}</div>`;
+      } else {
+        ui.safetyHtml = '<div class="p-2.5 bg-white border border-[#1C8A68] rounded-[4px] text-xs text-[#1C8A68] font-medium">✓ 公開欄に連絡先・外部URL・学校名らしき記載は見当たりません。</div>';
       }
-      box.innerHTML = warns.length
-        ? `<div class="p-3 bg-[#FDF7EC] border border-[#E5C896] rounded-[4px] text-xs text-[#8A5A14] space-y-1">${warns.map(w => `<div>⚠ ${esc(w)}</div>`).join('')}</div>`
-        : '<div class="p-2.5 bg-white border border-[#1C8A68] rounded-[4px] text-xs text-[#1C8A68] font-medium">✓ 公開欄に連絡先・外部URL・学校名らしき記載は見当たりません。</div>';
+      const box = document.getElementById('ai-safety-box');
+      if (box) box.innerHTML = ui.safetyHtml;
+      if (!silent && warns.length) notify('公開欄に確認が必要な表現が見つかりました。');
     }
 
     function collectCurrentFormAsMemo() {
       if (st.submitType === 'idea') {
         return [
-          document.getElementById('s-i-title')?.value,
-          document.getElementById('s-i-budget')?.value,
-          document.getElementById('s-i-pitch')?.value,
-          document.getElementById('s-i-core')?.value
-        ].map(v => (v || '').trim()).filter(Boolean).join('\n');
+          `企画タイトル: ${document.getElementById('s-i-title')?.value || ''}`,
+          `希望形態: ${document.getElementById('s-i-scheme')?.value || ''} / 条件: ${document.getElementById('s-i-budget')?.value || ''}`,
+          `公開概要:\n${document.getElementById('s-i-pitch')?.value || ''}`,
+          `核心設計(NDA):\n${document.getElementById('s-i-core')?.value || ''}`
+        ].join('\n\n').trim();
       }
       if (st.submitType === 'part') {
         return [
-          document.getElementById('s-p-title')?.value,
-          `希望価格: ${document.getElementById('s-p-price')?.value || ''}円`,
-          document.getElementById('s-p-sum')?.value,
-          document.getElementById('s-p-items')?.value
-        ].map(v => (v || '').trim()).filter(Boolean).join('\n');
+          `パーツ名: ${document.getElementById('s-p-title')?.value || ''}`,
+          `カテゴリ: ${document.getElementById('s-p-cat')?.value || ''} / 譲渡価格: ${document.getElementById('s-p-price')?.value || ''}円`,
+          `概要:\n${document.getElementById('s-p-sum')?.value || ''}`,
+          `同梱項目:\n${document.getElementById('s-p-items')?.value || ''}`
+        ].join('\n\n').trim();
       }
       return [
-        document.getElementById('s-r-title')?.value,
-        `期間: ${document.getElementById('s-r-dur')?.value || ''} / 損失: ${document.getElementById('s-r-loss')?.value || ''}`,
-        document.getElementById('s-r-free')?.value,
-        document.getElementById('s-r-cause')?.value,
-        document.getElementById('s-r-lesson')?.value
-      ].map(v => (v || '').trim()).filter(Boolean).join('\n');
+        `タイトル: ${document.getElementById('s-r-title')?.value || ''}`,
+        `業種: ${document.getElementById('s-r-ind')?.value || ''} / 期間: ${document.getElementById('s-r-dur')?.value || ''} / 損失: ${document.getElementById('s-r-loss')?.value || ''}`,
+        `無料公開パート:\n${document.getElementById('s-r-free')?.value || ''}`,
+        `致命傷の敗因分析:\n${document.getElementById('s-r-cause')?.value || ''}`,
+        `再利用可能な知見: ${document.getElementById('s-r-lesson')?.value || ''}`
+      ].join('\n\n').trim();
+    }
+
+    function buildOfflineFallbackDraft(rawText) {
+      const lines = rawText.split(/[。\n]+/).map(s => s.trim()).filter(Boolean);
+      const head = (lines[0] || rawText).slice(0, 58);
+      const baseCoach = {
+        readiness: 'あと少し追記で魅力アップ',
+        good_point: '課題の背景とテーマが明確で、たたき台として良いスタートです。',
+        improvements: [
+          '非公開欄に「具体的な数字（調査件数・稼働実績・試算など）」を1〜2行足すと法人の信頼度が上がります。',
+          '【ここに追記】となっている箇所があれば、あなた自身の言葉で埋めてみてください。'
+        ],
+        followup_question: 'すでに試作品・実測データ・現場ヒアリングなどの具体的な実績や数字があれば1行で教えてください。',
+        nda_leak_warning: ''
+      };
+      if (st.submitType === 'idea') {
+        return {
+          title: head,
+          scheme: 'both',
+          budget: '企画買取 ¥200,000 または 共同開発＋ロイヤリティ5%',
+          pitch: `【誰のどんな課題か】\n${lines[0] || rawText}\n\n【現場で気づいた事実・着眼点】\n${lines[1] || '【ここに追記：実体験や聞き取りで分かった具体的な事実】'}`,
+          core: `【NDA保護・具体的な仕組み／検証状況】\n${lines.slice(1).join('\n') || '【ここに追記：解決の具体的な仕組みや試作・調査の進捗】'}\n\n【企業に求める役割】\n${lines[2] || '【ここに追記：開発支援・販路連携など企業と組みたい内容】'}`,
+          coach: baseCoach
+        };
+      }
+      if (st.submitType === 'part') {
+        return {
+          title: head,
+          cat: 'ソースコード',
+          price: st.submitPricePreview || 80000,
+          summary: `【資産の概要・稼働実績】\n${lines.join('。')}\n※個人情報・旧顧客データは消去済`,
+          items: ['本番データ・ファイル一式（権利範囲を明記）', '設定・引き継ぎ手順書', 'オンライン引き継ぎ面談（60分×1回）'],
+          coach: baseCoach
+        };
+      }
+      return {
+        title: `${head}——撤退の検死レポート`,
+        ind: '飲食・実店舗',
+        dur: '14ヶ月撤退',
+        loss: '-¥3,000,000',
+        free: `【立ち上げた事業の概要と経緯】\n${lines.slice(0, 2).join('。')}`,
+        cause: `【損益分岐に届かなかった構造的要因】\n${lines.slice(1).join('。') || '【ここに追記：売上上限・固定費・CPAなど撤退の決定打となった数字】'}`,
+        lesson: '初期の固定費と獲得単価を抑え、既存販路を持つ事業者が移植すれば再現の余地がある',
+        coach: baseCoach
+      };
     }
 
     async function generateListingWithAI(mode = 'memo') {
-      const inp = document.getElementById('ai-memo-input');
-      const sourceText = mode === 'polish'
-        ? collectCurrentFormAsMemo()
-        : (inp?.value || st.aiMemo || '').trim();
-      if (mode !== 'polish') st.aiMemo = sourceText;
+      const ui = getAiUi();
+      const t = st.submitType;
+      const isMinor = Boolean(document.getElementById('s-i-minor')?.checked);
 
-      if (!sourceText) {
-        notify(mode === 'polish'
-          ? 'フォームにまだ文字が入っていません。上のメモ欄に2〜3行書いて「AIで下書きを自動入力」を押してください。'
-          : 'まずは上のメモ欄に、思いつくまま2〜3行で内容を入力してください（「例文を入れて試す」も使えます）。');
-        inp?.focus();
-        return;
+      let payload = { type: t, mode, isMinor };
+      let fallbackText = '';
+
+      if (mode === 'interview') {
+        const ans = ui.answersByType[t].map(a => (a || '').trim());
+        if (!ans.some(Boolean)) {
+          notify('まずはQ1〜Q3の質問に短く答えてみてください（右上の「例文で試す」でも体験できます）。');
+          document.getElementById(`ai-ans-${ui.stepByType[t]}`)?.focus();
+          return;
+        }
+        const labeled = AI_INTERVIEW_CONFIG[t].map((cfg, i) => `${cfg.q}\n回答: ${ans[i] || '（未記入）'}`);
+        payload.answers = labeled;
+        fallbackText = ans.filter(Boolean).join('\n');
+      } else if (mode === 'refine') {
+        const fAns = (document.getElementById('ai-followup-ans')?.value || ui.followupInputByType[t] || '').trim();
+        ui.followupInputByType[t] = fAns;
+        if (!fAns) {
+          notify('深掘り質問への回答を1行入力してから押してください。');
+          document.getElementById('ai-followup-ans')?.focus();
+          return;
+        }
+        payload.currentDraft = collectCurrentFormAsMemo();
+        payload.followupQuestion = ui.coachByType[t]?.followup_question || '';
+        payload.followupAnswer = fAns;
+      } else if (mode === 'polish') {
+        const curTitle = document.getElementById(t === 'idea' ? 's-i-title' : t === 'part' ? 's-p-title' : 's-r-title')?.value || '';
+        const curBody = document.getElementById(t === 'idea' ? 's-i-pitch' : t === 'part' ? 's-p-sum' : 's-r-free')?.value || '';
+        if (!curTitle.trim() && !curBody.trim()) {
+          notify('フォームがまだ白紙です。上の3問インタビューまたは自由メモから下書きを作ってみてください。');
+          return;
+        }
+        payload.currentDraft = collectCurrentFormAsMemo();
+      } else {
+        const memo = (document.getElementById('ai-memo-input')?.value || st.aiMemo || '').trim();
+        st.aiMemo = memo;
+        if (!memo) {
+          notify('メモ欄に2〜3行入力してから押してください（「例文で試す」も使えます）。');
+          document.getElementById('ai-memo-input')?.focus();
+          return;
+        }
+        payload.memo = memo;
+        fallbackText = memo;
       }
 
-      const btn = document.getElementById(mode === 'polish' ? 'ai-polish-btn' : 'ai-gen-btn');
-      const origLabel = btn?.textContent || '';
-      if (btn) { btn.disabled = true; btn.textContent = 'Gemini AIが公開／非公開を仕分け中...'; }
+      const btnId = mode === 'refine' ? 'ai-refine-btn' : mode === 'polish' ? 'ai-polish-btn' : 'ai-gen-btn';
+      const btn = document.getElementById(btnId);
+      const origText = btn?.textContent || '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Gemini AIが執筆＆法人目線で審査中...'; }
 
       try {
         let draft = null;
         let usedGemini = false;
+
         if (sb) {
-          const isMinor = Boolean(document.getElementById('s-i-minor')?.checked);
-          const { data, error } = await sb.functions.invoke('draft-listing', {
-            body: { type: st.submitType, memo: sourceText, isMinor, mode }
-          });
-          if (!error && data && !data.error && typeof data === 'object') {
+          const { data, error } = await sb.functions.invoke('draft-listing', { body: payload });
+          if (error || data?.error) {
+            const errMsg = data?.error || error?.message || '';
+            if (/集中しています|429/.test(errMsg)) {
+              notify('短時間にリクエストが集中しています。1分ほど待ってから再度お試しください。');
+              return;
+            }
+            if (mode === 'polish' || mode === 'refine') {
+              notify('AI通信エラーが発生したため、現在のフォーム内容はそのまま保持しました（' + errMsg + '）');
+              return;
+            }
+          } else if (data && typeof data === 'object') {
             draft = data;
             usedGemini = true;
           }
         }
 
         if (!draft) {
-          const lines = sourceText.split(/[。\n]+/).map(s => s.trim()).filter(Boolean);
-          const head = (lines[0] || sourceText).slice(0, 58);
-          if (st.submitType === 'idea') {
-            draft = {
-              title: head,
-              scheme: 'both',
-              budget: '企画買取 ¥200,000 または 共同開発＋ロイヤリティ5%',
-              pitch: `【誰のどんな課題か】\n${lines[0] || sourceText}\n\n【現場ヒアリング・調査で分かった事実】\n${lines[1] || '現場での具体的な課題・重複コストを確認'}\n\n【解決アプローチの概要（公開可能な範囲）】\n既存リソースを最適化するマッチング・自動化モデル`,
-              core: `【NDA保護・核心設計／具体的な仕組み】\n${lines.slice(1).join('\n') || sourceText}\n\n【収益モデル・企業との共創ステップ】\n小規模な実証実験（PoC）から既存顧客網への展開を想定`
-            };
-          } else if (st.submitType === 'part') {
-            draft = {
-              title: head,
-              cat: 'ソースコード',
-              price: st.submitPricePreview || 80000,
-              summary: `【稼働・検証実績】\n${lines.join('。')}\n※個人情報・顧客データは完全消去済`,
-              items: '本番データ・ファイル一式（著作権・利用権の譲渡範囲を明記）\n設定・導入手順書ドキュメント一式\nオンライン引き継ぎ面談（60分×1回）'
-            };
-          } else {
-            draft = {
-              title: `${head}——撤退の検死レポート`,
-              ind: '飲食・実店舗',
-              dur: '14ヶ月撤退',
-              loss: '-¥3,000,000',
-              free: `【立ち上げた事業の概要と背景】\n${lines.slice(0, 2).join('。')}`,
-              cause: `【損益分岐に届かなかった構造的要因】\n${lines.slice(1).join('。') || sourceText}`,
-              lesson: '初期の固定費・獲得単価（CPA）を抑え、既存販路を持つ事業者が移植すれば再現性が高い'
-            };
+          if (mode === 'polish' || mode === 'refine') {
+            notify('AIサーバーに接続できなかったため、現在の入力内容を保持しました。');
+            return;
           }
+          draft = buildOfflineFallbackDraft(fallbackText);
         }
 
         const setVal = (id, val) => {
           const el = document.getElementById(id);
-          if (el && val != null && String(val).trim() !== '') el.value = String(val).trim();
+          const txt = aiSafeText(val);
+          if (el && txt !== '') el.value = txt;
         };
 
-        if (st.submitType === 'idea') {
+        if (t === 'idea') {
           setVal('s-i-title', draft.title);
           if (['both','codev','buyout'].includes(draft.scheme)) setVal('s-i-scheme', draft.scheme);
           setVal('s-i-budget', draft.budget);
           setVal('s-i-pitch', draft.pitch);
           setVal('s-i-core', draft.core);
-        } else if (st.submitType === 'part') {
+        } else if (t === 'part') {
           setVal('s-p-title', draft.title);
           if (['ソースコード','レシピ・仕入先','調査DB・検証録','LP・デザイン'].includes(draft.cat)) setVal('s-p-cat', draft.cat);
           if (Number(draft.price) >= 30000) {
@@ -834,7 +1036,7 @@
             if (netEl) netEl.textContent = '¥' + Math.max(0, st.submitPricePreview - calcPartFee(st.submitPricePreview)).toLocaleString();
           }
           setVal('s-p-sum', draft.summary);
-          setVal('s-p-items', Array.isArray(draft.items) ? draft.items.join('\n') : draft.items);
+          setVal('s-p-items', draft.items);
         } else {
           setVal('s-r-title', draft.title);
           if (['飲食・実店舗','D2C・サブスク','SaaS・開発','その他'].includes(draft.ind)) setVal('s-r-ind', draft.ind);
@@ -845,48 +1047,155 @@
           setVal('s-r-lesson', draft.lesson);
         }
 
-        scanListingSafety();
+        if (draft.coach && typeof draft.coach === 'object') {
+          ui.coachByType[t] = draft.coach;
+          ui.followupInputByType[t] = '';
+        }
+
+        scanListingSafety(true);
+        refreshAiHelperUI();
+
         notify(usedGemini
-          ? 'Gemini AIが公開パートと非公開パートを仕分けてフォームに入力しました！内容を確認してそのまま出品できます。'
-          : '構造化テンプレで下書きを入力しました（Edge Function draft-listing デプロイ後は Gemini AI 本番生成に切り替わります）。');
+          ? (mode === 'refine'
+              ? '追加回答を反映してフォームと審査結果をアップデートしました！'
+              : 'Gemini AIが下書きを作成し、法人審査官アドバイスを表示しました！')
+          : 'オフライン用テンプレで下書きを入力しました。');
       } catch (err) {
         notify('AI下書きエラー: ' + (err.message || err));
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = origLabel; }
+        const currentBtn = document.getElementById(btnId);
+        if (currentBtn) { currentBtn.disabled = false; currentBtn.textContent = origText; }
       }
     }
 
+    function renderAiExaminerReport(coach, t) {
+      if (!coach) return '';
+      const ui = getAiUi();
+      const badgeStyle = coach.readiness === 'もうすぐ公開OK'
+        ? 'bg-[#1C8A68] text-white'
+        : coach.readiness === '核心情報の追記が必要'
+          ? 'bg-[#A63A3A] text-white'
+          : 'bg-[#FDF7EC] text-[#8A5A14] border border-[#E5C896]';
+      const imps = Array.isArray(coach.improvements) ? coach.improvements : [];
+      return `
+        <div class="mt-3 p-4 bg-white border-2 border-[#101D2B] rounded-[6px] space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DCE2DE]">
+            <div class="flex items-center gap-2">
+              <span class="f-mono text-[10px] font-bold text-[#101D2B]">AI EXAMINER</span>
+              <span class="font-bold text-sm text-[#101D2B]">法人目線の出品審査レポート</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-[3px] font-bold text-[11px] ${badgeStyle}">${esc(coach.readiness || '審査完了')}</span>
+          </div>
+
+          ${coach.nda_leak_warning ? `
+            <div class="p-2.5 bg-[#FDF7EC] border border-[#E5C896] rounded-[4px] text-[#8A5A14] font-medium">
+              🛡 ${esc(coach.nda_leak_warning)}
+            </div>` : ''}
+
+          ${coach.good_point ? `
+            <div class="p-2.5 bg-[#EEF5F2] border border-[#CFE0D8] rounded-[4px] text-[#0E241E]">
+              <strong class="text-[#1C8A68]">★ 法人に刺さるポイント：</strong>${esc(coach.good_point)}
+            </div>` : ''}
+
+          ${imps.length ? `
+            <div class="space-y-1">
+              <div class="font-bold text-[#101D2B]">さらにオファー率を上げる改善アドバイス：</div>
+              <ul class="space-y-1 text-[#33403C] pl-1">
+                ${imps.map(item => `<li>・${esc(aiSafeText(item))}</li>`).join('')}
+              </ul>
+            </div>` : ''}
+
+          ${coach.followup_question ? `
+            <div class="p-3 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[5px] space-y-2">
+              <div class="font-bold text-[#101D2B]">💬 AIからの深掘り質問（1行答えるだけで下のフォームを強化できます）</div>
+              <p class="text-[#222C35] leading-relaxed">${esc(coach.followup_question)}</p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="ai-followup-ans" value="${esc(ui.followupInputByType[t] || '')}" oninput="getAiUi().followupInputByType[st.submitType]=this.value" placeholder="例：県内14校の公開PDFで試算済み、手作業2時間が3分に短縮できました" class="flex-1 px-3 py-2 r-input bg-white text-xs"/>
+                <button id="ai-refine-btn" type="button" onclick="generateListingWithAI('refine')" class="px-3.5 py-2 r-btn-primary text-xs font-semibold shrink-0">回答を反映して強化 →</button>
+              </div>
+            </div>` : ''}
+        </div>`;
+    }
+
     function renderSubmitAIHelper() {
-      const chips = st.submitType === 'idea'
-        ? ['誰のどんな課題か', '調べた事実・数字', '仕組み・試作状況', '希望条件（買取/共同開発）']
-        : st.submitType === 'part'
-          ? ['何のツール・資産か', '稼働や検証の実績', '渡せるファイル・面談', '希望価格']
-          : ['どんな事業だったか', '期間と累積赤字額', '良かった数字', '撤退の致命傷'];
-      const ph = st.submitType === 'idea'
+      const ui = getAiUi();
+      const t = st.submitType;
+      const step = ui.stepByType[t] || 0;
+      const qs = AI_INTERVIEW_CONFIG[t] || AI_INTERVIEW_CONFIG.idea;
+      const curQ = qs[step];
+      const ansArr = ui.answersByType[t];
+      const filledCnt = ansArr.filter(a => (a || '').trim().length > 0).length;
+      const memoPh = t === 'idea'
         ? '例：部活遠征で大型バスを少人数で借り切るしかなく部費が高い。近隣14校を調べたら同日・同方面の遠征が38%重なっていた。空席を相乗りする配車スクリプトを試作済。買取20万か共同開発希望。'
-        : st.submitType === 'part'
+        : t === 'part'
           ? '例：サロン向けに作ったLINE予約＆カルテSaaS（React/Supabase）。62店舗で実稼働、個人情報は消去済。コード一式と手順書、面談60分つきで18万円で譲渡したい。'
           : '例：16坪の自家焙煎カフェを14ヶ月で撤退、赤字1620万円。豆リピート率は52%あったが、焙煎区画に4坪割いて14席しか取れず損益分岐に届かなかった。';
+
       return `
-        <div class="p-4 sm:p-5 rounded-[6px] bg-[#EEF5F2] border border-[#1C8A68] space-y-3 text-xs">
+        <div id="ai-helper-mount" class="p-4 sm:p-5 rounded-[6px] bg-[#EEF5F2] border border-[#1C8A68] space-y-3.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 bg-[#1C8A68] text-white f-mono text-[10px] font-semibold rounded-[2px]">GEMINI AI</span>
-              <span class="font-bold text-sm text-[#0E241E]">かんたんAI出品アシスタント（話し言葉・箇条書きメモでOK）</span>
+              <span class="font-bold text-sm text-[#0E241E]">AI出品コーチ ＆ 法人審査官</span>
             </div>
             <button type="button" onclick="fillAiSampleMemo()" class="text-[#1C8A68] font-semibold hover:underline">例文を入れて試す</button>
           </div>
-          <p class="text-[#33403C] leading-relaxed">うまく文章にまとまっていなくて大丈夫です。思いつくまま2〜3行書くだけで、AIが<strong>「無料公開してよい魅力」</strong>と<strong>「NDA・会員限定に隠すべき核心」</strong>を自動で仕分けて下のフォームを埋めます。</p>
-          <div class="flex flex-wrap gap-1.5">
-            ${chips.map(c => `<button type="button" onclick="appendAiPromptChip('${c}')" class="px-2.5 py-1 bg-white border border-[#CFE0D8] hover:border-[#1C8A68] text-[#0E241E] rounded-[4px] text-[11px] transition-colors">＋ ${c}</button>`).join('')}
+
+          <div class="grid grid-cols-2 gap-1.5 p-1 bg-white/80 border border-[#CFE0D8] rounded-[5px]">
+            <button type="button" onclick="setAiHelperTab('interview')" class="py-2 px-2.5 rounded-[4px] font-semibold transition-colors ${ui.tab==='interview'?'bg-[#1C8A68] text-white':'text-[#33403C] hover:bg-[#F6F7F5]'}">対話インタビュー（3問・おすすめ）</button>
+            <button type="button" onclick="setAiHelperTab('memo')" class="py-2 px-2.5 rounded-[4px] font-semibold transition-colors ${ui.tab==='memo'?'bg-[#101D2B] text-white':'text-[#33403C] hover:bg-[#F6F7F5]'}">自由メモから一括作成</button>
           </div>
-          <textarea id="ai-memo-input" rows="3" oninput="st.aiMemo=this.value" placeholder="${ph}" class="w-full px-3 py-2.5 r-input bg-white text-sm">${esc(st.aiMemo)}</textarea>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="ai-gen-btn" type="button" onclick="generateListingWithAI('memo')" class="px-4 py-2.5 r-btn-primary text-xs font-semibold">AIで下書きを自動入力</button>
-            <button id="ai-polish-btn" type="button" onclick="generateListingWithAI('polish')" class="px-3.5 py-2.5 r-btn-navy text-xs">入力中のフォーム文章をAIで整える</button>
-            <button type="button" onclick="scanListingSafety()" class="px-3.5 py-2.5 r-btn-outline text-xs">公開欄のNG・連絡先チェック</button>
+
+          ${ui.tab === 'interview' ? `
+            <div class="bg-white border border-[#CFE0D8] rounded-[5px] p-3.5 sm:p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  ${[0,1,2].map(idx => {
+                    const done = (ansArr[idx] || '').trim().length > 0;
+                    const active = idx === step;
+                    return `<button type="button" onclick="setAiInterviewStep(${idx})" class="px-2.5 py-1 rounded-[3px] f-mono text-[11px] font-semibold transition-colors ${active ? 'bg-[#101D2B] text-white' : done ? 'bg-[#EEF5F2] text-[#1C8A68] border border-[#1C8A68]' : 'bg-[#F6F7F5] text-[#55626E] border border-[#DCE2DE]'}">STEP ${idx+1}${done?' ✓':''}</button>`;
+                  }).join('')}
+                </div>
+                <span class="f-mono text-[11px] text-[#55626E]">回答済 ${filledCnt}/3</span>
+              </div>
+
+              <div class="space-y-1">
+                <div class="font-bold text-sm text-[#101D2B]">${esc(curQ.q)}</div>
+                <p class="text-[11px] text-[#55626E] leading-relaxed">${esc(curQ.hint)}</p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${curQ.chips.map((c, cIdx) => `<button type="button" onclick="appendAiInterviewChip(${step},${cIdx})" class="px-2 py-1 bg-[#F6F7F5] hover:bg-[#EEF5F2] border border-[#DCE2DE] hover:border-[#1C8A68] rounded-[3px] text-[11px] text-[#222C35] transition-colors">＋ ${esc(c)}</button>`).join('')}
+              </div>
+
+              <textarea id="ai-ans-${step}" rows="3" oninput="onAiInterviewInput(${step}, this.value)" placeholder="${esc(curQ.ph)}" class="w-full px-3 py-2.5 r-input bg-white text-sm">${esc(ansArr[step] || '')}</textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex gap-1.5">
+                  ${step > 0 ? `<button type="button" onclick="setAiInterviewStep(${step-1})" class="px-3 py-2 r-btn-outline text-xs">← 前の質問</button>` : ''}
+                  ${step < 2 ? `<button type="button" onclick="setAiInterviewStep(${step+1})" class="px-3.5 py-2 r-btn-navy text-xs">次の質問へ（${step+2}/3） →</button>` : ''}
+                </div>
+                <button id="ai-gen-btn" type="button" onclick="generateListingWithAI('interview')" class="px-4 py-2.5 r-btn-primary text-xs font-semibold">3問の回答から下書き＆法人審査を生成</button>
+              </div>
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              <p class="text-[#33403C] leading-relaxed">すでにメモがある場合はこちらに貼り付けてください。AIが<strong>「無料公開パート」</strong>と<strong>「NDA・会員限定パート」</strong>を仕分け、不足箇所は無理に作文せず審査アドバイスとして提示します。</p>
+              <textarea id="ai-memo-input" rows="3" oninput="st.aiMemo=this.value" placeholder="${memoPh}" class="w-full px-3 py-2.5 r-input bg-white text-sm">${esc(st.aiMemo)}</textarea>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="ai-gen-btn" type="button" onclick="generateListingWithAI('memo')" class="px-4 py-2.5 r-btn-primary text-xs font-semibold">AIで下書き＆法人審査を生成</button>
+                <button id="ai-polish-btn" type="button" onclick="generateListingWithAI('polish')" class="px-3.5 py-2.5 r-btn-navy text-xs">下のフォーム文章をAIで整える・再審査</button>
+              </div>
+            </div>
+          `}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="scanListingSafety()" class="px-3 py-1.5 r-btn-outline text-[11px]">公開欄のNG・連絡先チェック</button>
+            <span class="text-[11px] text-[#55626E]">※AI実行時も選択済みの画像・PDF添付は消えません</span>
           </div>
-          <div id="ai-safety-box"></div>
+
+          <div id="ai-safety-box">${ui.safetyHtml || ''}</div>
+          ${renderAiExaminerReport(ui.coachByType[t], t)}
         </div>`;
     }
     // =========================================================================
