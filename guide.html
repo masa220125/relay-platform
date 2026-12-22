@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>はじめての使い方・出品完全ガイド | RELAY（relay-jp.com）</title>
+  <meta name="description" content="RELAYの基本的な使い方、次世代アイデア・解体パーツ・検死レポート全3種の出品手順、公開/非公開ファイルの分け方、NG/OK投稿例と自動入力テンプレート集。" />
+  <meta property="og:title" content="はじめての使い方・出品完全ガイド | RELAY" />
+  <meta property="og:description" content="登録から取引完了までの流れと、企業に伝わりやすい出品の書き方・実例テンプレートをまとめた公式ガイド。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://relay-jp.com/guide.html" />
+  <link rel="canonical" href="https://relay-jp.com/guide.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #F6F7F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E5EAE7;
+      --bg-warm: #F2F4F2;
+      --ink-navy: #101D2B;
+      --ink-body: #222C35;
+      --ink-muted: #55626E;
+      --brand-green: #1C8A68;
+      --brand-green-dark: #156B50;
+      --danger-red: #A63A3A;
+      --line-soft: #DCE2DE;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-main); color: var(--ink-body);
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px; line-height: 1.75;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    .f-serif { font-family: "Shippori Mincho", serif; text-wrap: balance; }
+    .f-mono { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    .no-sb::-webkit-scrollbar { display: none; }
+    .no-sb { -ms-overflow-style: none; scrollbar-width: none; }
+    .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .r-card { background: var(--bg-surface); border: 1px solid var(--line-soft); border-radius: 6px; }
+    .r-card-sub { background: var(--bg-warm); border: 1px solid var(--line-soft); border-radius: 6px; }
+    .r-btn-primary {
+      background: var(--brand-green); color: #FFFFFF; border: 1px solid var(--brand-green);
+      border-radius: 4px; font-weight: 500; transition: background-color 0.15s ease;
+    }
+    .r-btn-primary:hover { background: var(--brand-green-dark); border-color: var(--brand-green-dark); }
+    .r-btn-navy {
+      background: var(--ink-navy); color: #FFFFFF; border: 1px solid var(--ink-navy);
+      border-radius: 4px; font-weight: 500; transition: opacity 0.15s ease;
+    }
+    .r-btn-navy:hover { opacity: 0.92; }
+    .r-btn-outline {
+      background: var(--bg-surface); color: var(--ink-navy); border: 1px solid var(--line-soft);
+      border-radius: 4px; font-weight: 500; transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .r-btn-outline:hover { border-color: var(--ink-navy); background: var(--bg-main); }
+    .r-badge-gold { background: #FDF7EC; color: #8A5A14; border: 1px solid #E5C896; border-radius: 2px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#101D2B] selection:text-white">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 h-[58px] bg-white/95 backdrop-blur border-b border-[#DCE2DE]">
+    <div class="max-w-[1160px] mx-auto h-full px-3.5 sm:px-6 flex items-center justify-between gap-2">
+      <a href="index.html#home" class="flex items-center gap-2 shrink-0 group">
+        <span class="w-6 h-6 bg-[#101D2B] text-white flex items-center justify-center text-xs f-serif font-bold rounded-[2px] group-hover:bg-[#1C8A68] transition-colors">R</span>
+        <span class="f-serif font-bold tracking-wider text-base text-[#101D2B]">RELAY</span>
+        <span class="px-1.5 py-0.5 bg-[#EEF5F2] border border-[#CFE0D8] text-[#1C8A68] f-mono text-[10px] font-semibold rounded-[2px]">公式ガイド</span>
+      </a>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 text-xs">
+        <a href="index.html#overview" class="px-2.5 sm:px-3 py-2 r-btn-outline whitespace-nowrap">サービス概要へ</a>
+        <a href="index.html#submit" class="px-2.5 sm:px-3.5 py-2 r-btn-primary whitespace-nowrap">＋ 無料で出品</a>
+        <a href="index.html#mypage" class="hidden sm:inline-flex px-3 py-2 r-btn-navy whitespace-nowrap">ログイン・登録</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile-Safe Campaign Banner -->
+  <div class="bg-[#0E241E] text-white text-xs border-b border-[#1C8A68]/40">
+    <div class="max-w-[1160px] mx-auto px-3.5 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1.5">
+      <div class="leading-relaxed">
+        <span class="inline-block px-1.5 py-0.5 bg-[#1C8A68] text-white f-mono text-[10px] font-semibold rounded-[2px] mr-1.5 align-middle">半年無料キャンペーン</span>
+        <span class="align-middle">システム開始（2026-12-20）から半年間（2027-06-20まで）は年会費・月額会費が無料です（※成約時の取引手数料は通常適用）。</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0 text-[11px] pt-1 border-t border-white/10 lg:border-t-0 lg:pt-0">
+        <a href="index.html#partner" class="text-[#E5C896] font-semibold hover:underline whitespace-nowrap">法人創設100社枠 →</a>
+        <a href="index.html#pricing" class="text-[#6EE0B5] hover:underline whitespace-nowrap">料金・手数料ルール →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Navigation Jump Bar -->
+  <nav class="bg-white border-b border-[#DCE2DE] sticky top-[58px] z-30">
+    <div class="max-w-[1160px] mx-auto px-3.5 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-sb text-xs">
+      <a href="#sec-basics" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">1. 基本の仕組み</a>
+      <a href="#sec-roles" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">2. 立場別の使い方</a>
+      <a href="#sec-listings" class="px-2.5 py-1.5 rounded-[4px] bg-[#EEF5F2] border border-[#CFE0D8] text-[#1C8A68] font-semibold shrink-0">3. 全3種の出品方法・実例</a>
+      <a href="#sec-files" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">4. 公開/非公開の分け方</a>
+      <a href="#sec-rules" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">5. 取引・検収・手数料</a>
+      <a href="#sec-check" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">6. 出品前チェック＆FAQ</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-[1160px] mx-auto px-3.5 sm:px-6 py-6 sm:py-10 space-y-12 sm:space-y-16">
+
+    <!-- HERO -->
+    <section class="rounded-[10px] bg-gradient-to-br from-[#F4F9F6] via-white to-[#EAF3EE] border border-[#D8E5DF] p-5 sm:p-10 space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="f-mono text-xs text-[#1C8A68] font-semibold tracking-wider">RELAY OFFICIAL GUIDE</span>
+        <span class="px-2 py-0.5 r-badge-gold f-mono text-[10px] font-semibold">テンプレート自動入力対応</span>
+      </div>
+      <h1 class="f-serif text-2xl sm:text-4xl font-bold text-[#101D2B] leading-snug">
+        はじめてのRELAY：<br class="sm:hidden"/>基本の使い方と「全3種」出品完全ガイド
+      </h1>
+      <p class="text-sm sm:text-base text-[#465550] max-w-3xl leading-relaxed">
+        アカウント登録から取引完了までの基本ステップ、そして<strong>「次世代アイデア」「解体パーツ」「検死レポート」</strong>それぞれの具体的な書き方・公開範囲の分け方・NG/OK実例をすべて1ページにまとめました。実例テンプレートはワンクリックで出品フォームへ自動入力できます。
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
+        <button type="button" onclick="jumpToGuideTab('idea')" class="p-3.5 bg-white border border-[#1C8A68] rounded-[5px] text-left hover:bg-[#EEF5F2] transition-colors">
+          <div class="f-mono text-[10px] text-[#1C8A68] font-semibold">LISTING 01</div>
+          <div class="font-bold text-sm text-[#101D2B] mt-0.5">次世代アイデアの出品方法 →</div>
+          <div class="text-[#55626E] mt-0.5">学生・個人の企画／NDA保護・買取・共創</div>
+        </button>
+        <button type="button" onclick="jumpToGuideTab('part')" class="p-3.5 bg-white border border-[#DCE2DE] hover:border-[#101D2B] rounded-[5px] text-left transition-colors">
+          <div class="f-mono text-[10px] text-[#55626E] font-semibold">LISTING 02</div>
+          <div class="font-bold text-sm text-[#101D2B] mt-0.5">解体パーツの出品方法 →</div>
+          <div class="text-[#55626E] mt-0.5">コード・LP・レシピ・調査DBの譲渡（¥30,000〜）</div>
+        </button>
+        <button type="button" onclick="jumpToGuideTab('report')" class="p-3.5 bg-white border border-[#DCE2DE] hover:border-[#101D2B] rounded-[5px] text-left transition-colors">
+          <div class="f-mono text-[10px] text-[#55626E] font-semibold">LISTING 03</div>
+          <div class="font-bold text-sm text-[#101D2B] mt-0.5">検死レポートの投稿方法 →</div>
+          <div class="text-[#55626E] mt-0.5">撤退事業の月次PL・敗因記録（15%還元対象）</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 基本の仕組み -->
+    <section id="sec-basics" class="scroll-mt-28 space-y-4">
+      <div class="space-y-1">
+        <span class="f-mono text-xs text-[#1C8A68] font-semibold">01 · BASICS</span>
+        <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">RELAYでできる3つのこと（全体マップ）</h2>
+        <p class="text-xs sm:text-sm text-[#55626E]">出品・投稿はすべて無料です。扱う対象によって3つの市場に分かれています（下記の手数料・条件は利用規約に基づく現行ルールです）。</p>
+      </div>
+
+      <div class="tbl-wrap r-card">
+        <table class="w-full min-w-[640px] text-xs sm:text-sm text-left">
+          <thead class="bg-[#F2F4F2] border-b border-[#DCE2DE] text-[#101D2B]">
+            <tr>
+              <th class="p-3.5">市場・カテゴリ</th>
+              <th class="p-3.5">主な出品者</th>
+              <th class="p-3.5">出品するもの</th>
+              <th class="p-3.5">秘密保護・閲覧条件</th>
+              <th class="p-3.5">出品者の費用・手取り</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#DCE2DE]">
+            <tr>
+              <th class="p-3.5 bg-[#F6F7F5] text-[#1C8A68]">① 次世代アイデア共創市場</th>
+              <td class="p-3.5">高校生・高専生・大学生・個人開発者</td>
+              <td class="p-3.5">未公開の事業企画、課題調査、試作プロトタイプ</td>
+              <td class="p-3.5">概要のみ一般公開。核心設計は<strong>実名審査済法人が電磁的NDAに同意</strong>した場合のみ開示（足跡通知あり）</td>
+              <td class="p-3.5">出品無料。<strong>企画買取時は買取額をそのまま受領</strong>（仲介手数料15%・最低¥15,000は企業側が負担）</td>
+            </tr>
+            <tr>
+              <th class="p-3.5 bg-[#F6F7F5] text-[#101D2B]">② 解体パーツ取引所</th>
+              <td class="p-3.5">事業オーナー・個人開発者・法人</td>
+              <td class="p-3.5">ソースコード、薬事監修済LP、焙煎/製造レシピ、広告検証DB等</td>
+              <td class="p-3.5">最低出品価格 <strong>¥30,000〜</strong>。受領後7暦日の検収期間つき（¥100,000超は審査済法人限定）</td>
+              <td class="p-3.5">出品無料。成約時に<strong>仲介手数料15%（最低¥5,000）</strong>を控除した金額を受領</td>
+            </tr>
+            <tr>
+              <th class="p-3.5 bg-[#F6F7F5] text-[#101D2B]">③ 検死レポート図書館</th>
+              <td class="p-3.5">撤退・事業中断を経験した経営者・個人</td>
+              <td class="p-3.5">撤退までの経緯、月次PL（売上・原価・固定費）、致命傷の分析</td>
+              <td class="p-3.5">前半は無料公開。月次PL実数・詳細分析は会員限定（半年無料期間中はログイン会員に開示）</td>
+              <td class="p-3.5">投稿無料。有料移行後の会費純売上から<strong>15%還元プール</strong>を精読シェアに応じ按分</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 立場別の基本的な使い方 -->
+    <section id="sec-roles" class="scroll-mt-28 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div class="space-y-1">
+          <span class="f-mono text-xs text-[#1C8A68] font-semibold">02 · STEP BY STEP BY ROLE</span>
+          <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">立場別・登録から取引完了までの流れ</h2>
+          <p class="text-xs sm:text-sm text-[#55626E]">あなたの立場を選ぶと、最初の一歩から取引完了までの具体的な手順が表示されます。</p>
+        </div>
+        <div id="role-tabs" class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" onclick="selectRole('student')" data-role="student" class="px-3.5 py-2 rounded-[4px] bg-[#1C8A68] text-white font-semibold">学生・個人（アイデア出品）</button>
+          <button type="button" onclick="selectRole('owner')" data-role="owner" class="px-3.5 py-2 rounded-[4px] bg-white border border-[#DCE2DE] text-[#55626E]">事業オーナー（検死・パーツ）</button>
+          <button type="button" onclick="selectRole('corp')" data-role="corp" class="px-3.5 py-2 rounded-[4px] bg-white border border-[#DCE2DE] text-[#55626E]">法人・企業（発掘・購入）</button>
+        </div>
+      </div>
+
+      <div id="role-content" class="space-y-4"></div>
+    </section>
+
+    <!-- SECTION 3: 全3種類の出品の仕方・書き方・実例テンプレ -->
+    <section id="sec-listings" class="scroll-mt-28 space-y-5">
+      <div class="space-y-1">
+        <span class="f-mono text-xs text-[#1C8A68] font-semibold">03 · COMPLETE LISTING MANUAL</span>
+        <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">全3種類の出品マニュアル＆実際の投稿例（NG / OK）</h2>
+        <p class="text-xs sm:text-sm text-[#55626E]">出品したい種類を切り替えて確認してください。各実例の数値や条件は記入イメージ用のサンプルです。ボタンを押すと出品フォームへ下書きを自動入力できます。</p>
+      </div>
+
+      <!-- Anchor Hooks for Direct Deep Links (#guide-idea, #guide-part, #guide-report) -->
+      <div id="guide-idea" class="scroll-mt-32"></div>
+      <div id="guide-part" class="scroll-mt-32"></div>
+      <div id="guide-report" class="scroll-mt-32"></div>
+
+      <div id="listing-tabs" class="grid grid-cols-3 gap-2 text-xs sm:text-sm">
+        <button type="button" onclick="selectListingGuide('idea')" data-ltype="idea" class="py-3 px-2 border rounded-[5px] font-bold transition-colors bg-[#1C8A68] text-white border-[#1C8A68]">① 次世代アイデア</button>
+        <button type="button" onclick="selectListingGuide('part')" data-ltype="part" class="py-3 px-2 border rounded-[5px] font-bold transition-colors bg-white text-[#101D2B] border-[#DCE2DE]">② 解体パーツ</button>
+        <button type="button" onclick="selectListingGuide('report')" data-ltype="report" class="py-3 px-2 border rounded-[5px] font-bold transition-colors bg-white text-[#101D2B] border-[#DCE2DE]">③ 検死レポート</button>
+      </div>
+
+      <div id="listing-guide-body" class="space-y-6"></div>
+    </section>
+
+    <!-- SECTION 4: 公開欄と非公開欄の分け方 -->
+    <section id="sec-files" class="scroll-mt-28 space-y-4">
+      <div class="space-y-1">
+        <span class="f-mono text-xs text-[#1C8A68] font-semibold">04 · PUBLIC VS NDA / PRIVATE</span>
+        <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">何を表に出し、何を隠すか？（公開欄・非公開欄・禁止情報の境界線）</h2>
+        <p class="text-xs sm:text-sm text-[#55626E]">「公開欄に全部書いてしまってアイデアが丸見えになる」「逆に情報が少なすぎて誰からもNDA開示されない」の両方を防ぐ仕分け基準です。</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="r-card p-5 border-t-4 border-t-[#1C8A68] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-base text-[#1C8A68]">① 無料・公開欄に書くもの</span>
+            <span class="f-mono text-[10px] px-1.5 py-0.5 bg-[#EEF5F2] text-[#1C8A68] rounded-[2px]">全員閲覧可</span>
+          </div>
+          <p class="text-xs text-[#55626E]">企業が「うちの事業領域と合うか、NDAを結んで中身を見るべきか」を判断するための入り口情報です。</p>
+          <ul class="space-y-1.5 text-[#222C35]">
+            <li>・<strong>誰のどんな課題を解決するか</strong>（市場・対象業界）</li>
+            <li>・<strong>自分で調べた事実・実績</strong>（例：14校にヒアリング済、62店舗で稼働、CVR 3.8%など）</li>
+            <li>・<strong>希望する取引条件</strong>（買取金額目安、共同開発の希望有無、パーツの同梱一覧）</li>
+            <li>・<strong>公開画像・概要PDF</strong>（個人情報が写っていないUIモック画面、全体コンセプト図）</li>
+          </ul>
+        </div>
+
+        <div class="r-card p-5 border-t-4 border-t-[#D69B4B] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-base text-[#8A5A14]">② NDA・会員限定欄に書くもの</span>
+            <span class="f-mono text-[10px] px-1.5 py-0.5 r-badge-gold">条件達成者のみ</span>
+          </div>
+          <p class="text-xs text-[#55626E]">真似されると困るノウハウや詳細な数値データです。非公開バケット（有効期限3分の署名付きURL）等で保護されます。</p>
+          <ul class="space-y-1.5 text-[#222C35]">
+            <li>・<strong>アイデアの核心設計</strong>（具体的なアルゴリズム、法規制クリアのスキーム図、独自仕入ルート）</li>
+            <li>・<strong>試作コードの構成・見積書PDF</strong>（協力会社からの回答や原価試算シート）</li>
+            <li>・<strong>検死レポートの月次PL詳細</strong>（毎月の正確な売上・原価・広告費・固定費の内訳と致命傷分析）</li>
+          </ul>
+        </div>
+
+        <div class="r-card p-5 border-t-4 border-t-[#A63A3A] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-base text-[#A63A3A]">③ どこにも載せてはいけない情報</span>
+            <span class="f-mono text-[10px] px-1.5 py-0.5 bg-[#A63A3A] text-white rounded-[2px]">掲載禁止</span>
+          </div>
+          <p class="text-xs text-[#55626E]">トラブル防止および法令・規約遵守のため、公開欄・質問欄を問わず記載を禁止しています。</p>
+          <ul class="space-y-1.5 text-[#222C35]">
+            <li>・<strong>個人の直連絡先</strong>（電話番号、メールアドレス、LINE ID、SNSのDM誘導、外部URL）</li>
+            <li>・<strong>18歳未満の身元特定情報</strong>（本名、通っている学校名、制服・校章・自宅周辺が写った写真）</li>
+            <li>・<strong>第三者の個人情報・機密</strong>（旧顧客の名簿・実データ、他社とNDA締結中の非公開情報、他人の著作物の無断転載）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 取引・お金・安全ルール -->
+    <section id="sec-rules" class="scroll-mt-28 space-y-4">
+      <div class="space-y-1">
+        <span class="f-mono text-xs text-[#1C8A68] font-semibold">05 · DEAL ROOM, PAYMENT &amp; SAFETY</span>
+        <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">オファー後のやり取り・検収・手数料の仕組み</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="r-card p-5 space-y-2.5">
+          <h3 class="f-serif text-base font-bold text-[#101D2B]">1. 公開質問と「3者専用取引ルーム」の違い</h3>
+          <p class="text-[#55626E] leading-relaxed">
+            購入やオファー前の疑問確認には、各案件ページの<strong>「公開質問コメント」</strong>を使います（出品者にメールで通知されます）。<br/>
+            正式にオファーまたは購入申込が送られると、<strong>買主・出品者・RELAY運営事務局の3者だけが入れる「取引専用ルーム（#deals）」</strong>が開き、Zoom面談の日程調整や契約・引き渡し条件のすり合わせを行えます。
+          </p>
+        </div>
+
+        <div class="r-card p-5 space-y-2.5">
+          <h3 class="f-serif text-base font-bold text-[#101D2B]">2. 18歳未満を守る「親権者同意2段階ゲート」</h3>
+          <p class="text-[#55626E] leading-relaxed">
+            高校生など18歳未満の方も、<strong>第1段階（出品時）は親権者同意書なしで無料・ニックネーム出品が可能</strong>です。<br/>
+            実際に審査済法人からオファーが届いた<strong>第2段階（交渉開始前）</strong>では、取引チャットが自動的にロックされ、運営事務局が所定の「親権者同意書」と保護者確認を完了してからチャットを開放する安全設計になっています。
+          </p>
+        </div>
+
+        <div class="r-card p-5 space-y-2.5">
+          <h3 class="f-serif text-base font-bold text-[#101D2B]">3. 解体パーツの「7日間検収」ルール</h3>
+          <p class="text-[#55626E] leading-relaxed">
+            解体パーツ取引では、「買ったのにファイルが開けない」「説明されていた主要コードが入っていない」といったトラブルを防ぐため、データ引き渡しから<strong>7暦日の検収期間</strong>を設けています。出品時に「何が含まれ、何が含まれないか（動作保証の範囲など）」を明記しておくことで検収がスムーズに進みます。
+          </p>
+        </div>
+
+        <div class="r-card p-5 space-y-2.5">
+          <h3 class="f-serif text-base font-bold text-[#101D2B]">4. 手数料の計算例（会費無料期間中も適用）</h3>
+          <div class="p-3 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[4px] space-y-1.5 text-xs">
+            <div><strong>例A：解体パーツを ¥100,000 で売却した場合</strong><br/>仲介手数料 15%（¥15,000）を控除 → 出品者手取り <strong class="f-mono text-[#1C8A68]">¥85,000</strong>（最低手数料は¥5,000）</div>
+            <div class="pt-1.5 border-t border-[#DCE2DE]"><strong>例B：次世代アイデアが ¥200,000 で企画買取された場合</strong><br/>出品者受取額 <strong class="f-mono text-[#1C8A68]">¥200,000</strong> ＋ 企業側が仲介手数料15%（¥30,000・最低¥15,000）を負担</div>
+            <div class="pt-1.5 border-t border-[#DCE2DE]"><strong>例C：次世代アイデアが共同開発契約になった場合</strong><br/>成約手数料 <strong class="f-mono">¥55,000</strong>（予算規模100万円以上は¥110,000）を企業側が負担</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 出品前セルフチェックリスト＆FAQ -->
+    <section id="sec-check" class="scroll-mt-28 space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 r-card p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="f-mono text-xs text-[#1C8A68] font-semibold">06 · PRE-FLIGHT CHECKLIST</span>
+            <h2 class="f-serif text-lg sm:text-xl font-bold text-[#101D2B] mt-0.5">公開ボタンを押す前の6項目セルフチェック</h2>
+            <p class="text-xs text-[#55626E] mt-1">タップして確認できます。すべて確認できたらそのまま出品デスクへ進みましょう。</p>
+          </div>
+          <div class="space-y-2 text-xs sm:text-sm" id="checklist-box">
+            <label class="flex items-start gap-2.5 p-2.5 rounded-[4px] bg-[#F6F7F5] cursor-pointer"><input type="checkbox" onchange="updateCheckProgress()" class="mt-1 accent-[#1C8A68]"/><span>本文や画像に、電話番号・メールアドレス・LINE ID・外部SNSリンクを書いていない</span></label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-[4px] bg-[#F6F7F5] cursor-pointer"><input type="checkbox" onchange="updateCheckProgress()" class="mt-1 accent-[#1C8A68]"/><span>【18歳未満の場合】学校名・本名・制服写真など身元が特定される情報を載せていない</span></label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-[4px] bg-[#F6F7F5] cursor-pointer"><input type="checkbox" onchange="updateCheckProgress()" class="mt-1 accent-[#1C8A68]"/><span>真似されると困る核心ロジックや詳細な月次PLPDFは「公開欄」ではなく「NDA/限定欄」に分けた</span></label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-[4px] bg-[#F6F7F5] cursor-pointer"><input type="checkbox" onchange="updateCheckProgress()" class="mt-1 accent-[#1C8A68]"/><span>第三者の著作物や、顧客の個人情報（実データ・名簿）、他社機密が含まれていない</span></label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-[4px] bg-[#F6F7F5] cursor-pointer"><input type="checkbox" onchange="updateCheckProgress()" class="mt-1 accent-[#1C8A68]"/><span>希望する条件（金額目安、共同開発か買取か、パーツの同梱範囲）を具体的に書いた</span></label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-[4px] bg-[#F6F7F5] cursor-pointer"><input type="checkbox" onchange="updateCheckProgress()" class="mt-1 accent-[#1C8A68]"/><span>プラットフォーム外での直接取引（中抜き）が規約で禁止されていることを理解した</span></label>
+          </div>
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#DCE2DE]">
+            <span id="check-status" class="f-mono text-xs text-[#55626E]">確認済み: 0 / 6</span>
+            <a href="index.html#submit" class="px-5 py-2.5 r-btn-primary text-xs sm:text-sm text-center">新規出品デスクを開く →</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 r-card-sub p-5 sm:p-6 space-y-3 text-xs sm:text-sm">
+          <span class="f-mono text-xs text-[#55626E] font-semibold">FAQ</span>
+          <h2 class="f-serif text-lg sm:text-xl font-bold text-[#101D2B]">よくある質問</h2>
+          <div class="space-y-2.5">
+            <div class="bg-white p-3.5 border border-[#DCE2DE] rounded-[4px]">
+              <strong class="text-[#101D2B]">Q. 出品したあとから文章の修正や取り下げはできますか？</strong>
+              <p class="text-[#55626E] mt-1">はい。「出品者ダッシュボード（#seller）」から、タイトル・概要・価格・同梱内容の編集や出品の削除がいつでも行えます。</p>
+            </div>
+            <div class="bg-white p-3.5 border border-[#DCE2DE] rounded-[4px]">
+              <strong class="text-[#101D2B]">Q. まだプログラムが書けず、企画書だけのアイデアでも出品できますか？</strong>
+              <p class="text-[#55626E] mt-1">出品可能です。コードがなくても「現場の具体的な課題」「自分でヒアリングや調査をした数値」「どう解決し、企業に何を担ってほしいか」が整理されていれば検討対象になります。</p>
+            </div>
+            <div class="bg-white p-3.5 border border-[#DCE2DE] rounded-[4px]">
+              <strong class="text-[#101D2B]">Q. どの企業が自分のアイデア（NDA欄）を見たか分かりますか？</strong>
+              <p class="text-[#55626E] mt-1">はい。実名審査を通過した法人が電磁的NDAに同意して核心設計を開示すると、その法人名と日時が「NDA閲覧足跡ログ」に記録され、出品者へ通知されます。</p>
+            </div>
+            <div class="bg-white p-3.5 border border-[#DCE2DE] rounded-[4px]">
+              <strong class="text-[#101D2B]">Q. 検死レポートと解体パーツは両方出した方がいいですか？</strong>
+              <p class="text-[#55626E] mt-1">セットでの活用がおすすめです。検死レポートで「なぜ撤退したが、このパーツ自体は優秀だったのか」の背景を書き、切り出した資産を解体パーツとして出品すると買い手企業の納得感が高まります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#DCE2DE] bg-white mt-12">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#55626E]">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 bg-[#101D2B] text-white flex items-center justify-center text-[11px] f-serif font-bold rounded-[2px]">R</span>
+          <span class="f-serif font-bold text-sm text-[#101D2B]">RELAY 公式ガイド</span>
+          <span class="f-mono">relay-jp.com</span>
+        </div>
+        <p>© 2026 RELAY Operations Secretariat · Myst Co., Ltd.</p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html#home" class="hover:text-[#101D2B] hover:underline">創業の思い（トップ）</a>
+        <a href="index.html#overview" class="hover:text-[#101D2B] hover:underline">サービス概要</a>
+        <a href="index.html#submit" class="text-[#1C8A68] font-semibold hover:underline">新規出品デスク</a>
+        <a href="legal.html" class="hover:text-[#101D2B] hover:underline">運営者情報・法務ページ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="g-toast" class="hidden fixed bottom-5 right-3 left-3 sm:left-auto sm:w-[400px] z-50 bg-[#101D2B] text-white text-xs sm:text-sm px-4 py-3 rounded-[4px] border border-[#55626E]"></div>
+
+  <script>
+    const GUIDE_PREFILL_KEY = 'relay_guide_prefill';
+
+    function showToast(msg) {
+      const el = document.getElementById('g-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._gtt);
+      window._gtt = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 1. ROLE-BASED WALKTHROUGH DATA
+    // =========================================================================
+    const ROLE_DATA = {
+      student: {
+        badge: 'FOR STUDENTS & INDIVIDUAL CREATORS',
+        title: '学生・個人クリエイター（アイデアを形にしたい・買い取ってほしい方）',
+        ctaLabel: '個人・学生アカウントを無料登録する →',
+        ctaHref: 'index.html#mypage',
+        steps: [
+          ['STEP 01', '無料登録（ニックネーム可）', 'マイページから「個人・学生」を選んで無料登録します。18歳未満の方は「18歳未満です」にチェックを入れておきます（本名や学校名は公開されません）。'],
+          ['STEP 02', '公開概要とNDA核心を分けて出品', '「誰のどんな課題か」を公開概要に書き、真似されたくない仕組みや試算は「核心設計（NDA限定）」欄に書いて出品します。'],
+          ['STEP 03', '公開質問への回答＆NDA足跡確認', '企業から質問が来たらメール通知が届きます。審査済法人がNDAに同意して中身を見ると、出品者ダッシュボードに法人名が記録されます。'],
+          ['STEP 04', 'オファー到着・親権者同意（18歳未満）', '正式オファーが届くと取引ルームが作成されます。18歳未満の場合は、チャット開始前に事務局が親権者同意の確認を行います。'],
+          ['STEP 05', '3者チャットで条件確定・報酬受領', '企業・あなた・運営事務局の3者チャットで買取または共同開発条件を確定します。企画買取の手数料は企業側負担です。']
+        ]
+      },
+      owner: {
+        badge: 'FOR BUSINESS OWNERS & DEVELOPERS',
+        title: '事業オーナー・開発者（撤退事業の知見や眠っている資産を次へ渡したい方）',
+        ctaLabel: '出品デスク（パーツ・検死レポート）を見る →',
+        ctaHref: 'index.html#submit/part',
+        steps: [
+          ['STEP 01', 'アカウント登録＆資産の棚卸し', '撤退・中断した事業から「失敗の構造（検死レポート）」と「単体で再利用できる資産（コード・LP・レシピ・調査DB）」を切り分けます。'],
+          ['STEP 02', '個人情報・顧客データの消去', 'パーツとして出品する前に、旧顧客の個人情報や他社固有のAPIキー・機密データが含まれていないか確認し、クリーンな状態にします。'],
+          ['STEP 03', '検死レポートと解体パーツを出品', '検死レポートで事業の背景や強みを伝えつつ、解体パーツ（最低¥30,000〜）に同梱物と引き継ぎ方法（面談有無など）を明記して公開します。'],
+          ['STEP 04', '取引ルームでの引き渡し＆7日間検収', '購入申込が入ったら取引専用ルームでファイルやリポジトリを引き渡します。買い手側が7暦日以内に内容を確認（検収）します。'],
+          ['STEP 05', '精算・相互評価', '検収完了後、成約額から仲介手数料（15%・最低¥5,000）を差し引いた金額が精算対象となり、相互評価（★1〜5）が実績に反映されます。']
+        ]
+      },
+      corp: {
+        badge: 'FOR CORPORATIONS & FOUNDING PARTNERS',
+        title: '法人・企業の皆様（新規事業の種・再利用パーツ・撤退データをお探しの方）',
+        ctaLabel: '法人登録（先着100社・創設パートナー枠）へ →',
+        ctaHref: 'index.html#mypage',
+        steps: [
+          ['STEP 01', '法人登録（創設100社枠希望チェック）', 'マイページの新規登録で「法人・企業」を選び、会社名・担当者名を入力します。先着100社の創設パートナー枠もその場で希望できます。'],
+          ['STEP 02', '事務局による法人実名審査', 'マイスト株式会社（RELAY運営事務局）にて法人の実在確認を行います。承認完了メールが届くと、全機能のロックが解除されます。'],
+          ['STEP 03', '検死PL研究・公開質問・電磁的NDA開示', '気になる案件に公開質問で仕様を確認できます。次世代アイデアは画面上で電磁的NDA（3年間有効）に同意すると核心設計と限定PDFを閲覧できます。'],
+          ['STEP 04', 'オファー送信・3者専用ルームで商談', '「共同開発」「企画買取」「パーツ購入」のオファーを送ると専用取引ルームが開きます（18歳未満案件は事務局の親権者同意確認後に開放）。'],
+          ['STEP 05', '契約・検収・手数料決済', '条件合意・引き渡し検収後、成約手数料等の決済（Stripe請求リンク等）を行い、取引完了・相互評価へ進みます。']
+        ]
+      }
+    };
+
+    function selectRole(roleKey) {
+      document.querySelectorAll('#role-tabs button').forEach(btn => {
+        const active = btn.dataset.role === roleKey;
+        btn.className = `px-3.5 py-2 rounded-[4px] transition-colors ${active ? 'bg-[#1C8A68] text-white font-semibold' : 'bg-white border border-[#DCE2DE] text-[#55626E] hover:text-[#101D2B]'}`;
+      });
+      const d = ROLE_DATA[roleKey];
+      document.getElementById('role-content').innerHTML = `
+        <div class="r-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#DCE2DE]">
+            <div>
+              <span class="f-mono text-[11px] text-[#1C8A68] font-semibold">${d.badge}</span>
+              <h3 class="f-serif text-base sm:text-lg font-bold text-[#101D2B]">${d.title}</h3>
+            </div>
+            <a href="${d.ctaHref}" class="px-4 py-2 r-btn-navy text-xs text-center shrink-0">${d.ctaLabel}</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+            ${d.steps.map(([num, title, body]) => `
+              <div class="p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[5px] space-y-1.5">
+                <span class="f-mono text-[11px] text-[#1C8A68] font-bold">${num}</span>
+                <div class="font-bold text-xs sm:text-sm text-[#101D2B]">${title}</div>
+                <p class="text-xs text-[#55626E] leading-relaxed">${body}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 2. ALL 3 LISTING TYPES MANUAL, NG/OK & AUTO-PREFILL TEMPLATES
+    // =========================================================================
+    const LISTING_GUIDES = {
+      idea: {
+        label: '次世代アイデア共創市場',
+        summary: '高校生・高専生・大学生・個人の未公開企画を、実名審査済法人へ安全に提案するための出品枠です。出品無料・企画買取時の出品者手数料は¥0（企業負担）です。',
+        fields: [
+          ['企画タイトル', '「誰の」「どんな課題を」「どう解決する仕組みか」が一目で伝わる30〜50文字程度にします。抽象的なキャッチコピーより具体的な業務・対象を入れると企業に届きやすくなります。'],
+          ['公開属性・18歳未満チェック', '「高校生（18歳未満）」「高専生」「大学生」「個人クリエイター」から選びます。本名や学校名は表示されません。18歳未満の方は下部チェックを入れるだけで親権者同意2段階ゲートが適用されます。'],
+          ['希望形態・希望条件', '「企画買取」「共同開発・スポンサー」「どちらも可」を選び、金額目安（例：企画買取 ¥200,000 ／ 共同開発支援 ¥350,000＋ロイヤリティ5%など）を書きます。迷う場合は「条件協議（目安¥150,000〜）」でも構いません。'],
+          ['公開概要（誰でも閲覧可）', '課題の大きさと、自分で調べた事実（ヒアリング件数、現場の不合理、市場の隙間）を書きます。ここに真似されると困る具体的な設計詳細や個人の連絡先は書きません。'],
+          ['核心設計・収益ロジック（NDA限定）', '実名審査済法人が電磁的NDAに同意した後にだけ開く欄です。具体的な仕組み、技術アプローチ、法規制のクリア方法、収益試算、試作の有無、企業に担ってほしい役割を詳しく書きます。']
+        ],
+        ng: {
+          title: 'NG投稿例（抽象的・証拠なし・連絡先直書き）',
+          points: ['どんな仕組みか分からず企業がNDAを押せない', 'LINE IDの記載は規約違反（自動検知対象）'],
+          text: `タイトル：AIを使った最強の勉強マッチングアプリ！\n希望条件：100万円で買ってください\n公開概要：今の勉強アプリは使いにくいので、AIでいい感じにマッチングするアプリを思いつきました。絶対流行ると思います！興味がある社長さんは LINE ID: study_taro99 まで直接連絡ください！〇〇高校2年の田中です。`
+        },
+        ok: {
+          title: 'OK投稿例（現場の数値・明確な課題・公開とNDAの切り分け）',
+          points: ['「14校調査で38%重複」という一次情報があり信頼性が高い', '核心スキームと見積書はNDAゲート裏にしっかり保護'],
+          text: `タイトル：部活遠征・地方大会の「貸切バス空席・荷物枠」を近隣校同士で相乗り最適化する配車マッチング\n公開属性：高校生（18歳未満） / 希望条件：共同開発スポンサー ¥350,000 ＋ ロイヤリティ7%\n\n【公開概要】\n地方高校の部活遠征では部員15名規模でも大型バス（日額14〜18万円）を借り切るしかなく部費負担が深刻。県内14校の顧問・部員へヒアリングした結果、同日・同方面への遠征が年間38%重複している事実を確認。近隣校同士で空席と荷物枠を適法にシェアする配車調整モデル。\n\n【核心設計（NDA同意法人にのみ開示）】\n①公開大会日程PDFから同方面・同時間帯の学校を自動抽出するPythonクラスタリング試作スクリプト\n②道路運送法（白バス禁止等）に抵触せず複数校で按分契約できる旅行業第2種・バス会社連携スキーム図\n③県内貸切バス会社3社から取得した相乗り運行時の概算見積書`
+        },
+        templates: [
+          {
+            name: '穴埋め用・基本アイデアテンプレート（迷ったらこれ）',
+            desc: '見出しに沿って埋めるだけで、公開パートとNDA保護パートがきれいに分かれる基本構成です。',
+            payload: {
+              type: 'idea',
+              fields: {
+                's-i-title': '【対象業界・現場】の【具体的な課題】を最適化する【仕組み・ツール名】',
+                's-i-attr': '大学生',
+                's-i-scheme': 'both',
+                's-i-budget': '企画買取 ¥200,000 または 共同開発スポンサー＋ロイヤリティ5%',
+                's-i-pitch': '【解決したい現場の課題】\n現在、〇〇の現場では〜という理由で年間（月間）〇〇円／〇〇時間のロスが発生しています。\n\n【独自に調査・ヒアリングした事実】\n対象となる〇〇名（〇〇社）にヒアリングしたところ、〇〇%が同じ課題を抱えており、既存ツールでは〜の理由で解決できていないことが分かりました。\n\n【提案する解決アプローチ（公開範囲）】\n〜の仕組みを活用し、初期導入コストを抑えて〇〇を自動化するモデルです。',
+                's-i-core': '【NDA保護・具体的な仕組みと実装構成】\n1. データ取得・処理フロー：\n2. 既存競合や法規制に対する工夫：\n\n【収益モデル・単価試算】\n・想定利用料：月額¥〇〇 × 〇〇件 ＝ 月商¥〇〇規模\n・想定原価／粗利率：\n\n【現在の試作状況と企業に求めるパートナーシップ】\n・現在の到達点（企画書・Figmaモック・試作コード等）：\n・企業側に期待する役割（開発体制・既存顧客網へのテスト導入等）：',
+                's-i-minor': false
+              }
+            }
+          },
+          {
+            name: '高校生（18歳未満）向け・身近な課題発掘テンプレート',
+            desc: '学校生活・地域・部活などのリアルな不便を調査して提案するときの安全な記入例です（18歳未満ゲートON）。',
+            payload: {
+              type: 'idea',
+              fields: {
+                's-i-title': '地方学生・地域の【具体的な不便】を既存店舗の空き枠とつなぐマッチング企画',
+                's-i-attr': '高校生（18歳未満）',
+                's-i-scheme': 'codev',
+                's-i-budget': '開発支援スポンサー ¥150,000〜300,000（または条件協議）',
+                's-i-pitch': '【着想のきっかけと課題】\n地域の高校生・学生〇〇名にアンケートを取ったところ、〇〇%が「〜する場所・手段がない」と回答しました。一方で地域の〇〇事業者側には平日夕方の遊休枠が発生しています。\n\n【解決案の概要】\n学生証認証と事前予約を組み合わせ、無人または最小限の管理コストで空き枠を活用できる仕組みを提案します（※学校名や個人情報は非公開）。',
+                's-i-core': '【NDA保護・具体的な運用フロー】\n1. 利用ルールとトラブル防止設計：\n2. 事業者側のメリット（遊休時間の収益化試算）：1枠¥〇〇 × 月〇〇時間 ＝ 月¥〇〇の追加粗利\n3. 学生〇〇名への事前アンケート集計結果と「いくらなら使うか」の価格受容性データ\n4. 共同開発で企業にサポートしてほしい点（決済・本人確認部分の実装と実証実験フィールド）',
+                's-i-minor': true
+              }
+            }
+          }
+        ]
+      },
+
+      part: {
+        label: '解体パーツ取引所',
+        summary: '撤退・ピボットした事業や個人開発で作った「単体でそのまま使える事業資産」を売買する枠です。最低出品価格¥30,000〜、7暦日の検収期間つき、成約時の仲介手数料は15%（最低¥5,000）です。',
+        fields: [
+          ['パーツ名', '「何の用途の」「どんな形式のデータ・資産か（技術スタックや監修有無）」をタイトルに入れます（例：React/Supabase予約SaaSコード一式、薬機法チェック済LP一式）。'],
+          ['カテゴリ・譲渡価格', '4カテゴリから選択し、¥30,000以上で価格を設定します。入力するとその場で手数料（15%・最低¥5,000）と最終手取り見込額が自動計算されます。'],
+          ['概要（公開）', '「どれくらい稼働・検証した実績があるか」「どんな企業・事業に移植するとすぐ効果が出るか」「顧客データ等の個人情報は消去済みであること」を簡潔に書きます。'],
+          ['同梱ファイル・引き継ぎ項目', '7日間検収の基準になる大事な欄です。1行に1項目ずつ「渡すファイル形式」「著作権譲渡か利用許諾か」「引き継ぎZoom面談の有無（例：60分×1回）」「除外事項（独自ドメインや顧客名簿は含まない等）」を明記します。']
+        ],
+        ng: {
+          title: 'NG投稿例（中身・権利範囲が不明で検収トラブルになりやすい例）',
+          points: ['技術構成も同梱物も分からず企業が決裁できない', '顧客データが残っていると個人情報保護法違反のリスク'],
+          text: `パーツ名：前に運営していたECサイトのデータ全部\n価格：¥200,000\n概要：半年前に閉めたショップのデータ一式です。たぶんそのまま使えると思います。会員リストもそのまま入っています。\n同梱項目：サーバーの中身一式（ノークレーム・ノーリターンでお願いします）`
+        },
+        ok: {
+          title: 'OK投稿例（技術構成・稼働実績・権利範囲・データ消去が明確）',
+          points: ['稼働実績（62店舗）と技術構成が明確で開発期間短縮の価値が伝わる', '個人情報消去済・引き継ぎ範囲が1行ずつ定義されていて安心'],
+          text: `パーツ名：予約＆電子カルテSaaS 本番ソースコード一式（React / Supabase / LINE API連携）\nカテゴリ：ソースコード / 譲渡価格：¥480,000（手取り見込 ¥408,000）\n\n【概要】\n個人サロン62店舗で18ヶ月間実稼働したLINE予約・写真カルテ・Stripe定期課金の本番コード一式。直販営業コストの都合で撤退しましたがシステム継続率は98.1%と安定。既存店舗網を持つディーラーや制作会社の自社SaaS立ち上げ期間を数ヶ月短縮できます。※実顧客データは完全消去済。\n\n【同梱ファイル・引き継ぎ項目】\n・TypeScript + Tailwind + Supabase 全ソースコード一式（GitHubリポジトリ譲渡・著作権譲渡契約対応）\n・LINE LIFF予約・自動リマインド配信・Stripe課金連携モジュール\n・個人情報完全消去済のDBスキーマ定義書（SQL）＆環境構築手順書\n・エンジニアによるオンライン引き継ぎ面談（90分×1回）`
+        },
+        templates: [
+          {
+            name: 'ソースコード・Webツール譲渡テンプレート',
+            desc: 'SaaS・業務ツール・アプリ等のコード一式をトラブルなく譲渡するための標準構成です。',
+            payload: {
+              type: 'part',
+              fields: {
+                's-p-title': '【用途・業界向け】本番Webアプリ／SaaSソースコード一式（技術スタック名）',
+                's-p-cat': 'ソースコード',
+                's-p-price': 180000,
+                's-p-sum': '【稼働・検証実績】〇〇向けに開発し、〇〇ヶ月間（〇〇ユーザー／店舗）で実稼働したシステムです。\n【転用メリット】ゼロから外注すると〇〇万円・〇〇ヶ月かかる基盤をそのまま自社サービスとして流用可能です。※個人情報・本番顧客データはすべて消去済です。',
+                's-p-items': 'フロントエンド・バックエンド全ソースコード一式（利用権／著作権の譲渡範囲を取引ルームで合意）\nデータベース設計書（SQLスキーマ定義・ダミー検証データ付）\nデプロイ・環境変数セットアップ手順書（Markdown / PDF）\nオンライン引き継ぎ・質疑応答面談（60分×1回）\n※旧サービスのドメイン・既存顧客データは含まれません'
+              }
+            }
+          },
+          {
+            name: 'レシピ・仕入先・調査DB・LPパーツ譲渡テンプレート',
+            desc: '飲食/製造レシピ、広告ABテスト検証データ、監修済LPデザインなどの非エンジニア資産向け構成です。',
+            payload: {
+              type: 'part',
+              fields: {
+                's-p-title': '【商材・業界】広告ABテスト〇〇本の実測検証DB ＆ 制作クリエイティブ一式',
+                's-p-cat': '調査DB・検証録',
+                's-p-price': 50000,
+                's-p-sum': '【検証実績】広告費累計〇〇万円を投下して検証した〇〇本のクリエイティブ別CTR・CPA実測データと、購入者アンケートの集計資料です。同ジャンルへ新規参入する企業の初期テスト費用を大幅に削減できます（※個人特定情報は完全匿名化済）。',
+                's-p-items': '広告クリエイティブ〇〇本の訴求軸別CTR・CVR・CPA比較スプレッドシート\n反応率が高かった上位LP構成案・Figmaデザインデータ一式\n匿名化済の購買動機アンケート集計レポート（〇〇名分）\n※第三者の肖像権・有料フォントライセンス等の除外事項を明記'
+              }
+            }
+          }
+        ]
+      },
+
+      report: {
+        label: '検死レポート図書館',
+        summary: '撤退・中断した事業の「リアルな数字と敗因」を構造化して残す記事枠です。投稿は無料で、有料プラン期間中は会費純売上の15%還元プールの配分対象になります。',
+        fields: [
+          ['レポートタイトル', '「どんな事業が」「何ヶ月で撤退し」「何が致命傷だったか（意外なギャップ）」を数字入りで書くと精読されやすくなります。'],
+          ['業種・期間・純損失', '業種を選び、「14ヶ月撤退」「18ヶ月中断」などの期間と、累積純損失の目安（例：`-¥8,400,000`）を入力します。'],
+          ['無料公開パート', '事業のきっかけ、初期投資額、うまくいった指標（リピート率や商品評価など）と、撤退を決めた経緯を書きます。取引先や個人の特定・誹謗中傷は避け、客観的な事実として記述します。'],
+          ['致命傷の敗因分析（会員限定）', '「なぜ黒字化できなかったのか」をユニットエコノミクス（客単価・原価率・家賃比率・広告CPA・解約率など）の数字で解剖します。あわせて会員限定PDFに月次PL表を添付すると価値が高まります。'],
+          ['再利用可能な知見', '「同じ事業を別の会社（既存販路がある企業など）がやるなら、どこを変えれば黒字化できるか」を1〜2文でまとめます。切り出した解体パーツがある場合はその案内も添えます。']
+        ],
+        ng: {
+          title: 'NG投稿例（感情論や他責のみで、次の事業者が学べる数字がない例）',
+          points: ['具体的な投資額・固定費・売上推移がなく分析として読めない', '特定の取引先への攻撃・誹謗中傷は掲載不可'],
+          text: `タイトル：カフェ経営に失敗した話\n期間：1年くらい / 純損失：かなり赤字\n無料公開パート：念願のカフェを出しましたが、思ったよりお客さんが来なくて資金がなくなりました。内装業者や大家の対応も悪かったです。\n敗因分析：景気が悪かったのと運がなかったと思います。\n再利用可能な知見：飲食店はやめておいた方がいいです。`
+        },
+        ok: {
+          title: 'OK投稿例（良い指標と致命傷のギャップが数字で構造化されている例）',
+          points: ['「リピート率52%なのに席数と家賃比率で負けた」という構造が明確', '切り出した解体パーツへの自然な導線にもなっている'],
+          text: `タイトル：自家焙煎カフェ14ヶ月撤退の検死——豆リピート率52%でも資金枯渇した「坪家賃過大と焙煎機稼働率22%」\n業種：飲食・実店舗 / 期間：14ヶ月撤退 / 純損失：-¥16,200,000\n\n【無料公開パート】\n初期投資1,780万円（うち輸入焙煎機580万円）で駅徒歩6分・16坪の店舗を開業。直輸入生豆の原価率は24%、豆購入客のリピート率は52%と商品力は高評価を獲得。しかし奥4坪を焙煎区画に割いたことで客席が14席に減少し、週末満席でも固定費を賄えず14ヶ月で撤退を決断。\n\n【致命傷の敗因分析（会員限定）】\n月間固定費（家賃・人件費・リース）からの損益分岐月商は228万円。一方、14席×客単価920円×実測回転数では月商154〜192万円が物理的上限だった。開幕から焙煎機を自社保有せず、シェアロースター利用＋EC先行でLTVを固めるべきだった。\n\n【再利用可能な知見】\n既存客席やEC顧客を持つ事業者がブレンドレシピと直輸入商社ルートだけを移植すれば設備投資なしで高粗利化が可能（焙煎プロファイル12種を解体パーツとして別出品中）。`
+        },
+        templates: [
+          {
+            name: '撤退・中断事業の検死レポート標準テンプレート',
+            desc: '実店舗・D2C・SaaS問わず、数字と構造要因を整理しやすい基本フォーマットです。',
+            payload: {
+              type: 'report',
+              fields: {
+                's-r-title': '【事業ジャンル】〇〇ヶ月撤退の検死——【好調だった指標】でも資金枯渇した【致命傷の構造要因】',
+                's-r-ind': 'D2C・サブスク',
+                's-r-dur': '12ヶ月撤退',
+                's-r-loss': '-¥5,400,000',
+                's-r-free': '【事業概要と初期投資】\n初期投資〇〇万円で〜向けの〇〇事業を開始。\n\n【うまくいった点（数値）】\n商品の満足度自体は高く、〇〇率（継続率／リピート率／CVRなど）は〇〇%を達成。\n\n【撤退に至った経緯】\n一方で〜のコストが想定の〇〇倍に膨らみ、運転資金の限界ライン（残り〇〇万円）に達した〇〇ヶ月目で撤退を決断。',
+                's-r-cause': '【損益分岐に届かなかった数値構造】\n・損益分岐ライン：月商〇〇万円（固定費〇〇万円／変動費率〇〇%）\n・実績上限：月商〇〇万円（客単価¥〇〇 × 獲得単価¥〇〇）\n・致命傷となった判断ミス：LTVが確定する前に〇〇へ固定投資（広告投下）を急ぎすぎた点。',
+                's-r-lesson': '既存の顧客基盤（店舗網・メディア）を持つ企業が獲得コストをかけずにクロスセル商材として組み込めば単月黒字化が可能'
+              }
+            }
+          }
+        ]
+      }
+    };
+
+    let activeListingType = 'idea';
+
+    function selectListingGuide(type) {
+      activeListingType = type;
+      document.querySelectorAll('#listing-tabs button').forEach(btn => {
+        const active = btn.dataset.ltype === type;
+        const activeCls = type === 'idea' ? 'bg-[#1C8A68] text-white border-[#1C8A68]' : 'bg-[#101D2B] text-white border-[#101D2B]';
+        btn.className = `py-3 px-2 border rounded-[5px] font-bold transition-colors ${active ? activeCls : 'bg-white text-[#101D2B] border-[#DCE2DE] hover:bg-[#F6F7F5]'}`;
+      });
+
+      const g = LISTING_GUIDES[type];
+      window._currentTemplates = g.templates;
+
+      document.getElementById('listing-guide-body').innerHTML = `
+        <div class="r-card p-5 sm:p-7 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#DCE2DE]">
+            <div class="space-y-1">
+              <span class="f-mono text-xs text-[#1C8A68] font-semibold">HOW TO WRITE · ${g.label}</span>
+              <h3 class="f-serif text-lg sm:text-xl font-bold text-[#101D2B]">${g.label}の書き方（全入力項目ガイド）</h3>
+              <p class="text-xs sm:text-sm text-[#55626E]">${g.summary}</p>
+            </div>
+            <a href="index.html#submit/${type}" class="px-4 py-2.5 r-btn-primary text-xs text-center shrink-0">この枠の出品フォームを開く →</a>
+          </div>
+
+          <!-- Field-by-field explanation -->
+          <div class="space-y-2.5">
+            ${g.fields.map(([fname, fdesc], idx) => `
+              <div class="p-3.5 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[5px] grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+                <div class="sm:col-span-4 font-bold text-xs sm:text-sm text-[#101D2B] flex items-start gap-2">
+                  <span class="f-mono text-xs text-[#1C8A68]">0${idx + 1}</span>
+                  <span>${fname}</span>
+                </div>
+                <div class="sm:col-span-8 text-xs sm:text-sm text-[#33403C] leading-relaxed">${fdesc}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- NG vs OK Before/After -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 sm:p-5 rounded-[6px] bg-[#FDF7F7] border border-[#E5B8B8] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 bg-[#A63A3A] text-white f-mono text-[10px] font-semibold rounded-[2px]">NG EXAMPLE</span>
+                <span class="text-xs font-bold text-[#A63A3A]">避けるべき書き方</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-[#101D2B]">${g.ng.title}</div>
+              <ul class="text-xs text-[#A63A3A] space-y-0.5">
+                ${g.ng.points.map(p => `<li>✕ ${p}</li>`).join('')}
+              </ul>
+              <pre class="p-3 bg-white border border-[#E5B8B8] rounded-[4px] text-xs text-[#33403C] whitespace-pre-wrap leading-relaxed font-sans">${g.ng.text}</pre>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-[6px] bg-[#F3F9F6] border border-[#1C8A68] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 bg-[#1C8A68] text-white f-mono text-[10px] font-semibold rounded-[2px]">OK EXAMPLE</span>
+                <span class="text-xs font-bold text-[#1C8A68]">企業から反応が来やすい書き方</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-[#101D2B]">${g.ok.title}</div>
+              <ul class="text-xs text-[#156B50] space-y-0.5">
+                ${g.ok.points.map(p => `<li>✓ ${p}</li>`).join('')}
+              </ul>
+              <pre class="p-3 bg-white border border-[#CFE0D8] rounded-[4px] text-xs text-[#222C35] whitespace-pre-wrap leading-relaxed font-sans">${g.ok.text}</pre>
+            </div>
+          </div>
+
+          <!-- Ready-to-use Auto-Prefill Templates -->
+          <div class="pt-3 border-t border-[#DCE2DE] space-y-3">
+            <div>
+              <h4 class="f-serif text-base font-bold text-[#101D2B]">すぐ使える出品テンプレート（ワンクリック自動入力）</h4>
+              <p class="text-xs text-[#55626E]">「出品フォームに自動入力して開く」を押すと、下の構成が入った状態で RELAY 本体の出品デスクが開きます。数字や文章をご自身の案件に書き換えて公開してください。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${g.templates.map((t, idx) => `
+                <div class="p-4 r-card-sub flex flex-col justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="font-bold text-sm text-[#101D2B]">${t.name}</div>
+                    <p class="text-xs text-[#55626E] leading-relaxed">${t.desc}</p>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="sendTemplateToSubmit(${idx})" class="flex-1 py-2.5 px-3 r-btn-primary text-xs text-center">出品フォームに自動入力して開く →</button>
+                    <button type="button" onclick="copyTemplateText(${idx})" class="py-2.5 px-3 r-btn-outline text-xs">テキストをコピー</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function sendTemplateToSubmit(tplIdx) {
+      const tpl = window._currentTemplates?.[tplIdx];
+      if (!tpl) return;
+      try {
+        localStorage.setItem(GUIDE_PREFILL_KEY, JSON.stringify(tpl.payload));
+      } catch (_) {}
+      window.location.href = `index.html#submit/${tpl.payload.type}`;
+    }
+
+    function copyTemplateText(tplIdx) {
+      const tpl = window._currentTemplates?.[tplIdx];
+      if (!tpl) return;
+      const lines = Object.values(tpl.payload.fields)
+        .filter(v => typeof v === 'string' || typeof v === 'number')
+        .join('\n\n');
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(lines)
+          .then(() => showToast('テンプレートをクリップボードにコピーしました。'))
+          .catch(() => showToast('コピーできませんでした。自動入力ボタンをご利用ください。'));
+      } else {
+        showToast('自動入力ボタンから出品フォームへ反映できます。');
+      }
+    }
+
+    function jumpToGuideTab(type) {
+      selectListingGuide(type);
+      document.getElementById('sec-listings')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function syncHashToTab() {
+      const h = (location.hash || '').replace(/^#/, '');
+      if (h === 'guide-idea') selectListingGuide('idea');
+      else if (h === 'guide-part') selectListingGuide('part');
+      else if (h === 'guide-report') selectListingGuide('report');
+    }
+
+    function updateCheckProgress() {
+      const boxes = document.querySelectorAll('#checklist-box input[type="checkbox"]');
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      const label = document.getElementById('check-status');
+      if (!label) return;
+      label.textContent = checked === boxes.length
+        ? `✓ 6項目すべて確認OK！安心して出品できます`
+        : `確認済み: ${checked} / ${boxes.length}`;
+      label.className = `f-mono text-xs ${checked === boxes.length ? 'text-[#1C8A68] font-bold' : 'text-[#55626E]'}`;
+    }
+
+    window.addEventListener('hashchange', syncHashToTab);
+
+    selectRole('student');
+    selectListingGuide('idea');
+    syncHashToTab();
+  </script>
+</body>
+</html>
