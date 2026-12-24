@@ -88,16 +88,16 @@ function renderAll() {
   }
 
   const navItems = [
-    { id: 'market', label: '事業資産を探す' },
-    { id: 'reports', label: '撤退・検死録' },
-    { id: 'ideas', label: '共創アイデア' },
-    { id: 'howto', label: '取引の進め方' },
+    { id: 'market', label: '事業資産' },
+    { id: 'reports', label: '検死録' },
+    { id: 'ideas', label: 'アイデア' },
+    { id: 'howto', label: '取引方法' },
     { id: 'pricing', label: '料金' },
     { id: 'deals', label: '取引ルーム', cnt: st.offers.length, alertCnt: actionInfo.dealActions },
     { id: 'news', label: 'お知らせ', cnt: unreadNews }
   ];
   document.getElementById('top-nav').innerHTML = navItems.map(n => `
-    <button onclick="go('${n.id}')" class="px-2.5 py-1.5 rounded-[4px] transition-colors flex items-center gap-1 whitespace-nowrap text-[13px] ${st.sec === n.id ? 'bg-[#E5EAE7] text-[#101D2B] font-semibold' : 'text-[#55626E] hover:text-[#101D2B]'}">
+    <button onclick="go('${n.id}')" class="px-2 py-1.5 rounded-[4px] transition-colors flex items-center gap-1 whitespace-nowrap text-xs ${st.sec === n.id ? 'bg-[#E5EAE7] text-[#101D2B] font-semibold' : 'text-[#55626E] hover:text-[#101D2B]'}">
       <span>${n.label}</span>
       ${n.alertCnt ? `<span class="px-1.5 py-0.5 r-badge-alert f-mono text-[9px] leading-none" title="要アクション">${n.alertCnt}</span>` : (n.cnt ? `<span class="px-1 bg-[#1C8A68] text-white f-mono text-[9px] rounded-[2px]">${n.cnt}</span>` : '')}
     </button>`).join('');
@@ -165,10 +165,10 @@ function renderAll() {
 function renderHowToGuideContent(isModal = false) {
   const steps = [
     { num: '01', tag: 'NDA・相談', title: '電磁的NDA同意 ＆ 条件相談', body: '気になる事業資産やアイデアに公開質問やオファーを送信。アイデアの核心設計は、法人実名審査を通過した企業のみ電磁的NDA（3年有効・足跡記録）へ同意後に閲覧できます。' },
-    { num: '02', tag: '提案カード', title: '条件提案カードで合意を確定', body: 'チャットで引き渡し内容・権利形態・金額が固まったら、出品者が「取引条件・お見積り提案カード」を送信。手数料と受取予定額が自動計算され、言った・言わないを防ぎます。' },
+    { num: '02', tag: '提案カード', title: '条件提案カードで合意を確定', body: 'チャットで引き渡し内容・権利形態・金額・検収期間（3〜60日で自由設定）が固まったら、出品者が「提案カード」を送信。手数料と受取予定額も自動計算されます。' },
     { num: '03', tag: 'エスクロー決済', title: 'Stripe決済（代金を一時預かり）', body: '買主がクレジットカードまたは専用口座への銀行振込で決済。この時点では代金はStripe上のプラットフォーム口座で保護され、出品者へはまだ送金されません。' },
-    { num: '04', tag: '引き渡し・7日検収', title: '納品チェック ＆ 7日間の検収期間', body: '入金確認後、出品者が納品チェックリストに沿って資産を引き渡し「納品報告」を実施。そこから7暦日の検収期間がスタートし、買主が動作確認やファイル点検を行います。' },
-    { num: '05', tag: '自動送金・評価', title: '検収OK → Stripe Connect自動送金', body: '買主が「検収OK」を押す（または異議なく7暦日経過）と、Stripe Connect経由で出品者口座へ自動振込を実行。最後に双方で評価（★1〜5）を記録して完了です。' }
+    { num: '04', tag: '引き渡し・検収', title: '納品チェック ＆ 合意した検収期間', body: '入金確認後、出品者がチェックリストに沿って引き渡し「納品報告」を実施。提案時に決めた検収期間（3〜60日）内で、買主が動作確認やアカウント移管を点検します。' },
+    { num: '05', tag: '自動送金・評価', title: '検収OK → Stripe Connect自動送金', body: '買主が「検収OK」を押す（または異議なく検収期限を経過）と、Stripe Connect経由で出品者口座へ自動振込を実行。最後に双方で評価（★1〜5）を記録して完了です。' }
   ];
 
   return `
@@ -180,7 +180,7 @@ function renderHowToGuideContent(isModal = false) {
             <span class="f-mono text-[11px] text-[#1C8A68] font-bold">5-STEP ESCROW FLOW</span>
             <h3 class="f-serif text-lg sm:text-xl font-bold text-[#101D2B]">RELAYの安全な取引フロー（5ステップ）</h3>
           </div>
-          <span class="text-xs text-[#55626E]">ココナラ型提案カード × 7日間検収 × Stripe Connect自動送金</span>
+          <span class="text-xs text-[#55626E]">提案カード（検収期間3〜60日自由設定） × Stripe Connect自動送金</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
@@ -209,7 +209,7 @@ function renderHowToGuideContent(isModal = false) {
           </div>
           <div class="bg-white border border-[#CFE0D8] rounded-[5px] p-4 space-y-1.5">
             <div class="font-bold text-sm text-[#101D2B]">2. 検収完了まで代金を保護（異議申立対応）</div>
-            <p class="text-[#33403C] leading-relaxed">納品後7暦日の検収期間が終わるまで代金は保護されます。万一「説明と著しく違う・ファイル欠損」があれば、ワンクリックで自動送金を一時停止し事務局が介入します。</p>
+            <p class="text-[#33403C] leading-relaxed">納品後、合意した検収期間（3〜60日）が終わるまで代金は保護されます。万一「説明と著しく違う・ファイル欠損」があれば、ワンクリックで自動送金を一時停止し事務局が介入します。</p>
           </div>
           <div class="bg-white border border-[#CFE0D8] rounded-[5px] p-4 space-y-1.5">
             <div class="font-bold text-sm text-[#101D2B]">3. 18歳未満は保護者名義KYC・口座で受取</div>
@@ -239,7 +239,7 @@ function renderHowToGuideContent(isModal = false) {
                 <th class="p-3 bg-[#F6F7F5] font-semibold">解体パーツ売買<span class="block text-[10px] font-normal text-[#55626E]">最低価格 ¥30,000〜</span></th>
                 <td class="p-3 f-mono font-bold">成約額の 15%<span class="block text-[10px] font-normal text-[#55626E]">（最低 ¥5,000）</span></td>
                 <td class="p-3">出品者受取額から自動控除<br><span class="text-[#55626E]">（買主支払額＝提示価格どおり）</span></td>
-                <td class="p-3">検収OK（または7暦日経過）後、Stripe Connectから即時自動送金手続き</td>
+                <td class="p-3">検収OK（または合意した検収期限の経過）後、Stripe Connectから自動送金手続き</td>
               </tr>
               <tr>
                 <th class="p-3 bg-[#F6F7F5] font-semibold">アイデア企画買取</th>
@@ -316,7 +316,7 @@ function renderHomeHowToDigest() {
     ['01', 'NDA同意＆相談', '法人審査済企業と安全に条件確認'],
     ['02', '提案カード送信', '金額・納品物・手取り額を明確化'],
     ['03', 'エスクロー決済', 'カード／銀行振込をStripeで保護'],
-    ['04', '引き渡し＆7日検収', 'チェックリスト確認＆異議停止可'],
+    ['04', '引き渡し＆自由検収', '3〜60日で設定・チェック＆異議停止可'],
     ['05', '検収OK→自動送金', 'Stripe Connectで口座へ自動振込']
   ];
   return `
@@ -324,7 +324,7 @@ function renderHomeHowToDigest() {
       <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[#DCE2DE] pb-4">
         <div>
           <span class="f-mono text-xs text-[#1C8A68] font-bold tracking-widest">HOW IT WORKS · SAFE ESCROW</span>
-          <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#111D1A] mt-1">取引の進め方（提案 → 決済預かり → 7日間検収 → 自動送金）</h2>
+          <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#111D1A] mt-1">取引の進め方（提案 → 決済預かり → 検収（3〜60日自由設定） → 自動送金）</h2>
         </div>
         <div class="flex flex-wrap gap-2 text-xs">
           <button type="button" onclick="openHowToModal()" class="px-3.5 py-2 r-btn-outline text-[#1C8A68] border-[#1C8A68] font-semibold">FAQ・手数料表をすぐ見る</button>
@@ -347,7 +347,7 @@ function renderHomeHowToDigest() {
           <span class="text-[#33403C]">カード情報・口座情報はStripe社が直接処理。RELAY側でカード情報を保持しません。</span>
         </div>
         <div class="p-3 bg-white border border-[#DCE2DE] rounded-[4px] flex items-start gap-2.5">
-          <span class="px-1.5 py-0.5 bg-[#1C8A68] text-white f-mono text-[10px] rounded-[2px] shrink-0">7日検収</span>
+          <span class="px-1.5 py-0.5 bg-[#1C8A68] text-white f-mono text-[10px] rounded-[2px] shrink-0">自由検収</span>
           <span class="text-[#33403C]">納品確認が終わるまで送金を保護。問題時はボタン1つで自動送金を一時停止できます。</span>
         </div>
         <div class="p-3 bg-white border border-[#DCE2DE] rounded-[4px] flex items-start gap-2.5">
@@ -366,7 +366,7 @@ function renderDealStatusBar(active) {
     { idx: 1, label: '交渉中' },
     { idx: 2, label: '提案中' },
     { idx: 3, label: '決済済・納品待ち' },
-    { idx: 4, label: prog.remainingText ? `検収中(${prog.remainingText})` : '検収中(7日間)' },
+    { idx: 4, label: prog.remainingText ? `検収中(${prog.remainingText})` : '検収中' },
     { idx: 5, label: '完了・自動送金' }
   ];
   return `
@@ -561,7 +561,7 @@ function insertSubmitSkeleton() {
     const sav = document.getElementById('s-p-saving');
     if (sav && !sav.value.trim()) sav.value = 'ゼロから開発・調査する場合に比べ約2ヶ月分の工数を短縮想定';
     if (sum && !sum.value.trim()) sum.value = '【稼働・検証実績】\n\n【買い手企業の転用メリット・そのまま使える範囲】\n\n【買い手側で差し替え・追加改修が必要な前提】\n';
-    if (items && !items.value.trim()) items.value = '本番データ・ファイル一式\n設定・導入手順書ドキュメント一式\n検収期間（7暦日）内の動作確認サポート';
+    if (items && !items.value.trim()) items.value = '本番データ・ファイル一式\n設定・導入手順書ドキュメント一式\n合意した検収期間内の動作確認サポート';
   } else {
     const free = document.getElementById('s-r-free');
     const cause = document.getElementById('s-r-cause');
@@ -644,7 +644,7 @@ function renderMain() {
             </h1>
 
             <p class="text-sm sm:text-base text-[#33403C] leading-[1.95]">
-              休止・撤退した事業の<strong>コード・LP・レシピ・検証データ</strong>を、開発費と立ち上げ期間を減らしたい企業へ。学生・個人の<strong>未公開アイデア</strong>を、新しい着眼点を求める法人へ。<strong class="text-[#111D1A] font-semibold">マイスト株式会社</strong>が掲載整理から電磁的NDA・親権者同意確認・7日間検収エスクロー自動送金まで責任を持って支援します。
+              休止・撤退した事業の<strong>コード・LP・レシピ・検証データ</strong>を、開発費と立ち上げ期間を減らしたい企業へ。学生・個人の<strong>未公開アイデア</strong>を、新しい着眼点を求める法人へ。<strong class="text-[#111D1A] font-semibold">マイスト株式会社</strong>が掲載整理から電磁的NDA・親権者同意確認・検収エスクロー自動送金（検収期間3〜60日設定可）まで責任を持って支援します。
             </p>
 
             <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 pt-1">
@@ -670,7 +670,7 @@ function renderMain() {
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-6 border-t border-[#D4E3DC] text-xs">
             <div class="bg-white/90 border border-[#D4E3DC] rounded-[6px] p-4 space-y-1">
               <div class="font-bold text-[#1C8A68]">開発・調査コストを減らしたい企業</div>
-              <p class="text-[#33403C] leading-relaxed">検証済みのコード・レシピ・調査資料を¥30,000〜購入可能。7日間検収保護＆欲しい資産の個別探索にも対応。</p>
+              <p class="text-[#33403C] leading-relaxed">検証済みのコード・レシピ・調査資料を¥30,000〜購入可能。検収期間保護（3〜60日設定可）＆欲しい資産の個別探索にも対応。</p>
             </div>
             <div class="bg-white/90 border border-[#D4E3DC] rounded-[6px] p-4 space-y-1">
               <div class="font-bold text-[#101D2B]">休止・撤退資産を持つ企業・個人</div>
@@ -735,7 +735,7 @@ function renderMain() {
                 運営主体「マイスト株式会社」が、<br class="hidden sm:inline"/>法人取引の安全と進行を管理します。
               </h2>
               <p class="text-sm sm:text-[15px] text-[#33403C] leading-[1.95]">
-                RELAY は、<strong class="text-[#111D1A] font-semibold">マイスト株式会社</strong>が公式事業として運営主体を担い、同社取締役の稲垣聡太（高校2年生）が事業発起人として推進するプラットフォームです。法人実名審査、3年間有効の電磁的NDA監査ログ、18歳未満出品の親権者同意2段階ゲート＆保護者名義KYC、Stripe Connectによる7日間検収・自動送金まで、企業様が安心して取引できる体制を整えています。
+                RELAY は、<strong class="text-[#111D1A] font-semibold">マイスト株式会社</strong>が公式事業として運営主体を担い、同社取締役の稲垣聡太（高校2年生）が事業発起人として推進するプラットフォームです。法人実名審査、3年間有効の電磁的NDA監査ログ、18歳未満出品の親権者同意2段階ゲート＆保護者名義KYC、Stripe Connectによる検収エスクロー・自動送金まで、企業様が安心して取引できる体制を整えています。
               </p>
               <div class="pt-1 flex flex-wrap gap-2.5">
                 <a href="https://mystj.co.jp/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 bg-[#0E241E] hover:bg-[#1C8A68] text-white text-xs sm:text-sm font-medium rounded-[5px] transition-colors">
@@ -764,7 +764,7 @@ function renderMain() {
                 </div>
                 <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
                   <dt class="text-xs font-semibold text-[#55645F]">取引保護・決済</dt>
-                  <dd class="sm:col-span-2 text-xs text-[#33403C]">法人実名審査 ／ 電磁的NDA足跡記録 ／ 7日間検収 ／ Stripe Connect自動送金（カード・銀行振込対応）</dd>
+                  <dd class="sm:col-span-2 text-xs text-[#33403C]">法人実名審査 ／ 電磁的NDA足跡記録 ／ 検収期間自由設定（3〜60日） ／ Stripe Connect自動送金（カード・銀行振込対応）</dd>
                 </div>
               </dl>
             </div>
@@ -858,7 +858,7 @@ function renderMain() {
             <button type="button" onclick="copyShareUrl('howto')" class="px-3 py-1.5 r-btn-outline text-xs">このガイドURLをコピー</button>
           </div>
           <h1 class="f-serif text-2xl sm:text-3xl font-bold text-[#101D2B] leading-snug">取引の進め方・安心ポイント・よくある質問（FAQ）</h1>
-          <p class="text-xs sm:text-sm text-[#55626E] leading-relaxed">条件合意からStripe Checkoutによるエスクロー決済、7日間の検収期間、Stripe Connectによる出品者口座への自動送金まで、RELAYでの安全な取引手順をすべてまとめています。</p>
+          <p class="text-xs sm:text-sm text-[#55626E] leading-relaxed">条件合意からStripe Checkoutによるエスクロー決済、合意した検収期間（3〜60日自由設定）、Stripe Connectによる出品者口座への自動送金まで、RELAYでの安全な取引手順をすべてまとめています。</p>
         </section>
         ${renderHowToGuideContent(false)}
       </div>`;
@@ -913,7 +913,7 @@ function renderMain() {
             <ul class="space-y-2 text-sm text-[#55626E]">
               <li>・<strong class="text-[#101D2B]">出品無料＆AI作成補助：</strong>3問に答えるだけで公開／非公開を仕分けた商品説明を作成</li>
               <li>・<strong class="text-[#101D2B]">盗用防止＆未成年保護：</strong>法人実名審査×電磁的NDA×閲覧足跡ログ×親権者同意2段階ゲート</li>
-              <li>・<strong class="text-[#101D2B]">明確な検収＆自動送金：</strong>7暦日検収完了後、Stripe Connect経由で登録口座へ自動振込</li>
+              <li>・<strong class="text-[#101D2B]">明確な検収＆自動送金：</strong>合意した検収期間（3〜60日）の完了後、Stripe Connect経由で登録口座へ自動振込</li>
             </ul>
             <div class="pt-1 flex flex-wrap gap-4 text-xs font-semibold">
               <button onclick="go('submit')" class="text-[#101D2B] hover:underline">無料出品デスクを開く →</button>
@@ -1058,7 +1058,7 @@ function renderMain() {
                 <tr><th class="p-3 bg-[#F6F7F5]">月額会費（税込）</th><td class="p-3 f-mono">${freeNow ? `<strong class="text-[#1C8A68]">${esc(st.siteSettings.free_until_date)}まで ¥0</strong><br>` : ''}定価 ¥14,800 / 月<br><strong class="text-[#1C8A68]">創設先着100社：¥9,800 / 月</strong></td><td class="p-3 f-mono font-bold text-[#101D2B]">${freeNow ? `<span class="text-[#1C8A68] block">${esc(st.siteSettings.free_until_date)}まで基本会費 ¥0</span>` : ''}月額 ¥49,800〜<br><span class="text-xs font-normal text-[#55626E]">（スポット公募・個別探索は別途お見積り）</span></td></tr>
                 <tr><th class="p-3 bg-[#F6F7F5]">閲覧・購入権限</th><td class="p-3">全検死レポートPL・全価格帯パーツ購入・アイデアNDA開示（要法人実名審査）</td><td class="p-3">Pro全権限 ＋ 複数担当者アカウント発行</td></tr>
                 <tr><th class="p-3 bg-[#F6F7F5]">探索・テーマ公募</th><td class="p-3">公開中案件へのオファー・買い手リクエスト送信</td><td class="p-3">自社課題テーマでの特設アイデア公募・選考進行支援</td></tr>
-                <tr><th class="p-3 bg-[#F6F7F5]">決済・取引保護</th><td class="p-3" colspan="2">Stripe Checkout（カード／専用口座への銀行振込）または請求書払い ／ 3年間有効の電磁的NDA ／ 7日間検収エスクロー ／ 18歳未満案件の親権者同意確認</td></tr>
+                <tr><th class="p-3 bg-[#F6F7F5]">決済・取引保護</th><td class="p-3" colspan="2">Stripe Checkout（カード／専用口座への銀行振込）または請求書払い ／ 3年間有効の電磁的NDA ／ 自由検収エスクロー（3〜60日） ／ 18歳未満案件の親権者同意確認</td></tr>
               </tbody>
             </table>
           </div>
@@ -1257,7 +1257,7 @@ function renderMain() {
           <div>
             <span class="f-mono text-[11px] text-[#1C8A68] font-semibold">REUSABLE BUSINESS ASSETS</span>
             <h1 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B] mt-0.5">解体パーツ取引所（再利用できる事業資産）</h1>
-            <p class="text-xs sm:text-sm text-[#55626E] mt-1">開発・制作・調査の立ち上げ時間と費用を圧縮。権利形態・引き継ぎ範囲を明示し、納品後7日間の検収期間つきで取引できます。</p>
+            <p class="text-xs sm:text-sm text-[#55626E] mt-1">開発・制作・調査の立ち上げ時間と費用を圧縮。権利形態・引き継ぎ範囲を明示し、納品後の検収期間（3〜60日で自由設定）つきで安心して取引できます。</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="openHowToModal()" class="px-3 py-2 r-btn-outline text-xs">取引の進め方</button>
@@ -1319,7 +1319,7 @@ function renderMain() {
       ${live.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${live.map((x,i)=>renderIdeaCard(x,i)).join('')}</div>` : renderEmptyLiveState('次世代アイデア（学生・個人との共創企画）', 'idea', samples.length > 0)}
       ${samples.length ? `${renderSampleNoticeBanner()}<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${samples.map((x,i)=>renderIdeaCard(x,i)).join('')}</div>` : ''}`;
   }
-  // 9. DEDICATED DEAL ROOM (WITH 5-STEP STATUS BAR, ACTION BADGES & REVIEWS)
+// 9. DEDICATED DEAL ROOM (WITH 5-STEP STATUS BAR, ACTION BADGES & REVIEWS)
   else if (st.sec === 'deals') {
     if (!st.user) {
       app.innerHTML = `<div class="max-w-lg mx-auto r-card p-8 text-center space-y-3"><h1 class="f-serif text-lg font-bold text-[#101D2B]">取引専用ルーム</h1><p class="text-sm text-[#55626E]">取引チャット・条件提案・決済・検収連絡を行うにはログインが必要です。</p><button onclick="go('mypage')" class="px-5 py-2.5 r-btn-navy text-xs">ログインする</button></div>`;
@@ -1577,7 +1577,7 @@ function renderMain() {
               <div class="p-3.5 r-card-sub text-xs space-y-1">
                 <div class="flex justify-between"><span>成約時の仲介手数料（15%・最低¥5,000・税込）</span><span id="live-part-fee" class="f-mono">¥${previewFee.toLocaleString()}</span></div>
                 <div class="flex justify-between font-bold text-[#1C8A68]"><span>出品者のお受取見込額（自動送金）</span><span id="live-part-net" class="f-mono text-sm">¥${previewNet.toLocaleString()}</span></div>
-                <p class="text-[11px] text-[#55626E] pt-0.5">※Stripe Checkout（カード／銀行振込）で一時預かり後、7暦日の検収完了でStripe Connectから自動送金されます。</p>
+                <p class="text-[11px] text-[#55626E] pt-0.5">※Stripe Checkout（カード／銀行振込）で一時預かり後、合意した検収期間（3〜60日）の完了でStripe Connectから自動送金されます。</p>
               </div>
 
               <div class="p-4 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[5px] space-y-3">
@@ -1696,7 +1696,7 @@ function renderMain() {
           <div class="lg:col-span-5 r-card-sub p-6 space-y-2.5 text-xs">
             <h3 class="font-bold text-sm text-[#101D2B]">Stripe Connect自動送金・検収の運用</h3>
             <p class="text-[#33403C] leading-relaxed">・<strong>カード＆専用口座銀行振込に対応：</strong>Stripe Checkout経由でクレジットカードおよび法人経理にも使いやすい銀行振込の両方に対応しています。</p>
-            <p class="text-[#33403C] leading-relaxed">・<strong>7暦日の検収保護と自動送金：</strong>納品報告後7暦日の検収完了（または異議なし満了）でStripe Connectから出品者（18歳未満は保護者名義）口座へ自動振込されます。</p>
+            <p class="text-[#33403C] leading-relaxed">・<strong>自由設定の検収保護と自動送金：</strong>提案時に合意した検収期間（3〜60日）内の検収完了（または異議なし満了）でStripe Connectから出品者（18歳未満は保護者名義）口座へ自動振込されます。</p>
           </div>
         </div>
       </div>`;
@@ -2226,7 +2226,7 @@ function renderDrawer() {
     box.innerHTML = `
       <div class="p-5 sm:p-6 space-y-4">
         <div class="flex justify-between items-center border-b border-[#DCE2DE] pb-3">
-          <span class="f-mono text-xs text-[#1C8A68] font-semibold flex flex-wrap items-center gap-1.5">${sampleBadge(p)} ${esc(p.code)} · 7日間検収保護</span>
+          <span class="f-mono text-xs text-[#1C8A68] font-semibold flex flex-wrap items-center gap-1.5">${sampleBadge(p)} ${esc(p.code)} · 検収保護（3〜60日設定可）</span>
           <div class="flex gap-1.5"><button onclick="copyShareUrl('market')" class="px-2.5 py-1 r-btn-outline text-xs">共有</button><button onclick="closeDrawer()" class="px-2.5 py-1 r-btn-outline text-xs">✕</button></div>
         </div>
         ${p.isSeed ? `<div class="r-card-sub px-3.5 py-2.5 text-xs text-[#55626E]"><strong>架空の記入例（サンプル）：</strong> 出品時の取引条件・納品物の記載粒度を示すモデルケースのため、購入申込・質問はできません。同種の事業資産をお探しの法人様は<button type="button" onclick="closeDrawer();openCorpRequest('【買い手リクエスト】欲しい事業資産（コード・レシピ・検証資料）の探索・紹介相談')" class="underline text-[#1C8A68] font-semibold ml-1">資産探索リクエスト</button>をご利用ください。</div>` : ''}
@@ -2262,9 +2262,9 @@ function renderDrawer() {
       <div class="p-4 border-t border-[#DCE2DE] bg-white space-y-2">
         ${p.isSeed ? `<button type="button" onclick="closeDrawer();openCorpRequest('【買い手リクエスト】欲しい事業資産（コード・レシピ・検証資料）の探索・紹介相談')" class="w-full py-3 r-btn-navy text-xs">この分野の実案件を事務局に探索リクエストする（無料） →</button>`
         : sent ? `<button onclick="closeDrawer();go('deals')" class="w-full py-3 r-btn-primary text-xs">✓ 申込済 — 取引専用ルームを開く →</button>`
-        : canBuy ? `<button onclick="sendOffer('asset','${p.id}','${p.authorId||''}','7日間検収・Stripe自動送金取引',${p.price},false)" class="w-full py-3 r-btn-navy text-xs">購入申込して取引専用ルームを開く</button>`
+        : canBuy ? `<button onclick="sendOffer('asset','${p.id}','${p.authorId||''}','検収保護・Stripe自動送金取引',${p.price},false)" class="w-full py-3 r-btn-navy text-xs">購入申込して取引専用ルームを開く</button>`
         : `<button onclick="closeDrawer();go('${freeNow && !st.user ? 'mypage' : 'pricing'}')" class="w-full py-3 r-btn-primary text-xs">${freeNow && !st.user ? '無料ログインして購入申込へ進む' : '購入に必要な会員プラン・法人審査を確認する'}</button>`}
-        <button type="button" onclick="closeDrawer();openHowToModal()" class="w-full py-2 text-[11px] text-[#55626E] hover:text-[#101D2B] underline">取引の進め方・7日間検収保護ルールを確認する</button>
+        <button type="button" onclick="closeDrawer();openHowToModal()" class="w-full py-2 text-[11px] text-[#55626E] hover:text-[#101D2B] underline">取引の進め方・検収保護ルール（3〜60日設定可）を確認する</button>
       </div>`;
   } else if (st.drawerType === 'idea') {
     const x = st.ideas.find(i => i.id === st.drawerId); if (!x) return;
