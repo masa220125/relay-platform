@@ -6,7 +6,7 @@
   <title>RELAY（relay-jp.com）｜事業資産の再活用・撤退検証・次世代共創（運営：マイスト株式会社）</title>
   <meta name="description" content="マイスト株式会社が運営する事業資産の再活用・次世代共創プラットフォーム RELAY（relay-jp.com）。撤退・休止事業の検証レポート、再利用できるコード・レシピ・調査資料の売買、学生・個人の未公開企画と法人の共創を電磁的NDAとStripe Connect自動送金で支援。" />
   <meta property="og:title" content="RELAY｜事業資産の再活用・撤退検証・次世代共創（運営：マイスト株式会社）" />
-  <meta property="og:description" content="休止・撤退事業の知見と再利用資産（コード・レシピ・検証DB）の売買、学生・個人と企業の共創プラットフォーム。運営：マイスト株式会社（電磁的NDA・親権者同意2段階ゲート・7日間検収自動送金）。" />
+  <meta property="og:description" content="休止・撤退事業の知見と再利用資産（コード・レシピ・検証DB）の売買、学生・個人と企業の共創プラットフォーム。運営：マイスト株式会社（電磁的NDA・親権者同意2段階ゲート・検収エスクロー自動送金）。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://relay-jp.com/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -101,31 +101,28 @@
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 h-[58px] bg-white/95 backdrop-blur border-b border-[#DCE2DE]">
-    <div class="max-w-[1260px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3 min-w-0">
+    <div class="max-w-[1280px] mx-auto h-full px-3 sm:px-5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
         <button onclick="go('home')" class="flex items-center gap-2 shrink-0 group text-left">
           <span class="w-6 h-6 bg-[#101D2B] text-white flex items-center justify-center text-xs f-serif font-bold rounded-[2px] group-hover:bg-[#1C8A68] transition-colors">R</span>
           <div class="leading-none">
             <span class="f-serif font-bold tracking-wider text-base text-[#101D2B] block">RELAY</span>
-            <span class="hidden sm:block text-[9px] text-[#55626E] mt-0.5">事業資産再活用・共創｜マイスト(株)</span>
+            <span class="hidden 2xl:block text-[9px] text-[#55626E] mt-0.5">事業資産再活用・共創｜マイスト(株)</span>
           </div>
         </button>
-        <nav id="top-nav" class="hidden xl:flex items-center gap-0.5 text-xs"></nav>
+        <nav id="top-nav" class="hidden xl:flex items-center gap-0.5 min-w-0 overflow-x-auto no-sb text-xs"></nav>
       </div>
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button type="button" onclick="openHowToModal()" class="hidden md:inline-flex items-center gap-1 px-2.5 py-2 r-btn-outline text-xs text-[#1C8A68] border-[#CFE0D8] hover:border-[#1C8A68]" title="取引の流れ・安心ポイントをすぐ確認">
-          <span>取引の進め方</span>
-        </button>
-        <a href="guide.html" class="hidden lg:inline-flex items-center px-2.5 py-2 r-btn-outline text-xs text-[#55626E] hover:text-[#101D2B]">出品例</a>
-        <button onclick="go('corporate')" class="hidden md:inline-flex items-center px-2.5 py-2 r-btn-outline text-xs">法人相談</button>
-        <button onclick="go('submit')" class="hidden sm:inline-flex items-center px-3 py-2 r-btn-primary text-xs">＋ 無料出品</button>
-        <button id="hdr-admin-btn" onclick="go('admin')" class="hidden items-center px-2.5 py-2 border border-[#1C8A68] bg-[#E5EAE7] text-[#1C8A68] hover:bg-[#1C8A68] hover:text-white text-xs font-semibold rounded-[4px]">運営管理</button>
-        <button onclick="go('mypage')" class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 border border-[#101D2B] bg-white hover:bg-[#101D2B] hover:text-white text-xs font-medium rounded-[4px] transition-colors">
-          <span id="hdr-auth-label" class="max-w-[82px] sm:max-w-[96px] truncate">ログイン</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openHowToModal()" class="hidden md:inline-flex xl:hidden items-center px-2.5 py-1.5 r-btn-outline text-xs text-[#1C8A68] border-[#CFE0D8] hover:border-[#1C8A68] whitespace-nowrap">取引方法</button>
+        <button onclick="go('corporate')" class="hidden lg:inline-flex items-center px-2.5 py-1.5 r-btn-outline text-xs whitespace-nowrap">法人相談</button>
+        <button onclick="go('submit')" class="hidden sm:inline-flex items-center px-3 py-1.5 r-btn-primary text-xs whitespace-nowrap">＋ 無料出品</button>
+        <button id="hdr-admin-btn" onclick="go('admin')" class="hidden items-center px-2.5 py-1.5 border border-[#1C8A68] bg-[#E5EAE7] text-[#1C8A68] hover:bg-[#1C8A68] hover:text-white text-xs font-semibold rounded-[4px] whitespace-nowrap">運営管理</button>
+        <button onclick="go('mypage')" class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 border border-[#101D2B] bg-white hover:bg-[#101D2B] hover:text-white text-xs font-medium rounded-[4px] transition-colors whitespace-nowrap">
+          <span id="hdr-auth-label" class="max-w-[78px] sm:max-w-[92px] truncate">ログイン</span>
           <span id="hdr-badge" class="hidden px-1.5 py-0.5 bg-[#1C8A68] text-white f-mono text-[10px] leading-none rounded-[2px]">0</span>
           <span id="hdr-action-dot" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 r-badge-alert f-mono text-[10px] items-center justify-center shadow-sm">!</span>
         </button>
-        <button onclick="toggleMobDrawer()" aria-label="メニュー" class="xl:hidden inline-flex items-center justify-center w-9 h-9 r-btn-outline text-sm">☰</button>
+        <button onclick="toggleMobDrawer()" aria-label="メニュー" title="全メニューを開く" class="inline-flex items-center justify-center w-8 h-8 r-btn-outline text-sm shrink-0">☰</button>
       </div>
     </div>
   </header>
@@ -144,7 +141,7 @@
         <div class="grid grid-cols-1 gap-2">
           <button type="button" onclick="toggleMobDrawer(false);go('howto')" class="w-full text-left px-3.5 py-2.5 rounded-[5px] bg-[#0E241E] text-white text-xs font-bold hover:bg-[#17382F] transition-colors">
             取引の進め方・安全＆FAQガイド →
-            <span class="block text-[11px] font-normal text-[#9ADBC4] mt-0.5">5ステップ図解・Stripe自動送金・7日間検収・FAQ</span>
+            <span class="block text-[11px] font-normal text-[#9ADBC4] mt-0.5">5ステップ図解・Stripe自動送金・自由検収期間・FAQ</span>
           </button>
           <a href="guide.html" class="block w-full px-3.5 py-2.5 rounded-[5px] bg-[#EEF5F2] border border-[#1C8A68] text-[#0E241E] text-xs font-bold hover:bg-[#E0EFE8] transition-colors">
             はじめての使い方・出品完全ガイド →
@@ -156,7 +153,7 @@
       <div class="pt-4 border-t border-[#DCE2DE] text-xs text-[#55626E] space-y-1.5">
         <a href="guide.html" class="block py-1 font-medium text-[#1C8A68] hover:underline">使い方・出品例ガイド（guide.html）</a>
         <a href="legal.html" class="block py-1 font-medium text-[#101D2B] hover:underline">運営者情報・セキュリティ・法務ページ</a>
-        <button onclick="toggleMobDrawer(false);openLegal('terms')" class="block py-1 hover:underline">利用規約・法務ドキュメント（第2.2版）</button>
+        <button onclick="toggleMobDrawer(false);openLegal('terms')" class="block py-1 hover:underline">利用規約・法務ドキュメント（第2.3版）</button>
         <div class="f-mono text-[10px]">relay-jp.com · Myst Co., Ltd.</div>
       </div>
     </div>
@@ -242,7 +239,7 @@
           </div>
         </div>
         <div class="md:col-span-4 space-y-1.5 text-xs">
-          <div class="f-mono text-[10px] text-[#55626E] mb-1.5">LEGAL &amp; SAFETY（第2.2版・2026/12/24改定）</div>
+          <div class="f-mono text-[10px] text-[#55626E] mb-1.5">LEGAL &amp; SAFETY（第2.3版・2026/12/24改定）</div>
           <div class="flex flex-col gap-2">
             <a href="legal.html" class="text-left font-medium text-[#101D2B] hover:underline">運営者情報・セキュリティ・法務ページ（legal.html）</a>
             <button onclick="openLegal('terms')" class="text-left hover:underline">利用規約（正式版・全10条 / Stripe Connect対応）</button>
@@ -255,7 +252,7 @@
       </div>
       <div class="pt-4 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-[#55626E] f-mono">
         <span>© 2026 マイスト株式会社（Myst Co., Ltd.） · RELAY運営事務局</span>
-        <span>Stripe Connect自動送金 · 電磁的NDA保護 · 親権者同意2段階ゲート · 7日間検収</span>
+        <span>Stripe Connect自動送金 · 電磁的NDA保護 · 親権者同意2段階ゲート · 検収エスクロー自動送金</span>
       </div>
     </div>
   </footer>
@@ -315,7 +312,7 @@
       <div class="px-4 sm:px-6 py-3 border-b border-[#DCE2DE] flex items-center justify-between">
         <div>
           <span class="f-serif font-bold text-sm text-[#101D2B]">RELAY 法務・規約ドキュメント（正式版）</span>
-          <span class="hidden sm:inline-block ml-2 f-mono text-[10px] text-[#55626E]">第2.2版 · 2026年12月24日改定</span>
+          <span class="hidden sm:inline-block ml-2 f-mono text-[10px] text-[#55626E]">第2.3版 · 2026年12月24日改定</span>
         </div>
         <button onclick="closeLegal()" class="px-3 py-1.5 r-btn-outline text-xs">閉じる ✕</button>
       </div>
@@ -328,8 +325,8 @@
   <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-3 left-3 sm:left-auto sm:w-[420px] z-50 bg-[#101D2B] text-white text-xs sm:text-sm px-4 py-3 rounded-[4px] border border-[#55626E] leading-relaxed shadow-lg"></div>
 
   <!-- Modular Application Scripts (Split into 3 maintainable modules) -->
-  <script src="relay-core.js?v=20261224"></script>
-  <script src="relay-views.js?v=20261224"></script>
-  <script src="relay-connect.js?v=20261224"></script>
+  <script src="relay-core.js?v=20261224-3"></script>
+  <script src="relay-views.js?v=20261224-3"></script>
+  <script src="relay-connect.js?v=20261224-3"></script>
 </body>
 </html>
