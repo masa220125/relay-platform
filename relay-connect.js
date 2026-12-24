@@ -9,10 +9,24 @@ st.guardianConfirmCheck = false;
 st.propForm = {
   kind: 'part',
   amount: 100000,
+  inspectionDays: 14,
   title: '',
   license: '著作権譲渡（独占） / オンライン面談60分×1回',
   deliverables: ''
 };
+
+function setProposalInspectionDays(days) {
+  const d = Math.min(60, Math.max(3, parseInt(days, 10) || 14));
+  st.propForm.inspectionDays = d;
+  const inp = document.getElementById('dp-insp-days');
+  if (inp) inp.value = d;
+  document.querySelectorAll('[data-insp-preset]').forEach(btn => {
+    const val = Number(btn.getAttribute('data-insp-preset'));
+    btn.className = val === d
+      ? 'px-2.5 py-1 rounded-[3px] text-[11px] font-semibold bg-[#101D2B] text-white border border-[#101D2B]'
+      : 'px-2.5 py-1 rounded-[3px] text-[11px] font-medium bg-[#F6F7F5] text-[#222C35] border border-[#DCE2DE] hover:border-[#101D2B]';
+  });
+}
 
 function calcProposalNumbers(kind, rawAmt) {
   const base = Math.max(0, Math.round(Number(rawAmt || 0)));
@@ -267,8 +281,14 @@ async function submitDealProposal(e, offerId) {
     return;
   }
 
+  const inspDays = parseInt(document.getElementById('dp-insp-days')?.value, 10) || 14;
+  if (inspDays < 3 || inspDays > 60) {
+    notify('検収期間は 3日〜60日 の間で設定してください（長期案件は提案カードを分割してご利用ください）。');
+    return;
+  }
   const title = document.getElementById('dp-title').value.trim();
-  const license = document.getElementById('dp-license').value.trim();
+  const rawLicense = stripInspectionTag(document.getElementById('dp-license').value.trim());
+  const licenseWithDays = `【検収期間：${inspDays}日間】 ${rawLicense}`;
   const deliverables = document.getElementById('dp-deliv').value.trim();
 
   st.busy = true;
@@ -279,7 +299,7 @@ async function submitDealProposal(e, offerId) {
       buyer_id: of.buyer_id,
       deal_kind: kind,
       title,
-      license_terms: license,
+      license_terms: licenseWithDays,
       deliverables,
       base_amount_yen: nums.base,
       platform_fee_yen: nums.fee,
@@ -294,7 +314,7 @@ async function submitDealProposal(e, offerId) {
       sender_id: st.user.id,
       sender_name: st.profile?.display_name || '出品者',
       sender_role: 'seller',
-      body: `【取引条件・お見積り提案を送信しました】\n・提案名：${title}\n・買主様お支払総額：¥${nums.buyerPay.toLocaleString()}（税込）\n・権利／引き継ぎ条件：${license}\n画面上部の提案カードより内容をご確認のうえ、決済へお進みください。`
+      body: `【取引条件・お見積り提案を送信しました】\n・提案名：${title}\n・買主様お支払総額：¥${nums.buyerPay.toLocaleString()}（税込）\n・検収期間：納品報告から ${inspDays}日間\n・権利／引き継ぎ条件：${rawLicense}\n画面上部の提案カードより内容をご確認のうえ、決済へお進みください。`
     });
 
     st.showProposalForm = false;
@@ -325,9 +345,12 @@ async function payDealProposal(proposalId) {
 }
 
 async function markProposalDelivered(proposalId, offerId) {
-  if (!sb || !st.user || !confirm('データの引き渡し（または合意した納品）を完了として報告し、7暦日の検収カウントを開始しますか？')) return;
+  const props = st.proposalsByOffer[offerId] || [];
+  const prop = props.find(x => x.id === proposalId);
+  const days = getProposalInspectionDays(prop);
+  if (!sb || !st.user || !confirm(`データの引き渡し（または合意した納品）を完了として報告し、合意済みの検収期間（${days}日間）カウントを開始しますか？`)) return;
   const now = new Date();
-  const due = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const due = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
   const { error } = await sb
     .from('deal_proposals')
     .update({
@@ -344,10 +367,10 @@ async function markProposalDelivered(proposalId, offerId) {
     sender_id: st.user.id,
     sender_name: st.profile?.display_name || '出品者',
     sender_role: 'seller',
-    body: `【正式な納品完了のご報告】\n納品手続きを完了いたしました。検収期限（${due.toLocaleDateString('ja-JP')}）までにチェックリストで内容をご確認のうえ、問題なければ上部カードの「検収OK（売上送金を実行）」ボタンを押してください。`
+    body: `【正式な納品完了のご報告】\n納品手続きを完了いたしました。合意した検収期間（${days}日間・期限：${due.toLocaleDateString('ja-JP')}）までにチェックリストで内容をご確認のうえ、問題なければ上部カードの「検収OK（売上送金を実行）」ボタンを押してください。`
   });
   await Promise.all([loadProposalsForActiveDeal(), loadDealMsgs(offerId)]);
-  notify('正式納品を報告しました（7暦日の検収期間を開始）。');
+  notify(`正式納品を報告しました（${days}日間の検収期間を開始）。`);
   renderAll();
   scrollDealChatToBottom();
 }
@@ -453,7 +476,7 @@ function renderProposalWorkspace(active) {
     proposed: '<span class="px-2 py-0.5 r-badge-gold font-bold">買主の決済待ち</span>',
     awaiting_bank_transfer: '<span class="px-2 py-0.5 r-badge-gold font-bold">銀行振込の着金待ち</span>',
     paid: '<span class="px-2 py-0.5 bg-[#101D2B] text-white rounded-[2px] font-bold">入金済・出品者の納品待ち</span>',
-    delivered: '<span class="px-2 py-0.5 bg-[#1C8A68] text-white rounded-[2px] font-bold">納品済・買主の7日間検収中</span>',
+    delivered: '<span class="px-2 py-0.5 bg-[#1C8A68] text-white rounded-[2px] font-bold">納品済・買主の検収中</span>',
     disputed: '<span class="px-2 py-0.5 bg-[#A63A3A] text-white rounded-[2px] font-bold">検収一時停止・事務局確認中</span>',
     transferred: '<span class="px-2 py-0.5 bg-[#1C8A68] text-white rounded-[2px] font-bold">✓ 検収完了・自動送金済</span>',
     refunded: '<span class="px-2 py-0.5 r-badge-sample font-bold">返金済</span>'
@@ -466,7 +489,7 @@ function renderProposalWorkspace(active) {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span class="f-mono text-[10px] text-[#1C8A68] font-bold">AUTO ESCROW &amp; PAYOUT</span>
-          <h3 class="font-bold text-sm text-[#101D2B]">取引条件の提案・自動決済・7日間検収パネル</h3>
+          <h3 class="font-bold text-sm text-[#101D2B]">取引条件の提案・自動決済・検収パネル</h3>
         </div>
         ${(isSeller || isAdmin()) && !lockedMinor ? `
           <button type="button" onclick="st.showProposalForm=!st.showProposalForm;st.propForm.kind='${defaultKind}';st.propForm.amount=${Number(active.proposed_amount_yen)||100000};st.propForm.title=findOfferTitle(st.offers.find(o=>o.id==='${active.id}'));renderMain()" class="px-3.5 py-2 r-btn-primary font-semibold">
@@ -504,9 +527,24 @@ function renderProposalWorkspace(active) {
           </div>
 
           <div><label class="block font-semibold mb-1">提案タイトル</label><input id="dp-title" required value="${esc(st.propForm.title)}" oninput="st.propForm.title=this.value" class="w-full px-2.5 py-2 r-input bg-white"/></div>
-          <div><label class="block font-semibold mb-1">権利形態・引き継ぎ条件</label><input id="dp-license" required value="${esc(st.propForm.license)}" oninput="st.propForm.license=this.value" placeholder="例：著作権譲渡（独占）＋Zoom引き継ぎ面談60分×1回" class="w-full px-2.5 py-2 r-input bg-white"/></div>
+
+          <div class="p-3 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[5px] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="font-semibold text-[#101D2B]">検収期間（納品報告後の確認期間：3〜60日で自由に設定）</label>
+              <div class="flex items-center gap-1.5">
+                <input id="dp-insp-days" type="number" min="3" max="60" value="${Number(st.propForm.inspectionDays || 14)}" oninput="st.propForm.inspectionDays=Number(this.value)||14" required class="w-20 px-2 py-1 r-input bg-white f-mono text-center font-bold"/>
+                <span class="font-semibold text-[#101D2B]">日間</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${[[7,'7日（資料・DB）'],[14,'14日（LP・標準）'],[30,'30日（SaaS・移管）'],[60,'60日（大型事業）']].map(([d,lbl]) => `<button type="button" data-insp-preset="${d}" onclick="setProposalInspectionDays(${d})" class="px-2.5 py-1 rounded-[3px] text-[11px] ${Number(st.propForm.inspectionDays||14)===d?'font-semibold bg-[#101D2B] text-white border border-[#101D2B]':'font-medium bg-[#F6F7F5] text-[#222C35] border border-[#DCE2DE] hover:border-[#101D2B]'}">${lbl}</button>`).join('')}
+            </div>
+            <p class="text-[11px] text-[#55626E]">※納品後に事業資産の動作確認や移管にかかる日数に合わせて当事者間で自由に決められます（長期の共同開発はフェーズごとに提案を分けるのがおすすめです）。</p>
+          </div>
+
+          <div><label class="block font-semibold mb-1">権利形態・引き継ぎ条件</label><input id="dp-license" required value="${esc(stripInspectionTag(st.propForm.license))}" oninput="st.propForm.license=this.value" placeholder="例：著作権譲渡（独占）＋Zoom引き継ぎ面談60分×1回" class="w-full px-2.5 py-2 r-input bg-white"/></div>
           <div class="space-y-1.5">
-            <label class="block font-semibold">納品物の確定内容（引き渡しチェックリスト＆7日間検収の基準になります）</label>
+            <label class="block font-semibold">納品物の確定内容（引き渡しチェックリスト＆検収の基準になります）</label>
             <div class="flex flex-wrap gap-1">
               ${DELIVERY_CHECKLIST_PRESETS.map((txt, idx) => `<button type="button" onclick="appendDeliverablePreset(${idx})" class="px-2 py-1 bg-[#F6F7F5] hover:bg-[#EEF5F2] border border-[#DCE2DE] hover:border-[#1C8A68] rounded-[3px] text-[10px] text-[#222C35]">＋ ${esc(txt)}</button>`).join('')}
             </div>
@@ -519,6 +557,8 @@ function renderProposalWorkspace(active) {
         </form>` : ''}
 
       ${list.length ? list.map(p => {
+        const inspDays = getProposalInspectionDays(p);
+        const cleanLicense = stripInspectionTag(p.license_terms);
         const pastDue = p.inspection_due_at && new Date() >= new Date(p.inspection_due_at);
         const remTxt = p.inspection_due_at ? formatRemainingInspection(p.inspection_due_at) : '';
         const showChecklist = ['paid','delivered','disputed'].includes(p.status);
@@ -536,11 +576,13 @@ function renderProposalWorkspace(active) {
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 bg-[#F6F7F5] rounded-[4px] f-mono">
               <div><span class="text-[10px] text-[#55626E] block">買主お支払総額</span><strong class="text-sm text-[#101D2B]">¥${Number(p.buyer_pay_yen).toLocaleString()}</strong></div>
               <div><span class="text-[10px] text-[#55626E] block">出品者お受取額</span><strong class="text-sm text-[#1C8A68]">¥${Number(p.seller_payout_yen).toLocaleString()}</strong></div>
-              ${p.inspection_due_at ? `<div><span class="text-[10px] text-[#55626E] block">7暦日検収期限</span><strong class="text-xs text-[#101D2B]">${new Date(p.inspection_due_at).toLocaleDateString('ja-JP')}</strong><span class="block text-[10px] text-[#1C8A68] font-bold">${esc(remTxt)}</span></div>` : ''}
+              ${p.inspection_due_at
+                ? `<div><span class="text-[10px] text-[#55626E] block">検収期限（${inspDays}日間）</span><strong class="text-xs text-[#101D2B]">${new Date(p.inspection_due_at).toLocaleDateString('ja-JP')}</strong><span class="block text-[10px] text-[#1C8A68] font-bold">${esc(remTxt)}</span></div>`
+                : `<div><span class="text-[10px] text-[#55626E] block">合意検収期間</span><strong class="text-sm text-[#101D2B]">納品後 ${inspDays}日間</strong></div>`}
             </div>
 
             <div class="text-[#33403C] space-y-1">
-              <div><strong>権利・条件：</strong>${esc(p.license_terms)}</div>
+              <div><strong>権利・条件：</strong>${esc(cleanLicense)}</div>
               <div class="whitespace-pre-line"><strong>納品物：</strong>${esc(p.deliverables)}</div>
             </div>
 
@@ -571,10 +613,10 @@ function renderProposalWorkspace(active) {
             <div class="flex flex-wrap gap-2 pt-1">
               ${p.status === 'proposed' && (isBuyer || isAdmin()) ? `<button type="button" onclick="payDealProposal('${p.id}')" class="px-4 py-2.5 r-btn-primary font-semibold">合意してStripe決済へ進む（カード／銀行振込） →</button>` : ''}
               ${p.status === 'proposed' && (isSeller || isAdmin()) ? `<button type="button" onclick="cancelProposal('${p.id}','${active.id}')" class="px-3 py-2 r-btn-outline text-[#A63A3A]">提案を取り下げる</button>` : ''}
-              ${p.status === 'paid' && (isSeller || isAdmin()) ? `<button type="button" onclick="markProposalDelivered('${p.id}','${active.id}')" class="px-4 py-2.5 r-btn-navy font-semibold">正式な納品を報告する（7日間検収スタート） →</button>` : ''}
+              ${p.status === 'paid' && (isSeller || isAdmin()) ? `<button type="button" onclick="markProposalDelivered('${p.id}','${active.id}')" class="px-4 py-2.5 r-btn-navy font-semibold">正式な納品を報告する（${inspDays}日間検収スタート） →</button>` : ''}
               ${(p.status === 'delivered' || p.status === 'paid') && (isBuyer || isAdmin()) ? `<button type="button" onclick="releaseProposalPayout('${p.id}','${active.id}')" class="px-4 py-2.5 r-btn-primary font-semibold">✓ 検収OK（取引完了・出品者へ自動送金）</button>` : ''}
               ${p.status === 'delivered' && isBuyer ? `<button type="button" onclick="disputeProposal('${p.id}','${active.id}')" class="px-3 py-2 border border-[#A63A3A] text-[#A63A3A] bg-white hover:bg-[#A63A3A]/5 rounded-[4px] font-semibold">⚠ 重大欠陥を申告（送金一時停止）</button>` : ''}
-              ${p.status === 'delivered' && pastDue && isSeller ? `<button type="button" onclick="releaseProposalPayout('${p.id}','${active.id}')" class="px-4 py-2.5 r-btn-primary font-semibold">7暦日経過・検収完了して売上を受け取る →</button>` : ''}
+              ${p.status === 'delivered' && pastDue && isSeller ? `<button type="button" onclick="releaseProposalPayout('${p.id}','${active.id}')" class="px-4 py-2.5 r-btn-primary font-semibold">検収期限（${inspDays}日）経過・完了して売上を受け取る →</button>` : ''}
               ${p.status === 'disputed' && isAdmin() ? `<button type="button" onclick="releaseProposalPayout('${p.id}','${active.id}')" class="px-3 py-2 r-btn-primary">【運営】問題解決済として送金実行</button>` : ''}
               ${['paid','delivered','disputed'].includes(p.status) ? `<button type="button" onclick="contactAdminSupportForDeal('${p.id}','${active.id}')" class="px-3 py-2 r-btn-outline text-[#55626E] hover:text-[#101D2B]">🛡 運営サポートへ緊急相談</button>` : ''}
             </div>
