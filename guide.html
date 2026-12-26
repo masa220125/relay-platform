@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>はじめての使い方・出品完全ガイド｜RELAY（事業資産の再活用・次世代共創｜運営：マイスト株式会社）</title>
-  <meta name="description" content="マイスト株式会社が運営するRELAY（relay-jp.com）の公式ガイド。解体パーツ（再利用できる事業資産）・次世代アイデア・検死レポート全3種の出品手順、AI出品コーチの使い方、公開/非公開ファイルの分け方、NG/OK投稿例と自動入力テンプレート集。" />
+  <meta name="description" content="マイスト株式会社が運営するRELAY（relay-jp.com）の公式ガイド（第2.3版）。解体パーツ（再利用できる事業資産）・次世代アイデア・検死レポート全3種の出品手順、AI出品コーチの使い方、公開/非公開ファイルの分け方、Stripe Connect自動送金・自由検収（3〜60日）・保護者KYC対応、NG/OK投稿例と自動入力テンプレート集。" />
   <meta property="og:title" content="はじめての使い方・出品完全ガイド｜RELAY（運営：マイスト株式会社）" />
-  <meta property="og:description" content="登録から取引完了までの流れと、買い手企業に伝わりやすい出品の書き方・実例テンプレートをまとめた公式ガイド。" />
+  <meta property="og:description" content="登録からStripe自動決済・検収・自動送金完了までの流れと、買い手企業に伝わりやすい出品の書き方・実例テンプレートをまとめた公式ガイド。" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://relay-jp.com/guide.html" />
   <link rel="canonical" href="https://relay-jp.com/guide.html" />
@@ -73,9 +73,10 @@
         <span class="px-1.5 py-0.5 bg-[#EEF5F2] border border-[#CFE0D8] text-[#1C8A68] f-mono text-[10px] font-semibold rounded-[2px]">公式ガイド</span>
       </a>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 text-xs">
-        <a href="index.html#corporate" class="hidden md:inline-flex px-2.5 py-2 r-btn-outline whitespace-nowrap">法人相談・探索</a>
-        <a href="index.html#overview" class="px-2.5 sm:px-3 py-2 r-btn-outline whitespace-nowrap">サービス概要へ</a>
-        <a href="index.html#submit" class="px-2.5 sm:px-3.5 py-2 r-btn-primary whitespace-nowrap">＋ 無料で出品</a>
+        <a href="index.html#howto" class="hidden lg:inline-flex px-2.5 py-2 r-btn-outline text-[#1C8A68] border-[#CFE0D8] whitespace-nowrap">取引の進め方・FAQ</a>
+        <a href="index.html#corporate" class="hidden md:inline-flex px-2.5 py-2 r-btn-outline whitespace-nowrap">法人相談</a>
+        <a href="index.html#overview" class="px-2.5 sm:px-3 py-2 r-btn-outline whitespace-nowrap">サービスへ</a>
+        <a href="index.html#submit" class="px-2.5 sm:px-3.5 py-2 r-btn-primary whitespace-nowrap">＋ 無料出品</a>
         <a href="index.html#mypage" class="hidden sm:inline-flex px-3 py-2 r-btn-navy whitespace-nowrap">ログイン・登録</a>
       </div>
     </div>
@@ -89,7 +90,7 @@
         <span class="align-middle">2027-06-20まで月額・年会費無料（成約時の取引手数料・個別支援費は通常適用）。運営：マイスト株式会社</span>
       </div>
       <div class="flex flex-wrap items-center gap-3 shrink-0 text-[11px] pt-1 border-t border-white/10 lg:border-t-0 lg:pt-0">
-        <a href="index.html#partner" class="text-[#E5C896] font-semibold hover:underline whitespace-nowrap">法人創設100社枠 →</a>
+        <a href="index.html#howto" class="text-[#E5C896] font-semibold hover:underline whitespace-nowrap">取引の進め方・自動送金 →</a>
         <a href="index.html#pricing" class="text-[#6EE0B5] hover:underline whitespace-nowrap">料金・手数料詳細 →</a>
       </div>
     </div>
@@ -103,7 +104,7 @@
       <a href="#sec-ai" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">3. AI出品コーチの使い方</a>
       <a href="#sec-listings" class="px-2.5 py-1.5 rounded-[4px] bg-[#EEF5F2] border border-[#CFE0D8] text-[#1C8A68] font-semibold shrink-0">4. 全3種の出品方法・実例</a>
       <a href="#sec-files" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">5. 公開/非公開の分け方</a>
-      <a href="#sec-rules" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">6. 取引・検収・手数料</a>
+      <a href="#sec-rules" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">6. 提案・自動決済・検収</a>
       <a href="#sec-check" class="px-2.5 py-1.5 rounded-[4px] bg-[#F6F7F5] hover:bg-[#E5EAE7] text-[#101D2B] font-medium shrink-0">7. 出品前チェック＆FAQ</a>
     </div>
   </nav>
@@ -115,14 +116,14 @@
     <section class="rounded-[10px] bg-gradient-to-br from-[#F4F9F6] via-white to-[#EAF3EE] border border-[#D8E5DF] p-5 sm:p-10 space-y-4">
       <div class="flex flex-wrap items-center gap-2">
         <span class="px-2 py-0.5 bg-[#101D2B] text-white text-[11px] font-semibold rounded-[3px]">運営：マイスト株式会社</span>
-        <span class="f-mono text-xs text-[#1C8A68] font-semibold tracking-wider">RELAY OFFICIAL GUIDE</span>
+        <span class="f-mono text-xs text-[#1C8A68] font-semibold tracking-wider">RELAY OFFICIAL GUIDE · v2.3</span>
         <span class="px-2 py-0.5 r-badge-gold f-mono text-[10px] font-semibold">テンプレート自動入力対応</span>
       </div>
       <h1 class="f-serif text-2xl sm:text-4xl font-bold text-[#101D2B] leading-snug">
         はじめてのRELAY：<br class="sm:hidden"/>基本の使い方と「全3種」出品完全ガイド
       </h1>
       <p class="text-sm sm:text-base text-[#465550] max-w-3xl leading-relaxed">
-        アカウント登録から取引完了までの基本ステップ、そして<strong>「解体パーツ（再利用できる事業資産）」「次世代アイデア（企業との共創企画）」「検死レポート（事業撤退・検証録）」</strong>それぞれの具体的な書き方・公開範囲の分け方・NG/OK記入例を1ページにまとめました。実例テンプレートはワンクリックで出品フォームへ自動入力できます。
+        アカウント登録から<strong>Stripe Connect自動送金・自由検収（3〜60日）</strong>による取引完了までの基本ステップ、そして<strong>「解体パーツ（再利用できる事業資産）」「次世代アイデア（企業との共創企画）」「検死レポート（事業撤退・検証録）」</strong>それぞれの具体的な書き方・公開範囲の分け方・NG/OK記入例を1ページにまとめました。実例テンプレートはワンクリックで出品フォームへ自動入力できます。
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
         <button type="button" onclick="jumpToGuideTab('part')" class="p-3.5 bg-white border border-[#101D2B] rounded-[5px] text-left hover:bg-[#F6F7F5] transition-colors">
@@ -148,7 +149,7 @@
       <div class="space-y-1">
         <span class="f-mono text-xs text-[#1C8A68] font-semibold">01 · BASICS</span>
         <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">RELAYでできる3つのこと（全体マップ）</h2>
-        <p class="text-xs sm:text-sm text-[#55626E]">出品・投稿はすべて無料です。扱う対象と買い手企業の目的に応じて3つの機能に分かれています（下記の手数料・条件は利用規約 第2.1版に基づく現行ルールです）。</p>
+        <p class="text-xs sm:text-sm text-[#55626E]">出品・投稿はすべて無料です。扱う対象と買い手企業の目的に応じて3つの機能に分かれています（下記の手数料・条件は利用規約 第2.3版に基づく現行ルールです）。</p>
       </div>
 
       <div class="tbl-wrap r-card">
@@ -167,15 +168,15 @@
               <th class="p-3.5 bg-[#F6F7F5] text-[#101D2B]">① 解体パーツ取引所<br/><span class="text-[11px] font-normal text-[#55626E]">（再利用できる事業資産）</span></th>
               <td class="p-3.5">法人・事業オーナー・個人開発者</td>
               <td class="p-3.5">稼働済コード、薬事確認済LP、レシピ、広告検証DB等。<strong>買い手の初期開発・調査期間を圧縮</strong></td>
-              <td class="p-3.5">最低価格 <strong>¥30,000〜</strong>。権利形態・引き継ぎ範囲を定型明示し、納品後<strong>7暦日の検収期間</strong>を適用</td>
-              <td class="p-3.5">出品無料。成約時に<strong>仲介手数料15%（最低¥5,000・税込）</strong>を控除した額を受領</td>
+              <td class="p-3.5">最低価格 <strong>¥30,000〜</strong>。権利形態・引き継ぎ範囲を定型明示し、提案時に合意した<strong>検収期間（3〜60暦日で自由設定）</strong>を適用</td>
+              <td class="p-3.5">出品無料。成約時に<strong>仲介手数料15%（最低¥5,000・税込）</strong>を控除した額をStripe Connectで自動送金</td>
             </tr>
             <tr>
               <th class="p-3.5 bg-[#F6F7F5] text-[#1C8A68]">② 次世代アイデア共創市場<br/><span class="text-[11px] font-normal text-[#55626E]">（学生・個人×企業共創）</span></th>
               <td class="p-3.5">高校生・高専生・大学生・個人クリエイター</td>
               <td class="p-3.5">現場着眼の未公開企画、課題調査、試作コード。<strong>企業テーマでのスポット公募にも対応</strong></td>
-              <td class="p-3.5">概要のみ公開。核心設計は<strong>実名審査済法人が電磁的NDAに同意</strong>した場合のみ開示（足跡記録・未成年2段階保護）</td>
-              <td class="p-3.5">出品無料。<strong>企画買取時は買取額全額を受領</strong>（手数料15%・最低¥15,000は買主企業が負担）</td>
+              <td class="p-3.5">概要のみ公開。核心設計は<strong>実名審査済法人が電磁的NDAに同意</strong>した場合のみ開示（足跡記録・親権者同意2段階ゲート＆保護者KYC）</td>
+              <td class="p-3.5">出品無料。<strong>企画買取時は買取額全額を自動送金で受領</strong>（手数料15%・最低¥15,000は買主企業が負担）</td>
             </tr>
             <tr>
               <th class="p-3.5 bg-[#F6F7F5] text-[#101D2B]">③ 検死レポート図書館<br/><span class="text-[11px] font-normal text-[#55626E]">（事業撤退・検証録）</span></th>
@@ -195,7 +196,7 @@
         <div class="space-y-1">
           <span class="f-mono text-xs text-[#1C8A68] font-semibold">02 · STEP BY STEP BY ROLE</span>
           <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">立場別・登録から取引完了までの流れ</h2>
-          <p class="text-xs sm:text-sm text-[#55626E]">あなたの立場を選ぶと、最初の一歩から取引・検収完了までの手順が表示されます。</p>
+          <p class="text-xs sm:text-sm text-[#55626E]">あなたの立場を選ぶと、最初の一歩からStripe自動決済・検収・自動送金までの手順が表示されます。</p>
         </div>
         <div id="role-tabs" class="flex flex-wrap gap-1.5 text-xs">
           <button type="button" onclick="selectRole('corp')" data-role="corp" class="px-3.5 py-2 rounded-[4px] bg-white border border-[#DCE2DE] text-[#55626E]">法人・買い手企業（調達・共創）</button>
@@ -212,7 +213,7 @@
       <div class="space-y-1">
         <span class="f-mono text-xs text-[#1C8A68] font-semibold">03 · AI WRITING ASSIST</span>
         <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">「AI出品コーチ（文章作成支援・買い手目線プレチェック）」の活用法</h2>
-        <p class="text-xs sm:text-sm text-[#55626E]">出品デスク（#submit）には、箇条書きや話し言葉から出品文を組み立てるAI補助機能を搭載しています。</p>
+        <p class="text-xs sm:text-sm text-[#55626E]">出品デスク（#submit）には、箇条書きや話し言葉から出品文を組み立てるAI補助機能を搭載しています。入力内容はブラウザに自動下書き保存されます。</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
@@ -309,42 +310,45 @@
 
     <!-- SECTION 6: 取引・お金・安全ルール -->
     <section id="sec-rules" class="scroll-mt-28 space-y-4">
-      <div class="space-y-1">
-        <span class="f-mono text-xs text-[#1C8A68] font-semibold">06 · DEAL ROOM, PAYMENT &amp; SAFETY</span>
-        <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">オファー後のやり取り・検収・決済・手数料の仕組み</h2>
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div class="space-y-1">
+          <span class="f-mono text-xs text-[#1C8A68] font-semibold">06 · PROPOSAL, ESCROW &amp; AUTO-PAYOUT</span>
+          <h2 class="f-serif text-xl sm:text-2xl font-bold text-[#101D2B]">オファー後の提案カード・自動決済・自由検収（3〜60日）・手数料</h2>
+        </div>
+        <a href="index.html#howto" class="text-xs font-semibold text-[#1C8A68] hover:underline">5ステップ図解・FAQページを見る →</a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
         <div class="r-card p-5 space-y-2.5">
-          <h3 class="f-serif text-base font-bold text-[#101D2B]">1. 公開質問と「3者専用取引ルーム」</h3>
+          <h3 class="f-serif text-base font-bold text-[#101D2B]">1. 3者取引ルーム ＆「提案カード」で条件確定</h3>
           <p class="text-[#55626E] leading-relaxed">
-            購入やオファー前の仕様確認には、各案件ページの<strong>「公開質問コメント」</strong>を使います。<br/>
-            正式にオファーまたは購入申込が送られると、<strong>買主・出品者・マイスト株式会社 RELAY運営事務局の3者専用「取引ルーム（#deals）」</strong>が開き、納品範囲の確認、請求書／決済リンクの案内、オンライン引き継ぎ面談の日程調整を行えます。
+            購入やオファー前の確認は各案件の<strong>「公開質問コメント」</strong>を使います。正式オファー後は<strong>買主・出品者・事務局の3者専用「取引ルーム（#deals）」</strong>が開きます。<br/>
+            条件が固まったら出品者が<strong>「取引条件・お見積り提案カード」</strong>（金額・納品物チェックリスト・<strong>検収期間3〜60日</strong>・手取り額自動計算）を送信し、買主が合意して決済へ進みます。
           </p>
         </div>
 
         <div class="r-card p-5 space-y-2.5">
-          <h3 class="f-serif text-base font-bold text-[#101D2B]">2. 18歳未満を守る「親権者同意2段階ゲート」</h3>
+          <h3 class="f-serif text-base font-bold text-[#101D2B]">2. 18歳未満を守る「親権者同意ゲート＆保護者KYC」</h3>
           <p class="text-[#55626E] leading-relaxed">
-            高校生など18歳未満の方も、<strong>第1段階（出品時）は親権者同意書なしで無料・ニックネーム出品が可能</strong>です（「高校生（18歳未満）」を選ぶと保護フラグが自動適用されます）。<br/>
-            審査済法人からオファーが届いた<strong>第2段階（交渉開始前）</strong>では取引チャットが自動ロックされ、事務局が「親権者同意書」と保護者本人確認を完了した後にのみチャットを開放します。
+            18歳未満の方も<strong>出品時は親権者同意書なしで無料・ニックネーム出品が可能</strong>です。法人からオファーが届くとチャットが自動ロックされ、事務局による親権者同意確認後に開放されます。<br/>
+            また、売上を口座で受け取る際はStripe規約に基づき、<strong>親権者（保護者）同席のもと保護者ご本人の身分証・銀行口座</strong>をStripe Connectへ登録する公式運用で安全に自動送金を受けられます。
           </p>
         </div>
 
         <div class="r-card p-5 space-y-2.5">
-          <h3 class="f-serif text-base font-bold text-[#101D2B]">3. 請求書払い対応と「7日間検収」ルール</h3>
+          <h3 class="f-serif text-base font-bold text-[#101D2B]">3. Stripe決済（カード／銀行振込）＆自由検収（3〜60日）</h3>
           <p class="text-[#55626E] leading-relaxed">
-            法人間の10万円以上の取引や企画買取では、経理稟議に通しやすい<strong>請求書払い（銀行振込）</strong>を基本とし、少額の定型パーツではStripe決済リンクも利用できます。<br/>
-            解体パーツ売買では納品通知から<strong>7暦日の検収期間</strong>を設けており、事前明示された定型条件と著しく異なる重大欠陥（主要ファイル欠損・起動不能等）がある場合のみ返金対象となります。
+            決済は<strong>Stripe Checkout（クレジットカード／取引専用バーチャル口座への銀行振込）</strong>および請求書払いに対応。代金はプラットフォーム口座で一時保護（エスクロー）されます。<br/>
+            納品報告後、提案時に合意した<strong>検収期間（3日〜最大60日：資料は7日、LPは14日、SaaS移管は30〜60日など）</strong>内にチェックリストで確認し、「検収OK」（または異議なく期限経過）でStripe Connectから出品者口座へ自動送金されます。重大欠陥時はボタン1つで自動送金を一時停止できます。
           </p>
         </div>
 
         <div class="r-card p-5 space-y-2.5">
           <h3 class="f-serif text-base font-bold text-[#101D2B]">4. 手数料の計算例（税込・会費無料期間中も適用）</h3>
           <div class="p-3 bg-[#F6F7F5] border border-[#DCE2DE] rounded-[4px] space-y-1.5 text-xs">
-            <div><strong>例A：解体パーツ（事業資産）を ¥100,000 で売却した場合</strong><br/>仲介手数料 15%（¥15,000）を控除 → 出品者受取額 <strong class="f-mono text-[#1C8A68]">¥85,000</strong>（最低手数料は¥5,000）</div>
+            <div><strong>例A：解体パーツ（事業資産）を ¥100,000 で売却した場合</strong><br/>仲介手数料 15%（¥15,000）を自動控除 → 出品者受取額 <strong class="f-mono text-[#1C8A68]">¥85,000</strong>（最低手数料は¥5,000）</div>
             <div class="pt-1.5 border-t border-[#DCE2DE]"><strong>例B：次世代アイデアが ¥200,000 で企画買取された場合</strong><br/>出品者受取額 <strong class="f-mono text-[#1C8A68]">¥200,000（全額）</strong> ＋ 買主企業が仲介手数料15%（¥30,000・最低¥15,000）を負担</div>
-            <div class="pt-1.5 border-t border-[#DCE2DE]"><strong>例C：次世代アイデアが共同開発契約になった場合</strong><br/>成約手数料 <strong class="f-mono">¥55,000</strong>（予算規模100万円以上は¥110,000）を買主企業が負担</div>
+            <div class="pt-1.5 border-t border-[#DCE2DE]"><strong>例C：次世代アイデアが共同開発契約になった場合</strong><br/>成約手数料 <strong class="f-mono">¥55,000</strong>（予算規模100万円以上は¥110,000）を買主企業が負担（長期開発はフェーズ分割提案も可能）</div>
           </div>
         </div>
       </div>
@@ -378,6 +382,14 @@
           <h2 class="f-serif text-lg sm:text-xl font-bold text-[#101D2B]">よくある質問</h2>
           <div class="space-y-2.5">
             <div class="bg-white p-3.5 border border-[#DCE2DE] rounded-[4px]">
+              <strong class="text-[#101D2B]">Q. 売上受取口座（Stripe Connect）は出品前に登録が必須ですか？</strong>
+              <p class="text-[#55626E] mt-1">いいえ、出品自体は登録不要ですぐ公開できます。オファーが届き「提案カード」を送信する前までに、出品者ダッシュボード（#seller）から本人確認と銀行口座を登録してください。</p>
+            </div>
+            <div class="bg-white p-3.5 border border-[#DCE2DE] rounded-[4px]">
+              <strong class="text-[#101D2B]">Q. 事業資産の移管に時間がかかる場合、検収期間を長めにできますか？</strong>
+              <p class="text-[#55626E] mt-1">はい。提案カードを作成する際、買主と相談のうえ<strong>3日〜最大60日</strong>の範囲で自由に設定できます（例：資料は7日、LPは14日、SaaSコードやドメイン移管は30〜60日）。数ヶ月かかる共同開発は提案カードを複数回に分けて進めることも可能です。</p>
+            </div>
+            <div class="bg-white p-3.5 border border-[#DCE2DE] rounded-[4px]">
               <strong class="text-[#101D2B]">Q. 欲しい事業資産や共創テーマがまだ一覧にない場合、企業からリクエストできますか？</strong>
               <p class="text-[#55626E] mt-1">はい。「企業の皆様へ（#corporate）」のフォームから、探しているコード・レシピ・検証資料の条件や、自社課題テーマでのスポット企画公募を無料でリクエストいただけます。</p>
             </div>
@@ -388,10 +400,6 @@
             <div class="bg-white p-3.5 border border-[#DCE2DE] rounded-[4px]">
               <strong class="text-[#101D2B]">Q. どの企業が自分のアイデア（NDA欄）を見たか分かりますか？</strong>
               <p class="text-[#55626E] mt-1">はい。実名審査を通過した法人が電磁的NDAに同意して核心設計を開示すると、その法人名と日時が「NDA閲覧足跡ログ」に即時記録されます。</p>
-            </div>
-            <div class="bg-white p-3.5 border border-[#DCE2DE] rounded-[4px]">
-              <strong class="text-[#101D2B]">Q. 検死レポートと解体パーツは両方出した方がいいですか？</strong>
-              <p class="text-[#55626E] mt-1">セットでの活用が効果的です。検死レポートで「なぜ事業は撤退したが、この資産自体は通用したのか」を示し、切り出した資産を解体パーツとして出品すると買い手企業が判断しやすくなります。</p>
             </div>
           </div>
         </div>
@@ -413,17 +421,17 @@
       </div>
       <div class="flex flex-wrap gap-4">
         <a href="index.html#home" class="hover:text-[#101D2B] hover:underline">トップページ</a>
+        <a href="index.html#howto" class="hover:text-[#101D2B] hover:underline">取引の進め方・FAQ</a>
         <a href="index.html#overview" class="hover:text-[#101D2B] hover:underline">サービス概要</a>
         <a href="index.html#corporate" class="hover:text-[#101D2B] hover:underline">法人相談・探索</a>
         <a href="index.html#submit" class="text-[#1C8A68] font-semibold hover:underline">無料出品デスク</a>
-        <a href="legal.html" class="hover:text-[#101D2B] hover:underline">運営者情報・法務規約（第2.1版）</a>
+        <a href="legal.html" class="hover:text-[#101D2B] hover:underline">運営者情報・法務規約（第2.3版）</a>
       </div>
     </div>
   </footer>
 
   <!-- Toast -->
   <div id="g-toast" class="hidden fixed bottom-5 right-3 left-3 sm:left-auto sm:w-[400px] z-50 bg-[#101D2B] text-white text-xs sm:text-sm px-4 py-3 rounded-[4px] border border-[#55626E]"></div>
-
   <script>
     const GUIDE_PREFILL_KEY = 'relay_guide_prefill';
 
@@ -448,8 +456,8 @@
           ['STEP 01', '法人登録または探索リクエスト', 'マイページで「法人・企業」登録（創設100社枠希望可）を行うか、欲しい資産・公募したい課題テーマを法人ページから無料リクエストします。'],
           ['STEP 02', '事務局による法人実名審査', 'マイスト株式会社（RELAY運営事務局）にて法人の実在確認を行います。承認後、高額資産の申込やアイデアNDA開示が可能になります。'],
           ['STEP 03', '定型条件の確認・公開質問・NDA開示', '事業資産は「権利形態・引き継ぎ範囲・削減目安」を確認。共創アイデアは画面上で電磁的NDA（3年間有効）に同意すると核心設計を閲覧できます。'],
-          ['STEP 04', '申込・3者専用取引ルームで合意', '購入申込や共創オファーを送ると3者専用チャットが開きます（18歳未満案件は事務局の親権者同意確認後に開放）。'],
-          ['STEP 05', '請求書／決済リンク精算・7日間検収', '請求書払い（銀行振込）等で決済後、データ引き渡しを受けます。7暦日以内に検収を行い、取引完了・相互評価へ進みます。']
+          ['STEP 04', '提案カード合意・Stripe決済（エスクロー）', '3者取引ルームで条件と検収期間（3〜60日）を合意し、提案カードからカードまたは専用口座への銀行振込で決済します（代金は検収完了まで保護）。'],
+          ['STEP 05', 'チェックリスト検収・取引完了', '納品報告後、合意した検収期間内に動作確認・移管を実施。「検収OK」を押すと出品者へ自動送金され、相互評価で完了です（問題時は送金停止可）。']
         ]
       },
       owner: {
@@ -460,9 +468,9 @@
         steps: [
           ['STEP 01', '資産の棚卸しとデータ消去', '休止・撤退事業から単体で再利用できる資産（コード・LP・レシピ・調査DB）を切り出し、旧顧客の個人情報や秘密キーを消去します。'],
           ['STEP 02', '定型取引条件と削減メリットを整理', '「過去にいくらかかったか」よりも「買い手が何ヶ月・いくらの開発負担を減らせるか」と、著作権譲渡／利用許諾・面談有無を定型枠で選びます。'],
-          ['STEP 03', '解体パーツ・検死レポートを無料出品', 'AI出品コーチまたはテンプレートを使って公開。背景の検死レポートも併せて投稿すると買い手企業の納得感が高まります。'],
-          ['STEP 04', '取引ルームでの納品＆7日間検収', '購入申込が入ったら取引専用ルームで納品・引き継ぎ面談を実施し、買い手側が7暦日以内に動作確認（検収）を行います。'],
-          ['STEP 05', '精算・相互評価', '検収完了後、成約額から仲介手数料（15%・最低¥5,000・税込）を控除した金額が翌月末精算の対象となります。']
+          ['STEP 03', '解体パーツ・検死レポートを無料出品', 'AI出品コーチまたはテンプレートを使って公開（自動下書き保存対応）。背景の検死レポートも併せて投稿すると買い手企業の納得感が高まります。'],
+          ['STEP 04', '受取口座登録 ＆ 提案カード送信・納品', '出品者ダッシュボードでStripe Connect（本人確認・口座）を設定。取引ルームで検収期間（3〜60日）を入れた提案カードを送り、着金確認後に納品します。'],
+          ['STEP 05', '検収完了 → Stripe Connect自動送金', '買主の検収OK（または異議なく検収期限経過）で、仲介手数料（15%・最低¥5,000・税込）を控除した金額が登録銀行口座へ自動送金されます。']
         ]
       },
       student: {
@@ -474,8 +482,8 @@
           ['STEP 01', '無料登録（ニックネーム可）', 'マイページから「個人・学生」を選んで無料登録します。本名や学校名は公開されません。'],
           ['STEP 02', 'AI出品コーチの3問に答えて出品', '課題と調査事実は「公開欄」へ、模倣されたくない仕組みは「電磁的NDA限定欄」へ分けて出品します（高校生属性は未成年保護が自動適用）。'],
           ['STEP 03', '公開質問への回答＆NDA足跡確認', '審査済法人が電磁的NDAに同意して核心設計を閲覧すると、出品者ダッシュボードに閲覧法人名と日時が即時記録されます。'],
-          ['STEP 04', 'オファー到着・親権者同意（18歳未満）', '正式オファーが届くと取引ルームが作成されます。18歳未満の場合は交渉開始前に事務局が親権者同意書の確認を行います。'],
-          ['STEP 05', '3者チャットで契約確定・報酬受領', '企業・あなた・事務局の3者ルームで条件を確定します。企画買取時の仲介手数料は買主企業負担のため、買取額をそのまま受領できます。']
+          ['STEP 04', 'オファー到着・親権者同意＆保護者KYC', '正式オファーが届くと取引ルームが作成されます。18歳未満は事務局による親権者同意確認後に開放され、売上受取口座も保護者同席・保護者名義で登録します。'],
+          ['STEP 05', '提案カード決済・検収 → 自動送金で受取', '3者ルームで条件と検収期間（3〜60日）を合意。企画買取時の仲介手数料は買主企業負担のため、買取額全額をStripe Connect経由で受け取れます。']
         ]
       }
     };
@@ -513,13 +521,13 @@
     const LISTING_GUIDES = {
       part: {
         label: '解体パーツ取引所（再利用できる事業資産）',
-        summary: '休止・撤退した事業や開発で作った「単体で別の企業が再利用できる資産」を売買する枠です。最低価格¥30,000〜、7暦日の検収期間つき、成約時の仲介手数料は15%（最低¥5,000・税込）です。',
+        summary: '休止・撤退した事業や開発で作った「単体で別の企業が再利用できる資産」を売買する枠です。最低価格¥30,000〜、提案時に合意する検収期間（3〜60日自由設定）＆Stripe Connect自動送金つき、成約時の仲介手数料は15%（最低¥5,000・税込）です。',
         fields: [
           ['事業資産（パーツ）名', '「何の用途の」「どんな形式のデータ・技術スタックか」を明記します（例：予約＆電子カルテSaaS 本番ソースコード一式［React / Supabase］）。'],
           ['カテゴリ・価格・手数料試算', '4カテゴリから選択し、¥30,000以上で価格を設定します。過去の制作費ではなく「買い手が今からゼロで作る費用・時間をどれだけ減らせるか」を基準にすると成約しやすくなります。'],
           ['定型取引条件（権利・引き継ぎ・削減目安）', '買い手企業が社内稟議を通しやすいよう、「権利形態（著作権譲渡／非独占利用許諾など）」「引き継ぎ範囲（面談60分つき／ファイル納品のみ等）」「買い手の削減期間目安」を選択・入力します。'],
           ['資産の概要（公開）', '稼働・検証の実績と、「どこまでそのまま使えて、どこは買い手側で差し替え・改修が必要か」を正直に記載します。旧顧客の個人情報が消去済である旨も明記します。'],
-          ['具体的な納品物リスト', '7日間検収の基準となる欄です。1行に1項目ずつ、引き渡すファイル・設計書・除外事項（旧ドメインや顧客名簿は含まない等）を記載します。']
+          ['具体的な納品物リスト', '決済後の「引き渡しチェックリスト」および検収（3〜60日）の基準となる欄です。1行に1項目ずつ、引き渡すファイル・設計書・除外事項（旧ドメインや顧客名簿は含まない等）を記載します。']
         ],
         ng: {
           title: 'NG記入例（権利範囲・納品物が曖昧で買い手が稟議を通せない例）',
@@ -573,7 +581,7 @@
 
       idea: {
         label: '次世代アイデア共創市場（学生・個人×企業）',
-        summary: '高校生・高専生・大学生・個人の未公開企画を、実名審査済法人へ安全に提案する枠です。出品無料・企画買取時の出品者手数料は¥0（買主企業負担）です。',
+        summary: '高校生・高専生・大学生・個人の未公開企画を、実名審査済法人へ安全に提案する枠です。出品無料・企画買取時の出品者手数料は¥0（買主企業負担）で、Stripe Connectにより全額を受け取れます。',
         fields: [
           ['企画タイトル', '「誰の」「どんな課題を」「どう解決する仕組みか」が一目で伝わる30〜55文字程度にします。抽象的なキャッチコピーより具体的な業務・対象を入れると法人担当者の目に留まりやすくなります。'],
           ['公開属性・18歳未満保護連動', '「高校生（18歳未満）」を選ぶと、親権者同意2段階ゲートが自動的にON（固定）になります。本名や具体的な学校名は公開されません。'],
